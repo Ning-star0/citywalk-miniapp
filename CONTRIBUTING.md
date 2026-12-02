@@ -23,3 +23,9 @@ E维护架构、公共服务与非地图代码实现；F组织测试和验收材
 stub只有真实实现并验证后才能改成OK；平台能力需微信工具/真机验证。
 不直接push main，保护规则以实际GitHub设置为准。
 不要提交密钥、AppSecret、本机私有配置或无关实验材料。
+
+## 参考表格的贡献要求
+每人至少3次有意义的commit，提交信息说明具体变化，不使用单独的update；至少1个自己的PR最终合并main。
+可用feature/A-requirements、feature/B-data、feature/C-map、feature/D-design、feature/E-architecture、feature/F-docs；已有feat/分支可继续使用。
+E先交框架示范PR，A组织认领；分支可以按任务再细分，不能靠拆分无意义改动凑commit。
+PR写明F功能编号、修改内容与实际验证。main保护是目标要求，本文不会代替GitHub上的真实保护设置。

@@ -73,8 +73,42 @@ function page(name){
  vm.runInNewContext(fs.readFileSync(file,'utf8'),{require:createRequire(file),Page:d=>{def=d;},wx,getApp:()=>app},{filename:file});
  const instance={data:copy(def.data),setData(patch){Object.assign(this.data,patch);}};
  for(const [key,value]of Object.entries(def))if(typeof value==='function')instance[key]=value.bind(instance);
- return {instance,app};
+ return {instance,app,wx};
 }
+test('片区与商圈独立筛选，六类主题及排序不改写原目录',()=>{
+ const next=copy(original);
+ next.routes[0].profile={area:'测试片区',businessDistrict:'测试商圈',difficulty:'hard',
+   audiences:[],themes:['夜景'],startPointId:'gyp_001'};
+ assert.equal(repo.replace(next).ok,true);
+ assert.equal(repo.list({includeDrafts:true,area:'测试片区',businessDistrict:'测试商圈',theme:'夜景'}).length,1);
+ assert.equal(repo.list({includeDrafts:true,area:'测试商圈'}).length,0);
+ assert.ok(repo.facets({includeDrafts:true}).areas.includes('测试片区'));
+ assert.ok(repo.facets({includeDrafts:true}).businessDistricts.includes('测试商圈'));
+ assert.equal(repo.list({includeDrafts:true,sortBy:'duration'})[0].id,'gyr_002');
+ assert.equal(repo.list({includeDrafts:true,sortBy:'difficulty'})[0].id,'gyr_001');
+ assert.equal(repo.list({includeDrafts:true,sortBy:'constructor'})[0].id,'gyr_001');
+ assert.equal(repo.snapshot().routes[0].id,'gyr_001');
+});
+test('非法扩展字段不能覆盖原数据，旧版本无扩展仍可读',()=>{
+ const legacy=copy(original);legacy.points.forEach(p=>delete p.photoTags);legacy.routes.forEach(r=>delete r.profile);
+ assert.equal(validate(legacy).ok,true);
+ for(const change of [
+  d=>{d.points[0].photoTags='不是数组';},
+  d=>{d.routes[0].profile={audiences:[],themes:['夜景','夜景']};},
+  d=>{d.routes[0].profile={audiences:[],themes:['不存在的主题']};},
+  d=>{d.routes[0].profile={audiences:[],themes:[],startPointId:'gyp_999'};}
+ ]){const next=copy(original);change(next);assert.equal(repo.replace(next).ok,false);assert.deepEqual(repo.snapshot(),original);}
+});
+test('详情进入独立打卡页，任务操作仍明确返回待实现',()=>{
+ const detail=page('detail');detail.instance.onLoad({id:'gyr_001'});
+ let target;detail.wx.navigateTo=options=>{target=options.url;};detail.instance.checkin();
+ assert.equal(target,'/pages/checkins/checkins?id=gyr_001');
+ const checkins=page('checkins').instance;checkins.onLoad({id:'gyr_001'});
+ assert.equal(checkins.data.tasks.length,2);
+ checkins.record({currentTarget:{dataset:{id:'gyp_001'}}});
+ assert.match(checkins.data.message,/待实现/);
+ checkins.onLoad({id:'missing'});assert.equal(checkins.data.route,null);assert.equal(checkins.data.tasks.length,0);
+});
 test('首页片区能传到列表，筛选状态支持重置',()=>{
  const home=page('home');home.instance.onShow();
  home.instance.district({currentTarget:{dataset:{value:'待核验商圈A'}}});

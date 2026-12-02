@@ -7,9 +7,9 @@
 页面展示message，不能仅因为Promise resolve就弹出“成功”。
 
 ## 数据服务 services/catalog.js（E维护）
-- list({keyword,district,metroStation,theme,maxMinutes,includeDrafts}) → Route[]。
+- list({keyword,district,area,businessDistrict,metroStation,theme,maxMinutes,sortBy,includeDrafts}) → Route[]。
 - detail(routeId) → ExpandedRoute|null；每个stop新增point。
-- facets({includeDrafts}) → {districts:string[],metros:string[],themes:string[]}，首项均为全部。
+- facets({includeDrafts}) → {districts:string[],areas:string[],businessDistricts:string[],metros:string[],themes:string[]}，首项均为全部。
 - metadata() → {city,datasetVersion,routeCount,pointCount}。
 - snapshot() → 完整Catalog副本。
 - replace(catalog) → Result。先验证完整数据再一次替换内存索引，失败无变化。
@@ -64,3 +64,15 @@ refresh() → Promise<Result>；成功data={datasetVersion,routeCount,pointCount
 ## 变更规则
 任何人不得自行改导出名、缓存键、字段含义；先提契约Issue，由E审核。
 不要将旧issue编号A01误解为“你是组长”；角色按本轮A～F表执行。
+
+## 表格扩展（已支持的数据层）
+Point.photoTags缺省[]；Route.profile缺省null，结构与填写顺序见data-profile.md。
+profile={area,businessDistrict,cover,difficulty,bestTime,audiences:[],themes:[],startPointId}，文本/起点可null，difficulty为easy/medium/hard或null。
+area不回退到旧district；businessDistrict缺省时回退旧district。theme优先profile.themes，空数组才兼容tags。
+sortBy支持distance/duration/difficulty升序；缺难度置末，平局按ID，未指定保持源顺序。数据替换仍先完整校验。
+
+## 后续能力边界（当前未导出，勿直接调用）
+C补地图接口：locate()、allPointsView()、planWalking({routeId})、searchNearby({keyword,location})，异步能力均返回Promise<Result>。
+E补打卡接口：tasks(routeId)、save({routeId,pointId,photoId})、remove(id)、progress(routeId)；未实现前沿用现有NOT_IMPLEMENTED。
+照片服务与地图转接的目标契约见../server/README.md，尚无真实HTTP接口。照片文件和用户记录不写入catalog/XML。
+现有toggle为旧占位接口，不要将一次点击成功、选择照片成功或Promise resolve当作上传/持久化完成。

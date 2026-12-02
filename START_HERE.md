@@ -1,6 +1,6 @@
 # 团队从这里开始
 
-v0.2是可联调框架，不是已完成产品。现有数据仍为3个点位、2条draft路线；8条路线/59个点位是计划。
+v0.3按39项功能清单组织，是可联调框架，不是已完成产品。现有数据仍为3个点位、2条draft路线；8条路线/59个点位是计划。
 
 ## 最新职责
 - A：组长、需求、进度、业务验收。
@@ -24,7 +24,7 @@ Ning-star0对应E架构负责人，不是A组长。所有任务以本表和各�
 |B|data/source/citywalk.xml、docs/data-review.md|
 |C|pages/map/、services/map.js、地图专用素材|
 |D|docs/design.md、原型和视觉素材，不修改业务代码|
-|E|contracts/、公共services/、四个业务pages、components/、styles/、features/|
+|E|contracts/、公共services/、五个非地图业务pages、components/、styles/、features/|
 |F|tests/、docs/test-plan.md、实际验收证据|
 
 代码目录相对miniprogram。D交设计规范，E实现通用样式和组件；C实现地图模块外观并遵守D的规范。
@@ -34,3 +34,8 @@ Ning-star0对应E架构负责人，不是A组长。所有任务以本表和各�
 ## 运行
 微信开发者工具导入仓库根目录，在本机配置AppID。Node.js 20+、Python 3.9+和xmllint用于检查，无npm第三方依赖。
 本次尚未进行微信工具编译或真机验证。C负责地图平台接入，E审阅架构，F组织验证。
+
+## 按表格开工
+先查[39项功能映射](docs/feature-matrix.md)，再查[可直接填写的XML扩展](docs/data-profile.md)。
+共六类页面：首页、列表、详情、地图、打卡、个人中心。打卡页现为诚实stub，照片上传/进度/分享未完成。
+每人至少3次有意义的commit、至少1个合并PR；分支保护是否生效由A/仓库管理员核实。

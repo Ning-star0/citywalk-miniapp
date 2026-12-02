@@ -59,3 +59,8 @@ JSON根字段：schemaVersion、datasetVersion、city、updatedAt、points、rou
 points坐标缺失时coordinates=null；存在时为system、latitude、longitude对象。
 routes新增walkingMinutes、stayingMinutes、totalMinutes三个派生字段。
 stop.pointRef转换为pointId；客户端detail()再展开point，不在输出中复制整份点位。
+
+## 功能清单扩展
+可选profile与photoTags已在本版XSD、构建器和客户端校验中实现，详见[data-profile.md](data-profile.md)。
+原XML仍可构建，不需要为联调编造新片区、封面或人群。六类主题与自由tags分开。
+原district历史含义为商圈；新功能使用profile.area与profile.businessDistrict分别筛选，禁止把原district直接解释成片区。

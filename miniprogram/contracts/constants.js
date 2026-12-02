@@ -2,5 +2,6 @@
 module.exports = {
   SCHEMA_VERSION: 1,
   STORAGE: { favorites:'citywalk:favorites:v1', checkins:'citywalk:checkins:v1', catalog:'citywalk:catalog:v1' },
-  THEMES: ['历史人文','街巷美食','山水公园','城市建筑','展馆研学','滨水慢行']
+  THEMES: ['饮食','观光','夜景','亲子','文艺','滨河'],
+  DIFFICULTIES: ['easy','medium','hard']
 };

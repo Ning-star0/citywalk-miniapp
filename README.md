@@ -1,12 +1,14 @@
 # 贵阳城市微旅
 
-XML驱动的轻量级Citywalk微信小程序，v0.2团队填充框架。先读[START_HERE](START_HERE.md)。
+XML驱动的轻量级Citywalk微信小程序，v0.3团队填充框架。先读[START_HERE](START_HERE.md)。
 
 ## 本次提供
 - XML/XSD → JSON/JS构建链，数据版本1保持兼容。
-- 首页、列表、详情、地图、我的五类页面与七步主流程入口。
+- 首页、列表、详情、地图、打卡、我的六类页面与七步主流程入口。
 - 统一数据服务、运行时校验、ID索引、返回副本及替换接口。
 - 可复用路线卡片、样式变量。
+- 参照表格的39项功能映射、可选XML扩展、独立片区/商圈筛选和排序服务；部分页面尚未接入。
+- 照片与地图后续服务的边界见server/README.md；未部署该后端。
 - 地图、打卡、更新的稳定接口与诚实stub。
 - A～F六角色任务卡、18项待认领任务、PR模板和CI。
 
@@ -29,6 +31,8 @@ Node.js 20+、Python 3.9+、xmllint；无第三方npm依赖。
 - [架构与模块边界](docs/architecture.md)
 - [公共接口与DTO](docs/interfaces.md)
 - [XML规范](docs/xml-contract.md)
+- [39项功能及负责人](docs/feature-matrix.md)
+- [片区/商圈/主题/拍照任务数据](docs/data-profile.md)
 - [六人分工](docs/team-tasks.md)
 - [GitHub协作](CONTRIBUTING.md)
 - [模块验收](docs/acceptance.md)

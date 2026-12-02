@@ -14,7 +14,8 @@ module.exports = {
       "description": "示例点位；开放情况、位置、步行入口和介绍来源需要核验。",
       "notice": "未核验，暂不支持地图导航。",
       "coordinates": null,
-      "sources": []
+      "sources": [],
+      "photoTags": []
     },
     {
       "id": "gyp_002",
@@ -25,7 +26,8 @@ module.exports = {
       "description": "示例点位；街区范围、通行条件和适宜停留点需要核验。",
       "notice": "未核验，不提供营业时间承诺。",
       "coordinates": null,
-      "sources": []
+      "sources": [],
+      "photoTags": []
     },
     {
       "id": "gyp_003",
@@ -36,7 +38,8 @@ module.exports = {
       "description": "用于演示路线引用同一份点位数据，实际内容由团队调查补充。",
       "notice": "未核验，暂不支持地图导航。",
       "coordinates": null,
-      "sources": []
+      "sources": [],
+      "photoTags": []
     }
   ],
   "routes": [
@@ -71,7 +74,8 @@ module.exports = {
       "stayingMinutes": 50,
       "totalMinutes": 85,
       "notice": "距离和耗时为联调占位值，发布前必须调查和替换。",
-      "sources": []
+      "sources": [],
+      "profile": null
     },
     {
       "id": "gyr_002",
@@ -104,7 +108,8 @@ module.exports = {
       "stayingMinutes": 45,
       "totalMinutes": 70,
       "notice": "路线连通性未验证，仅供开发测试。",
-      "sources": []
+      "sources": [],
+      "profile": null
     }
   ]
 };

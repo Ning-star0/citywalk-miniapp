@@ -4,6 +4,7 @@
     "pages/routes/routes",
     "pages/detail/detail",
     "pages/map/map",
+    "pages/checkins/checkins",
     "pages/mine/mine"
   ],
   "window": {

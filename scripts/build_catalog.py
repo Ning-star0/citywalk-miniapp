@@ -19,6 +19,17 @@ def read_sources(node):
     return [{"title": (s.text or "").strip(), "url": s.get("url"), "checkedAt": s.get("checkedAt")}
             for s in node.findall("sources/source")]
 
+def read_profile(node):
+    p = node.find("profile")
+    if p is None:
+        return None
+    result = {key: text(p, key) or None for key in
+              ("area", "businessDistrict", "cover", "difficulty", "bestTime")}
+    result["audiences"] = [(n.text or "").strip() for n in p.findall("audiences/audience")]
+    result["themes"] = [(n.text or "").strip() for n in p.findall("themes/theme")]
+    result["startPointId"] = text(p, "startPointRef") or None
+    return result
+
 def validate_business(root, release=False):
     points = {p.get("id"): p for p in root.findall("points/point")}
     for kind in ("points/point", "routes/route"):
@@ -37,6 +48,15 @@ def validate_business(root, release=False):
             if release and item.get("status") != "verified":
                 raise ValueError("发布被阻止: 尚有draft数据 " + item.get("id"))
     for route in root.findall("routes/route"):
+        profile = read_profile(route)
+        if profile:
+            if len(profile["themes"]) != len(set(profile["themes"])):
+                raise ValueError("主题不可重复")
+            start = profile["startPointId"]
+            if start and start not in points:
+                raise ValueError("起点引用了不存在的点位")
+            if start and route.get("status") == "verified" and points[start].get("status") != "verified":
+                raise ValueError("verified路线不可使用draft起点")
         stops = route.findall("stops/stop")
         if [int(s.get("order")) for s in stops] != list(range(1, len(stops) + 1)):
             raise ValueError("点位顺序必须从1开始连续递增")
@@ -71,7 +91,8 @@ def build(xml_path, release=False):
                        "category":text(p,"category"),"address":text(p,"address"),
                        "description":text(p,"description"),"notice":text(p,"notice"),
                        "coordinates": None if c is None else {"system":"gcj02","latitude":float(text(c,"latitude")),"longitude":float(text(c,"longitude"))},
-                       "sources": read_sources(p)})
+                       "sources": read_sources(p),
+                       "photoTags": [(n.text or "").strip() for n in p.findall("photoTags/tag")]})
     routes = []
     for r in root.findall("routes/route"):
         stops = [{"order":int(s.get("order")),"pointId":s.get("pointRef"),
@@ -84,7 +105,8 @@ def build(xml_path, release=False):
                        "summary":text(r,"summary"),"distanceKm":float(text(r,"distanceKm")),
                        "distanceKind":"estimate","tags":[(t.text or "").strip() for t in r.findall("tags/tag")],
                        "stops":stops,"walkingMinutes":walking,"stayingMinutes":staying,
-                       "totalMinutes":walking+staying,"notice":text(r,"notice"),"sources":read_sources(r)})
+                       "totalMinutes":walking+staying,"notice":text(r,"notice"),"sources":read_sources(r),
+                       "profile":read_profile(r)})
     return {"schemaVersion":1,"datasetVersion":root.get("datasetVersion"),"city":root.get("city"),
             "updatedAt":root.get("updatedAt"),"points":points,"routes":routes}
 
