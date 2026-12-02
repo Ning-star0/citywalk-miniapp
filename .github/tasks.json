@@ -1,74 +1,110 @@
 [
   {
     "code": "A01",
-    "member": "成员1",
-    "title": "[A01][成员1待认领] 架构与数据契约冻结",
-    "body": "## 认领\n成员1待认领。请在评论写“成员1认领 @GitHub用户名”。成员1为负责人 Ning-star0。\n\n## 修改范围\ndocs/architecture.md、docs/xml-contract.md、公共services接口\n\n## 交付物\n评审字段、边界与职责；在Issue记录v1契约结论\n\n## 验收条件\n- [ ] XML字段与JSON输出一致；接口签名明确；其他成员确认依赖\n- [ ] npm run check通过\n- [ ] PR关联本Issue并说明验证方式\n\n## 前置依赖\n无\n\n## 协作说明\n不直接向main提交；从main新建功能分支。跨目录改动请先与成员1协商。"
+    "role": "A",
+    "title": "[A01][A] 需求与首版范围确认",
+    "body": "## 认领\n角色A待认领。请评论角色与GitHub用户名。\n\n## 修改范围\ndocs/requirements.md\n\n## 交付物\n填写首版必做/可选功能、数据规模与七步流程；确认地图能力范围\n\n## 验收条件\n- [ ] 范围明确并获团队确认，不把计划规模写成已完成\n- [ ] npm run check通过（适用代码/数据变更）\n- [ ] PR注明实际验证和未完成项\n\n## 前置依赖\n无\n\n## 协作\nA组织分工，E审公共接口；不直接推main。不把架构负责人E写成组长。\n\n## 对照39项功能表\n范围依据feature-matrix.md的39项；原表30项概述不作为删减功能的依据。A确认优先级和2小时/半天/全天耗时阈值。\n详见docs/feature-matrix.md。"
   },
   {
     "code": "A02",
-    "member": "成员1",
-    "title": "[A02][成员1待认领] GitHub集成、代码审阅与演示",
-    "body": "## 认领\n成员1待认领。请在评论写“成员1认领 @GitHub用户名”。成员1为负责人 Ning-star0。\n\n## 修改范围\n仓库设置、公共模块、最终集成\n\n## 交付物\n审阅模块PR，维护main；完成端到端演示和提交包\n\n## 验收条件\n- [ ] CI通过；演示路线搜索、详情、收藏、地图、打卡；记录未完成项\n- [ ] npm run check通过\n- [ ] PR关联本Issue并说明验证方式\n\n## 前置依赖\nA01及各模块PR\n\n## 协作说明\n不直接向main提交；从main新建功能分支。跨目录改动请先与成员1协商。"
+    "role": "A",
+    "title": "[A02][A] 认领、进度与协作组织",
+    "body": "## 认领\n角色A待认领。请评论角色与GitHub用户名。\n\n## 修改范围\nGitHub任务、docs/evidence/\n\n## 交付物\n收集账号、分派实现任务、组织分路线走查；登记真实会议决定\n\n## 验收条件\n- [ ] 每项功能有实际执行人；不伪造纪要或签字\n- [ ] npm run check通过（适用代码/数据变更）\n- [ ] PR注明实际验证和未完成项\n\n## 前置依赖\nA01\n\n## 协作\nA组织分工，E审公共接口；不直接推main。不把架构负责人E写成组长。\n\n## 对照39项功能表\n组织至少7份真实会议纪要；每人至少3次有效commit、至少1个合并PR。核实main分支保护，不把文档要求写成已配置。\n详见docs/feature-matrix.md。"
+  },
+  {
+    "code": "A03",
+    "role": "A",
+    "title": "[A03][A] 业务验收与提交组织",
+    "body": "## 认领\n角色A待认领。请评论角色与GitHub用户名。\n\n## 修改范围\ndocs/acceptance.md、提交清单\n\n## 交付物\n按需求逐项验收并收集交付，不承担技术接口设计\n\n## 验收条件\n- [ ] 业务流程可复现；未完成项明确\n- [ ] npm run check通过（适用代码/数据变更）\n- [ ] PR注明实际验证和未完成项\n\n## 前置依赖\n各模块PR、F02\n\n## 协作\nA组织分工，E审公共接口；不直接推main。不把架构负责人E写成组长。\n\n## 对照39项功能表\n以F1.1～F6.4逐项验收；39项包括6大模块，页面入口或服务stub不算功能完成。\n详见docs/feature-matrix.md。"
+  },
+  {
+    "code": "B01",
+    "role": "B",
+    "title": "[B01][B] 点位与来源数据填充",
+    "body": "## 认领\n角色B待认领。请评论角色与GitHub用户名。\n\n## 修改范围\ndata/source/citywalk.xml、docs/data-review.md\n\n## 交付物\n填写真实点位、来源、核验日期、GCJ-02坐标与开放提示\n\n## 验收条件\n- [ ] draft/verified真实；坐标和来源可追溯\n- [ ] npm run check通过（适用代码/数据变更）\n- [ ] PR注明实际验证和未完成项\n\n## 前置依赖\nE01\n\n## 协作\nA组织分工，E审公共接口；不直接推main。不把架构负责人E写成组长。\n\n## 对照39项功能表\n目标59点位、至少12已核验；35条待核验为待核对计划清单，当前XML只有3条draft。补photoTags/真实来源，不推定其他记录已核验。\n详见docs/feature-matrix.md。"
+  },
+  {
+    "code": "B02",
+    "role": "B",
+    "title": "[B02][B] 路线、路段与耗时填充",
+    "body": "## 认领\n角色B待认领。请评论角色与GitHub用户名。\n\n## 修改范围\ndata/source/citywalk.xml\n\n## 交付物\n按片区或地铁组织路线，用stop填写前段步行和停留时间\n\n## 验收条件\n- [ ] 序号连续；首段0；至少先形成完整已核验路线\n- [ ] npm run check通过（适用代码/数据变更）\n- [ ] PR注明实际验证和未完成项\n\n## 前置依赖\nB01\n\n## 协作\nA组织分工，E审公共接口；不直接推main。不把架构负责人E写成组长。\n\n## 对照39项功能表\n目标8路线/51路段；路段数按Σ(stops数-1)计算。补profile片区、商圈、难度、时段、人群、六主题和起点，详见data-profile.md。\n详见docs/feature-matrix.md。"
+  },
+  {
+    "code": "B03",
+    "role": "B",
+    "title": "[B03][B] 质量审校与生成物提交",
+    "body": "## 认领\n角色B待认领。请评论角色与GitHub用户名。\n\n## 修改范围\ndata/generated/、miniprogram/data/、核验表\n\n## 交付物\n组织交叉复核后构建JSON/JS，同XML一起提交\n\n## 验收条件\n- [ ] npm run data:check通过；不靠模型自评放行\n- [ ] npm run check通过（适用代码/数据变更）\n- [ ] PR注明实际验证和未完成项\n\n## 前置依赖\nB01、B02\n\n## 协作\nA组织分工，E审公共接口；不直接推main。不把架构负责人E写成组长。\n\n## 对照39项功能表\n提交XML、生成JSON和小程序JS三格式及路线分类/走查/数据说明；全draft发布门禁不因达12个点自动解除。\n详见docs/feature-matrix.md。"
+  },
+  {
+    "code": "C01",
+    "role": "C",
+    "title": "[C01][C] 地图页与点位落图",
+    "body": "## 认领\n角色C待认领。请评论角色与GitHub用户名。\n\n## 修改范围\npages/map/、services/map.js、地图专用素材\n\n## 交付物\n按E的接口和D的设计实现地图页、中心点与标记\n\n## 验收条件\n- [ ] 缺坐标不编造位置；marker.id与pointId区分；不改全局契约\n- [ ] 适用的自动检查通过，附实际验证\n\n## 前置依赖\nE02、B01、D01\n\n## 协作\nA组织，E审公共接口；C只地图、D只设计。不直接推main。\n\n## 对照39项功能表\n覆盖F4.1/F4.3/F4.4/F4.5/F4.10：底图、落点、顺序示意线、标记详情与列表联动。示意线明确标注，不代表实际步行路径。\n详见docs/feature-matrix.md。"
+  },
+  {
+    "code": "C02",
+    "role": "C",
+    "title": "[C02][C] 点位导航与地图接口接入",
+    "body": "## 认领\n角色C待认领。请评论角色与GitHub用户名。\n\n## 修改范围\nservices/map.js、pages/map/\n\n## 交付物\n仅对已核验GCJ-02点位接入实际导航，处理失败和平台声明\n\n## 验收条件\n- [ ] draft/越界坐标不导航；真实成功回调后才返回OK\n- [ ] 适用的自动检查通过，附实际验证\n\n## 前置依赖\nC01、B01\n\n## 协作\nA组织，E审公共接口；C只地图、D只设计。不直接推main。\n\n## 对照39项功能表\n覆盖F4.2/F4.6/F4.8/F4.9及F3.4/F3.5地图能力：定位、真实步行规划、附近POI、导航、预览DTO/起点。E负责业务页嵌入和服务端公共框架，地图密钥不进小程序。\n详见docs/feature-matrix.md。"
+  },
+  {
+    "code": "C03",
+    "role": "C",
+    "title": "[C03][C] 地图联调与异常验证",
+    "body": "## 认领\n角色C待认领。请评论角色与GitHub用户名。\n\n## 修改范围\n地图模块、地图测试及说明\n\n## 交付物\n补齐地图错误/空状态和真机证据；向E提交稳定接口结果\n\n## 验收条件\n- [ ] 地图模块单独可测试，不承担全项目架构和集成\n- [ ] 适用的自动检查通过，附实际验证\n\n## 前置依赖\nC02\n\n## 协作\nA组织，E审公共接口；C只地图、D只设计。不直接推main。\n\n## 对照39项功能表\n覆盖F4.7及地图十项的联调、异常和证据；点地铁站复用catalog.list({metroStation})。只写地图适配说明，全局架构归E。\n详见docs/feature-matrix.md。"
   },
   {
     "code": "D01",
-    "member": "成员2",
-    "title": "[D01][成员2待认领] 贵阳点位调查与证据整理",
-    "body": "## 认领\n成员2待认领。请在评论写“成员2认领 @GitHub用户名”。成员1为负责人 Ning-star0。\n\n## 修改范围\ndata/source/citywalk.xml、调查记录\n\n## 交付物\n整理不少于12个可用于路线的点位，核验地址、开放提示与GCJ-02坐标\n\n## 验收条件\n- [ ] 每个点位有来源、核验日期；坐标实测/地图人工复核；无虚构开放信息\n- [ ] npm run check通过\n- [ ] PR关联本Issue并说明验证方式\n\n## 前置依赖\nA01\n\n## 协作说明\n不直接向main提交；从main新建功能分支。跨目录改动请先与成员1协商。"
+    "role": "D",
+    "title": "[D01][D] 六类页面原型与交互设计",
+    "body": "## 认领\n角色D待认领。请评论角色与GitHub用户名。\n\n## 修改范围\ndocs/design.md、页面原型\n\n## 交付物\n设计六类页面及加载/空/错/草案状态\n\n## 验收条件\n- [ ] 设计可交接，D不承担页面编码\n- [ ] 适用的自动检查通过，附实际验证\n\n## 前置依赖\nA01、E01\n\n## 协作\nA组织，E审公共接口；C只地图、D只设计。不直接推main。\n\n## 对照39项功能表\n覆盖六页：home/routes/detail/map/checkins/mine。原表5类原型漏列个人中心，按F6补齐；用39个F编号标原型交互。\n详见docs/feature-matrix.md。"
   },
   {
     "code": "D02",
-    "member": "成员2",
-    "title": "[D02][成员2待认领] 6～8条贵阳路线数据整理",
-    "body": "## 认领\n成员2待认领。请在评论写“成员2认领 @GitHub用户名”。成员1为负责人 Ning-star0。\n\n## 修改范围\ndata/source/citywalk.xml、路线调查记录\n\n## 交付物\n按商圈/地铁组织6～8条路线，每条2～6点；记录距离、步行、停留耗时\n\n## 验收条件\n- [ ] 实地或可靠路线核验；来源可追溯；距离和耗时标估算；不用占位地铁站\n- [ ] npm run check通过\n- [ ] PR关联本Issue并说明验证方式\n\n## 前置依赖\nD01\n\n## 协作说明\n不直接向main提交；从main新建功能分支。跨目录改动请先与成员1协商。"
+    "role": "D",
+    "title": "[D02][D] 视觉规范与素材交接",
+    "body": "## 认领\n角色D待认领。请评论角色与GitHub用户名。\n\n## 修改范围\n设计规范、素材和组件设计清单\n\n## 交付物\n交付色彩、字体、间距、图标和组件视觉；将实现交给C/E\n\n## 验收条件\n- [ ] 不要求D编写WXSS、组件或JavaScript\n- [ ] 适用的自动检查通过，附实际验证\n\n## 前置依赖\nD01\n\n## 协作\nA组织，E审公共接口；C只地图、D只设计。不直接推main。\n\n## 对照39项功能表\n交付design token、组件规范、素材及缺图/空/加载/失败状态；E编码通用页面/组件，C编码地图，D不承担业务代码。\n详见docs/feature-matrix.md。"
   },
   {
-    "code": "X01",
-    "member": "成员3",
-    "title": "[X01][成员3待认领] XML/XSD审校与数据版本管理",
-    "body": "## 认领\n成员3待认领。请在评论写“成员3认领 @GitHub用户名”。成员1为负责人 Ning-star0。\n\n## 修改范围\ndata/schema/、data/source/、data/generated/\n\n## 交付物\n审查成员2数据；核对引用、来源、版本异文和GCJ-02坐标；重新生成输出\n\n## 验收条件\n- [ ] npm run data:check通过；verified记录人工审校；生成物和XML一起提交\n- [ ] npm run check通过\n- [ ] PR关联本Issue并说明验证方式\n\n## 前置依赖\nD01、D02\n\n## 协作说明\n不直接向main提交；从main新建功能分支。跨目录改动请先与成员1协商。"
+    "code": "D03",
+    "role": "D",
+    "title": "[D03][D] 两轮视觉走查",
+    "body": "## 认领\n角色D待认领。请评论角色与GitHub用户名。\n\n## 修改范围\ndocs/evidence/、设计问题清单\n\n## 交付物\n基于C/E实际页面截图检查视觉并提修改建议\n\n## 验收条件\n- [ ] 真实问题与复查记录，不由D承担功能修复代码\n- [ ] 适用的自动检查通过，附实际验证\n\n## 前置依赖\nD02、E03、C03\n\n## 协作\nA组织，E审公共接口；C只地图、D只设计。不直接推main。\n\n## 对照39项功能表\n两轮真实视觉走查，按F编号登记问题与复查结果。\n详见docs/feature-matrix.md。"
   },
   {
-    "code": "X02",
-    "member": "成员3",
-    "title": "[X02][成员3待认领] 构建器和数据负例扩充",
-    "body": "## 认领\n成员3待认领。请在评论写“成员3认领 @GitHub用户名”。成员1为负责人 Ning-star0。\n\n## 修改范围\nscripts/build_catalog.py、tests/test_catalog.py\n\n## 交付物\n补充异常数据测试；验证发布门禁与版本升级方案\n\n## 验收条件\n- [ ] 重复ID、坏引用、坐标越界、负耗时、缺来源、非连续站序均被拒绝；release拒绝草案\n- [ ] npm run check通过\n- [ ] PR关联本Issue并说明验证方式\n\n## 前置依赖\nA01\n\n## 协作说明\n不直接向main提交；从main新建功能分支。跨目录改动请先与成员1协商。"
+    "code": "E01",
+    "role": "E",
+    "title": "[E01][E] 整体架构与模块边界",
+    "body": "## 认领\n角色E（Ning-star0，架构负责人）。请评论角色与GitHub用户名。\n\n## 修改范围\ndocs/architecture.md、docs/interfaces.md、START_HERE.md\n\n## 交付物\n冻结A～F边界和总体架构；制定页面/服务/数据分层\n\n## 验收条件\n- [ ] C只负责地图，D只负责设计，其他成员可以按接口独立开发\n- [ ] 适用的自动检查通过，附实际验证\n\n## 前置依赖\nA01\n\n## 协作\nA组织，E审公共接口；C只地图、D只设计。不直接推main。\n\n## 对照39项功能表\n维护39项功能映射和六页边界；C仅地图、D仅设计。全局架构说明及XML/客户端/服务器分层归E。\n详见docs/feature-matrix.md。"
   },
   {
-    "code": "U01",
-    "member": "成员4",
-    "title": "[U01][成员4待认领] 发现页设计与主题入口",
-    "body": "## 认领\n成员4待认领。请在评论写“成员4认领 @GitHub用户名”。成员1为负责人 Ning-star0。\n\n## 修改范围\nminiprogram/pages/home/\n\n## 交付物\n将首页骨架改为正式发现页；提供主题/商圈入口及草案标记\n\n## 验收条件\n- [ ] 适配窄屏；空数据有提示；不在页面自行解析XML；附微信开发者工具截图\n- [ ] npm run check通过\n- [ ] PR关联本Issue并说明验证方式\n\n## 前置依赖\nA01\n\n## 协作说明\n不直接向main提交；从main新建功能分支。跨目录改动请先与成员1协商。"
+    "code": "E02",
+    "role": "E",
+    "title": "[E02][E] XML/JSON契约与公共服务",
+    "body": "## 认领\n角色E（Ning-star0，架构负责人）。请评论角色与GitHub用户名。\n\n## 修改范围\ncontracts/、公共services/、scripts/\n\n## 交付物\n维护结构校验、索引、缓存协议和地图适配接口\n\n## 验收条件\n- [ ] 坏数据不破坏原索引；公共接口测试通过\n- [ ] 适用的自动检查通过，附实际验证\n\n## 前置依赖\nE01\n\n## 协作\nA组织，E审公共接口；C只地图、D只设计。不直接推main。\n\n## 对照39项功能表\n维护可选profile/photoTags的数据全链路校验，分开area与businessDistrict；定义照片/地图后端契约，不能写成已部署。\n详见docs/feature-matrix.md。"
   },
   {
-    "code": "U02",
-    "member": "成员4",
-    "title": "[U02][成员4待认领] 路线列表、组合筛选与空状态",
-    "body": "## 认领\n成员4待认领。请在评论写“成员4认领 @GitHub用户名”。成员1为负责人 Ning-star0。\n\n## 修改范围\nminiprogram/pages/routes/\n\n## 交付物\n完善关键词/商圈/地铁/耗时组合筛选；增加重置和状态说明\n\n## 验收条件\n- [ ] 组合条件同时生效；以总耗时筛选；无结果可恢复；不丢失草案提示\n- [ ] npm run check通过\n- [ ] PR关联本Issue并说明验证方式\n\n## 前置依赖\nA01\n\n## 协作说明\n不直接向main提交；从main新建功能分支。跨目录改动请先与成员1协商。"
+    "code": "E03",
+    "role": "E",
+    "title": "[E03][E] 开发统筹与技术集成",
+    "body": "## 认领\n角色E（Ning-star0，架构负责人）。请评论角色与GitHub用户名。\n\n## 修改范围\n非地图业务pages、features/、components/、styles/、CI\n\n## 交付物\n按D的设计统筹非地图功能实现；整合C地图；技术审阅与更新回退\n\n## 验收条件\n- [ ] 七步流程状态明确；stub不假报成功；不把架构负责人写成组长\n- [ ] 适用的自动检查通过，附实际验证\n\n## 前置依赖\nE02、D01（最终集成另需C03）\n\n## 协作\nA组织，E审公共接口；C只地图、D只设计。不直接推main。\n\n## 对照39项功能表\n按39项功能协调非地图实现，复用C地图能力；框架阶段保留未实现状态。非地图开发在E02/D01后即可开始，最终集成再依赖C03，不要串行等全部地图完成。\n详见docs/feature-matrix.md。"
   },
   {
-    "code": "M01",
-    "member": "成员5",
-    "title": "[M01][成员5待认领] 路线详情与点位顺序展示",
-    "body": "## 认领\n成员5待认领。请在评论写“成员5认领 @GitHub用户名”。成员1为负责人 Ning-star0。\n\n## 修改范围\nminiprogram/pages/detail/\n\n## 交付物\n完善距离、步行/停留耗时拆分、顺序和点位介绍\n\n## 验收条件\n- [ ] 详情与XML一致；非法ID有返回入口；source/notice清晰；附截图\n- [ ] npm run check通过\n- [ ] PR关联本Issue并说明验证方式\n\n## 前置依赖\nA01\n\n## 协作说明\n不直接向main提交；从main新建功能分支。跨目录改动请先与成员1协商。"
+    "code": "F01",
+    "role": "F",
+    "title": "[F01][F] 接口和数据用例扩充",
+    "body": "## 认领\n角色F待认领。请评论角色与GitHub用户名。\n\n## 修改范围\ntests/、docs/test-plan.md\n\n## 交付物\n补齐边界和失败场景，以独立替身测试微信API\n\n## 验收条件\n- [ ] npm run check通过；断言覆盖失败而不是仅渲染\n- [ ] npm run check通过（适用代码/数据变更）\n- [ ] PR注明实际验证和未完成项\n\n## 前置依赖\nE02\n\n## 协作\nA组织分工，E审公共接口；不直接推main。不把架构负责人E写成组长。\n\n## 对照39项功能表\n以39个F编号组织用例；覆盖profile、片区/商圈交集、排序与缺省、photoTags、上传与地图失败，不只检查入口。\n详见docs/feature-matrix.md。"
   },
   {
-    "code": "M02",
-    "member": "成员5",
-    "title": "[M02][成员5待认领] 已核验点位地图导航",
-    "body": "## 认领\n成员5待认领。请在评论写“成员5认领 @GitHub用户名”。成员1为负责人 Ning-star0。\n\n## 修改范围\nminiprogram/pages/detail/、可新增services/navigation.js\n\n## 交付物\n使用wx.openLocation打开verified且有坐标的点位；补齐所需平台声明并真机验证\n\n## 验收条件\n- [ ] 拒绝draft/缺失或非法坐标；GCJ-02人工核验；接口失败有提示；不新增用户定位采集\n- [ ] npm run check通过\n- [ ] PR关联本Issue并说明验证方式\n\n## 前置依赖\nD01、M01\n\n## 协作说明\n不直接向main提交；从main新建功能分支。跨目录改动请先与成员1协商。"
+    "code": "F02",
+    "role": "F",
+    "title": "[F02][F] 微信工具、真机和异常验收",
+    "body": "## 认领\n角色F待认领。请评论角色与GitHub用户名。\n\n## 修改范围\ndocs/evidence/、docs/acceptance.md\n\n## 交付物\n组织微信工具编译、真机、离线/坏数据/权限异常；实现者提供证据\n\n## 验收条件\n- [ ] 写明环境、步骤、实际结果；不拿Node测试代替真机\n- [ ] npm run check通过（适用代码/数据变更）\n- [ ] PR注明实际验证和未完成项\n\n## 前置依赖\n各实现模块\n\n## 协作\nA组织分工，E审公共接口；不直接推main。不把架构负责人E写成组长。\n\n## 对照39项功能表\n记录六页、七步流程和地图十项实际结果；截图/真机录屏要有设备和版本，当前尚无平台验收通过。\n详见docs/feature-matrix.md。"
   },
   {
-    "code": "P01",
-    "member": "成员6",
-    "title": "[P01][成员6待认领] 收藏完善与本地打卡",
-    "body": "## 认领\n成员6待认领。请在评论写“成员6认领 @GitHub用户名”。成员1为负责人 Ning-star0。\n\n## 修改范围\nminiprogram/pages/mine/、services/favorites.js、独立checkins.js\n\n## 交付物\n实现按路线/点位打卡、取消、时间记录和持久化；保留收藏ID\n\n## 验收条件\n- [ ] 重启恢复；重复打卡规则明确；写入失败不报成功；收藏下架数据不被静默删除\n- [ ] npm run check通过\n- [ ] PR关联本Issue并说明验证方式\n\n## 前置依赖\nA01\n\n## 协作说明\n不直接向main提交；从main新建功能分支。跨目录改动请先与成员1协商。"
-  },
-  {
-    "code": "P02",
-    "member": "成员6",
-    "title": "[P02][成员6待认领] HTTPS数据更新、回退与测试证据",
-    "body": "## 认领\n成员6待认领。请在评论写“成员6认领 @GitHub用户名”。成员1为负责人 Ning-star0。\n\n## 修改范围\n独立services/update.js、pages/mine/、docs/acceptance.md\n\n## 交付物\n实现版本校验、网络/数据错误回退；准备部署说明与整体验收记录\n\n## 验收条件\n- [ ] 坏JSON和不支持版本不覆盖旧数据；请求超时可恢复；需成员1确认域名/路径后部署\n- [ ] npm run check通过\n- [ ] PR关联本Issue并说明验证方式\n\n## 前置依赖\nX02、P01\n\n## 协作说明\n不直接向main提交；从main新建功能分支。跨目录改动请先与成员1协商。"
+    "code": "F03",
+    "role": "F",
+    "title": "[F03][F] 文档统稿与演示材料",
+    "body": "## 认领\n角色F待认领。请评论角色与GitHub用户名。\n\n## 修改范围\ndocs/、真实演示素材\n\n## 交付物\n汇总各成员说明与截图，整理手册、PPT、讲稿和录屏\n\n## 验收条件\n- [ ] 与实际源码/数据规模一致；未验证部分明确\n- [ ] npm run check通过（适用代码/数据变更）\n- [ ] PR注明实际验证和未完成项\n\n## 前置依赖\nF02、各成员材料\n\n## 协作\nA组织分工，E审公共接口；不直接推main。不把架构负责人E写成组长。\n\n## 对照39项功能表\n统稿需求说明、系统设计、数据说明、测试报告、用户手册5类文档；PPT至少15页，附讲稿、真实截图/录屏和素材包。内容来自各责任人的真实交付。\n详见docs/feature-matrix.md。"
   }
 ]

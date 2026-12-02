@@ -2,6 +2,8 @@
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
   <xs:simpleType name="NonBlank"><xs:restriction base="xs:token"><xs:minLength value="1"/><xs:maxLength value="2000"/></xs:restriction></xs:simpleType>
   <xs:simpleType name="Status"><xs:restriction base="xs:string"><xs:enumeration value="draft"/><xs:enumeration value="verified"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="Difficulty"><xs:restriction base="xs:string"><xs:enumeration value="easy"/><xs:enumeration value="medium"/><xs:enumeration value="hard"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="Theme"><xs:restriction base="xs:string"><xs:enumeration value="饮食"/><xs:enumeration value="观光"/><xs:enumeration value="夜景"/><xs:enumeration value="亲子"/><xs:enumeration value="文艺"/><xs:enumeration value="滨河"/></xs:restriction></xs:simpleType>
   <xs:simpleType name="Distance"><xs:restriction base="xs:decimal"><xs:minExclusive value="0"/><xs:maxInclusive value="50"/></xs:restriction></xs:simpleType>
   <xs:simpleType name="Id"><xs:restriction base="xs:ID"><xs:pattern value="gy[pr]_[0-9]{3,6}"/></xs:restriction></xs:simpleType>
   <xs:simpleType name="Minutes"><xs:restriction base="xs:nonNegativeInteger"><xs:maxInclusive value="1440"/></xs:restriction></xs:simpleType>
@@ -18,6 +20,7 @@
             <xs:element name="latitude" type="Latitude"/><xs:element name="longitude" type="Longitude"/>
           </xs:sequence><xs:attribute name="system" type="xs:string" use="required" fixed="gcj02"/></xs:complexType></xs:element>
           <xs:element name="notice" type="NonBlank"/><xs:element name="sources" type="Sources" minOccurs="0"/>
+          <xs:element name="photoTags" minOccurs="0"><xs:complexType><xs:sequence><xs:element name="tag" type="NonBlank" minOccurs="1" maxOccurs="8"/></xs:sequence></xs:complexType></xs:element>
         </xs:sequence><xs:attribute name="id" type="Id" use="required"/><xs:attribute name="status" type="Status" use="required"/></xs:complexType></xs:element>
       </xs:sequence></xs:complexType></xs:element>
       <xs:element name="routes"><xs:complexType><xs:sequence>
@@ -31,6 +34,16 @@
             <xs:attribute name="stayMinutes" type="Minutes" use="required"/><xs:attribute name="walkMinutesFromPrevious" type="Minutes" use="required"/>
           </xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element>
           <xs:element name="notice" type="NonBlank"/><xs:element name="sources" type="Sources" minOccurs="0"/>
+          <xs:element name="profile" minOccurs="0"><xs:complexType><xs:sequence>
+            <xs:element name="area" type="NonBlank" minOccurs="0"/>
+            <xs:element name="businessDistrict" type="NonBlank" minOccurs="0"/>
+            <xs:element name="cover" type="NonBlank" minOccurs="0"/>
+            <xs:element name="difficulty" type="Difficulty" minOccurs="0"/>
+            <xs:element name="bestTime" type="NonBlank" minOccurs="0"/>
+            <xs:element name="audiences" minOccurs="0"><xs:complexType><xs:sequence><xs:element name="audience" type="NonBlank" minOccurs="1" maxOccurs="8"/></xs:sequence></xs:complexType></xs:element>
+            <xs:element name="themes" minOccurs="0"><xs:complexType><xs:sequence><xs:element name="theme" type="Theme" minOccurs="1" maxOccurs="6"/></xs:sequence></xs:complexType></xs:element>
+            <xs:element name="startPointRef" type="xs:IDREF" minOccurs="0"/>
+          </xs:sequence></xs:complexType></xs:element>
         </xs:sequence><xs:attribute name="id" type="Id" use="required"/><xs:attribute name="status" type="Status" use="required"/></xs:complexType></xs:element>
       </xs:sequence></xs:complexType></xs:element>
     </xs:sequence>
@@ -40,5 +53,6 @@
     </xs:complexType>
     <xs:key name="PointIds"><xs:selector xpath="points/point"/><xs:field xpath="@id"/></xs:key>
     <xs:keyref name="StopPoints" refer="PointIds"><xs:selector xpath="routes/route/stops/stop"/><xs:field xpath="@pointRef"/></xs:keyref>
+    <xs:keyref name="StartPoints" refer="PointIds"><xs:selector xpath="routes/route/profile/startPointRef"/><xs:field xpath="."/></xs:keyref>
   </xs:element>
 </xs:schema>

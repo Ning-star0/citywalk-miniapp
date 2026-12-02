@@ -38,7 +38,7 @@ verified点位必须有来源和完整坐标；verified路线必须有来源，�
 
 ## 调查与来源
 
-成员2负责调查事实：点位入口、开放条件、步行连通性、商圈、地铁出口、距离和耗时。
+角色B负责调查事实：点位入口、开放条件、步行连通性、片区、地铁出口、距离和耗时；E审核数据契约，F检查验收证据。
 每项verified记录至少包含一条可追溯来源；优先政府、景区或交通运营方公告，结合实测记录。
 禁止将估计值写成实时数据；服务端或脚本无法证明记录真实性，verified必须经过人工审校。
 当前两条草案仅用于联调，不是旅游推荐，不将名称后的“待核验”当成正式点位名。
@@ -51,7 +51,7 @@ verified点位必须有来源和完整坐标；verified路线必须有来源，�
 </sources>
 ```
 
-示例URL不能用于完成真实核验。成员3需在数据审校时检查是否为真实有效页面。
+示例URL不能用于完成真实核验。B需提交真实来源，E/F在审校时检查。
 
 ## 输出契约
 
@@ -59,3 +59,8 @@ JSON根字段：schemaVersion、datasetVersion、city、updatedAt、points、rou
 points坐标缺失时coordinates=null；存在时为system、latitude、longitude对象。
 routes新增walkingMinutes、stayingMinutes、totalMinutes三个派生字段。
 stop.pointRef转换为pointId；客户端detail()再展开point，不在输出中复制整份点位。
+
+## 功能清单扩展
+可选profile与photoTags已在本版XSD、构建器和客户端校验中实现，详见[data-profile.md](data-profile.md)。
+原XML仍可构建，不需要为联调编造新片区、封面或人群。六类主题与自由tags分开。
+原district历史含义为商圈；新功能使用profile.area与profile.businessDistrict分别筛选，禁止把原district直接解释成片区。

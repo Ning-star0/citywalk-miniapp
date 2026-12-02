@@ -1,0 +1,30 @@
+{
+  "roles": {
+    "A": {
+      "name": "组长/需求/验收",
+      "github": null
+    },
+    "B": {
+      "name": "数据",
+      "github": null
+    },
+    "C": {
+      "name": "地图（仅地图）",
+      "github": null
+    },
+    "D": {
+      "name": "设计（不编码）",
+      "github": null
+    },
+    "E": {
+      "name": "整体架构",
+      "github": "Ning-star0"
+    },
+    "F": {
+      "name": "测试/文档/演示",
+      "github": null
+    }
+  },
+  "unclaimedImplementation": [],
+  "note": "A组织；C只负责地图；D只负责设计；E负责整体架构并统筹非地图开发；F测试统稿。账号待实际认领后登记。"
+}

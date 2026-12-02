@@ -29,6 +29,43 @@ class CatalogContractTests(unittest.TestCase):
     def test_draft_release_denied(self):
         with self.assertRaisesRegex(ValueError,"draft"):self.build(release=True)
 
+    def test_optional_profile_and_photo_tags_round_trip(self):
+        route=self.root.find("routes/route")
+        profile=ET.SubElement(route,"profile")
+        ET.SubElement(profile,"area").text="测试片区"
+        ET.SubElement(profile,"businessDistrict").text="测试商圈"
+        ET.SubElement(profile,"difficulty").text="medium"
+        ET.SubElement(profile,"bestTime").text="测试时段"
+        ET.SubElement(ET.SubElement(profile,"audiences"),"audience").text="测试人群"
+        ET.SubElement(ET.SubElement(profile,"themes"),"theme").text="夜景"
+        ET.SubElement(profile,"startPointRef").text="gyp_001"
+        ET.SubElement(ET.SubElement(self.root.find("points/point"),"photoTags"),"tag").text="测试任务"
+        data=self.build()
+        self.assertEqual(data["routes"][0]["profile"]["area"],"测试片区")
+        self.assertEqual(data["routes"][0]["profile"]["businessDistrict"],"测试商圈")
+        self.assertEqual(data["routes"][0]["profile"]["themes"],["夜景"])
+        self.assertEqual(data["routes"][0]["profile"]["startPointId"],"gyp_001")
+        self.assertIsNone(data["routes"][1]["profile"])
+        self.assertEqual(data["points"][0]["photoTags"],["测试任务"])
+        self.assertEqual(data["points"][1]["photoTags"],[])
+
+    def test_invalid_profile_enum_rejected(self):
+        profile=ET.SubElement(self.root.find("routes/route"),"profile")
+        ET.SubElement(profile,"difficulty").text="unknown"
+        with self.assertRaises(ValueError):self.build()
+
+    def test_unknown_start_point_rejected(self):
+        profile=ET.SubElement(self.root.find("routes/route"),"profile")
+        ET.SubElement(profile,"startPointRef").text="gyp_999"
+        with self.assertRaises(ValueError):self.build()
+
+    def test_duplicate_themes_rejected(self):
+        profile=ET.SubElement(self.root.find("routes/route"),"profile")
+        themes=ET.SubElement(profile,"themes")
+        ET.SubElement(themes,"theme").text="夜景"
+        ET.SubElement(themes,"theme").text="夜景"
+        with self.assertRaisesRegex(ValueError,"主题不可重复"):self.build()
+
     def test_duplicate_id(self):
         items=self.root.find("points")
         items.append(copy.deepcopy(items[0]))

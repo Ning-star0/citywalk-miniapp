@@ -1,71 +1,41 @@
 # 贵阳城市微旅
 
-基于 XML 轻量级数据的 Citywalk 微信小程序。团队六人，成员1负责架构与集成，成员2～6按 Issue 自行认领。
+XML驱动的轻量级Citywalk微信小程序，v0.3团队填充框架。先读[START_HERE](START_HERE.md)。
 
-当前交付是 **v0.1 架构与项目骨架**，不是已完成的旅游攻略产品。当前2条路线、3个点位均为未实地核验的联调草案。地图导航、打卡、联网更新及真机验证留给对应成员。
+## 本次提供
+- XML/XSD → JSON/JS构建链，数据版本1保持兼容。
+- 首页、列表、详情、地图、打卡、我的六类页面与七步主流程入口。
+- 统一数据服务、运行时校验、ID索引、返回副本及替换接口。
+- 可复用路线卡片、样式变量。
+- 参照表格的39项功能映射、可选XML扩展、独立片区/商圈筛选和排序服务；部分页面尚未接入。
+- 照片与地图后续服务的边界见server/README.md；未部署该后端。
+- 地图、打卡、更新的稳定接口与诚实stub。
+- A～F六角色任务卡、18项待认领任务、PR模板和CI。
 
-## 快速运行
+## 状态
+真实源数据仍只有3个点位、2条draft路线。导航、打卡、在线更新未完成，不能作为已实现功能验收。
+8条路线/59点位/51路段为候选目标；每条路线不共享点位时数量关系才为59-8=51。
+当前小程序未在微信开发者工具或真机上验证，不以Node测试代替平台验证。
 
-环境：Node.js 20+、Python 3.9+、xmllint、微信开发者工具。
-
+## 技术与命令
 ```sh
 npm run data:build
 npm run check
+npm run data:release
 ```
+最后一个命令在当前draft数据下应失败，这是发布门禁，不是故障。
+Node.js 20+、Python 3.9+、xmllint；无第三方npm依赖。
+默认随包数据，服务器数据地址为空，未部署新服务或改动已有诗词项目。
 
-无 npm 第三方依赖，不必安装云服务。macOS通常自带xmllint；Ubuntu使用libxml2-utils；Windows团队可用WSL完成数据构建，微信开发者工具仍在Windows导入同一份项目。
+## 文档
+- [架构与模块边界](docs/architecture.md)
+- [公共接口与DTO](docs/interfaces.md)
+- [XML规范](docs/xml-contract.md)
+- [39项功能及负责人](docs/feature-matrix.md)
+- [片区/商圈/主题/拍照任务数据](docs/data-profile.md)
+- [六人分工](docs/team-tasks.md)
+- [GitHub协作](CONTRIBUTING.md)
+- [模块验收](docs/acceptance.md)
 
-微信开发者工具导入 **本仓库根目录**，填写自己的AppID（配置当前为touristappid），点击编译。不要只导入miniprogram目录。项目尚未在微信开发者工具编译或真机验证。
-
-## 架构
-
-```mermaid
-flowchart LR
-  A[人工调查与来源记录] --> B[citywalk.xml]
-  C[citywalk.xsd] --> D[校验与转换脚本]
-  B --> D
-  D --> E[catalog.json]
-  D --> F[随包catalog.js]
-  F --> G[数据访问服务与ID索引]
-  G --> H[小程序四个页面]
-  H --> I[本地收藏与后续打卡]
-  E -. 后续成员6接入 .-> J[HTTPS静态目录]
-  J -. 更新验证及失败回退待实现 .-> G
-```
-
-## 目录
-
-```text
-data/source/             XML唯一主数据源
-data/schema/             XSD约束
-data/generated/          自动生成JSON，禁止手动维护
-scripts/                 构建、校验及任务发布脚本
-miniprogram/
-  data/                  自动生成的运行时数据
-  services/              公共数据接口与收藏服务
-  pages/                 首页、路线、详情、我的
-docs/                    架构、数据规范、六人分工、协作、验收
-tests/                   数据负例与服务逻辑测试
-.github/                 CI、Issue模板、PR模板与任务清单
-```
-
-## 成员先读
-
-1. [架构设计](docs/architecture.md)
-2. [XML数据规范](docs/xml-contract.md)
-3. [六人任务与认领规则](docs/team-tasks.md)
-4. [GitHub协作](CONTRIBUTING.md)
-5. [验收与演示](docs/acceptance.md)
-
-数据修改后运行 `npm run data:build`，把XML和生成物一起提交。CI会拒绝生成物漂移。
-
-## 数据发布
-
-`npm run data:release` 仅在所有路线和点位均为verified且具备规定来源/坐标时导出dist/catalog.json。当前草案执行此命令失败是预期行为。
-
-后续部署拟使用既有服务器的独立路径，尚未部署、不改动诗词项目；参见[部署边界](docs/deployment.md)。
-
-## GitHub状态
-
-远程仓库计划名：`Ning-star0/guiyang-citywalk`。以实际创建结果为准。
-本地的 `.github/tasks.json` 保存六人共12项可发布Issue任务。未获得成员账号时不伪造assignee，成员先评论认领，由负责人登记或分配。
+仓库：[Ning-star0/citywalk-miniapp](https://github.com/Ning-star0/citywalk-miniapp)。
+A为组长，E（Ning-star0）为架构/核心开发负责人。GitHub仓库所有者与小组组长不等同。

@@ -1,36 +1,31 @@
-# GitHub协作规则
+# 团队协作
+先读START_HERE.md和docs/interfaces.md。A是组长，E（Ning-star0）负责整体架构和技术审阅。
 
-## 首次加入
-
-成员使用自己的GitHub账号。加入仓库后：
+## 工作流
 ```sh
-git clone <实际仓库URL>
-cd guiyang-citywalk
-git switch -c feat/member4-route-filters
+git switch main
+git pull --ff-only
+git switch -c feat/C01-map-view
 npm run check
+git add <自己的文件>
+git commit -m "feat(C01): 地图页展示"
+git push -u origin feat/C01-map-view
 ```
+从未合并框架分支开工前先与E约定基线。PR关联任务，由E技术审阅、A业务验收。
 
-主分支使用main，不增加一条长期dev分支。每项Issue对应一个短期分支：
-feat/memberN-topic、fix/memberN-topic、data/member2-topic、docs/memberN-topic。
+## 文件边界
+B维护XML和证据；C只改地图页、地图服务及地图专用素材；D交原型和设计文档，不写组件/页面代码。
+E维护架构、公共服务与非地图代码实现；F组织测试和验收材料；A维护需求与组织记录。
+跨模块接口变更先提Issue请E审核。D向C/E交设计规范，由C/E实现。
 
-## 提交与合并
+## 门槛
+代码/数据变更须npm run check通过；XML变更运行npm run data:build并一起提交生成物。
+stub只有真实实现并验证后才能改成OK；平台能力需微信工具/真机验证。
+不直接push main，保护规则以实际GitHub设置为准。
+不要提交密钥、AppSecret、本机私有配置或无关实验材料。
 
-1. 从最新main建分支，在Issue中声明认领。
-2. 只修改自己任务涉及的目录；跨模块变更先协商。
-3. 修改XML后执行npm run data:build并一起提交生成物。
-4. 运行npm run check；页面变更附微信开发者工具截图及测试步骤。
-5. 提交Pull Request，正文写Closes #实际Issue号，说明交付与未完成项。
-6. 成员1审阅并合并，数据相关PR同时由成员3复核。
-7. 普通成员不直接push main；保护规则需负责人在GitHub实际启用，模板本身不会自动保护分支。
-
-## 敏感信息
-
-不提交AppSecret、密钥、令牌、.env、服务器密码或project.private.config.json。
-project.config.json保留touristappid。各成员在本机开发者工具中选择自己的AppID。
-不要把本机绝对路径、其他课程资料或服务器配置中无关的秘密上传到仓库。
-
-## 推荐仓库设置
-
-建议私有仓库；开启Issues；为main要求PR和CI检查（套餐不支持时执行人工审阅）。
-CODEOWNERS目前仅登记架构负责人；成员账号齐全后再添加目录负责人。
-GitHub Project看板可使用Todo、In progress、Review、Done四列；尚未自动创建。
+## 参考表格的贡献要求
+每人至少3次有意义的commit，提交信息说明具体变化，不使用单独的update；至少1个自己的PR最终合并main。
+可用feature/A-requirements、feature/B-data、feature/C-map、feature/D-design、feature/E-architecture、feature/F-docs；已有feat/分支可继续使用。
+E先交框架示范PR，A组织认领；分支可以按任务再细分，不能靠拆分无意义改动凑commit。
+PR写明F功能编号、修改内容与实际验证。main保护是目标要求，本文不会代替GitHub上的真实保护设置。
