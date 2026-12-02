@@ -1,0 +1,10 @@
+/* D维护设计变量，业务页面优先复用。 */
+page {
+  --color-bg: #f5f7f4;
+  --color-surface: #ffffff;
+  --color-text: #203b32;
+  --color-muted: #71867b;
+  --color-primary: #176c5a;
+  --radius-card: 20rpx;
+  --space-page: 32rpx;
+}

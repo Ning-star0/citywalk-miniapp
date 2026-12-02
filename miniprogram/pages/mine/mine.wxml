@@ -1,1 +1,7 @@
-<view class="page"><view class="kicker">MY CITYWALK</view><view class="title">我的微旅</view><view class="heading">收藏路线 · {{routes.length}}</view><view class="card" wx:for="{{routes}}" wx:key="id" data-id="{{item.id}}" bindtap="open"><view class="name">{{item.name}}</view><view class="muted">{{item.distanceKm}} km · {{item.totalMinutes}} 分钟</view></view><view class="empty" wx:if="{{!routes.length}}">还没有收藏，去路线库看看吧。</view><view class="card"><view class="name">打卡记录与数据更新</view><view class="muted">成员6接入，具体任务见团队分工。当前收藏仅保存在本机。</view></view></view>
+<view class="page"><view class="kicker">MY CITYWALK</view><view class="title">我的微旅</view>
+<view class="heading">收藏路线 · {{routes.length}}</view><route-card wx:for="{{routes}}" wx:key="id" route="{{item}}" bind:open="open"/>
+<view class="empty" wx:if="{{!routes.length}}">还没有收藏，去路线库看看吧。</view>
+<view class="heading">打卡记录</view><view class="card" wx:for="{{checkins}}" wx:key="id"><view>{{item.routeId}}</view><view class="muted">{{item.createdAt}}</view></view>
+<view class="muted" wx:if="{{!checkins.length}}">暂无打卡记录，模块待E接入。</view>
+<button class="button secondary" bindtap="update" loading="{{busy}}" disabled="{{busy}}">检查路线数据更新</button>
+<view class="muted" aria-live="polite">{{message}}</view></view>

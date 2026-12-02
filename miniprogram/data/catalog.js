@@ -1,16 +1,16 @@
 // 自动生成，请修改data/source/citywalk.xml
 module.exports = {
   "schemaVersion": 1,
-  "datasetVersion": "2026-11-11.1",
+  "datasetVersion": "2026-12-02.framework1",
   "city": "贵阳",
-  "updatedAt": "2026-11-11",
+  "updatedAt": "2026-12-02",
   "points": [
     {
       "id": "gyp_001",
       "status": "draft",
       "name": "甲秀楼（待核验）",
       "category": "文化地标",
-      "address": "待成员2调查补全",
+      "address": "待角色B调查补全",
       "description": "示例点位；开放情况、位置、步行入口和介绍来源需要核验。",
       "notice": "未核验，暂不支持地图导航。",
       "coordinates": null,
@@ -21,7 +21,7 @@ module.exports = {
       "status": "draft",
       "name": "青云路（待核验）",
       "category": "街区",
-      "address": "待成员2调查补全",
+      "address": "待角色B调查补全",
       "description": "示例点位；街区范围、通行条件和适宜停留点需要核验。",
       "notice": "未核验，不提供营业时间承诺。",
       "coordinates": null,
@@ -32,7 +32,7 @@ module.exports = {
       "status": "draft",
       "name": "文昌阁（待核验）",
       "category": "文化地标",
-      "address": "待成员2调查补全",
+      "address": "待角色B调查补全",
       "description": "用于演示路线引用同一份点位数据，实际内容由团队调查补充。",
       "notice": "未核验，暂不支持地图导航。",
       "coordinates": null,

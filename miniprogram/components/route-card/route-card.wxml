@@ -1,0 +1,5 @@
+<view wx:if="{{route}}" class="card" bindtap="open" role="button" aria-label="{{route.name}}">
+  <view class="name">{{route.name}}</view><text class="tag {{route.status==='draft'?'draft':''}}">{{route.status==='draft'?'待核验草案':'已核验'}}</text>
+  <view class="muted">{{route.district}} · {{route.metroStation}}</view>
+  <view>{{route.distanceKm}} km · 约 {{route.totalMinutes}} 分钟 · {{route.stops.length}} 个点位</view>
+</view>

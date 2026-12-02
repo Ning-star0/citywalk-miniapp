@@ -1,6 +1,10 @@
-const repo=require('../../services/catalog');const config=require('../../config');
+// E维护业务，D维护组件，C维护数据服务。
+const repo=require('../../services/catalog'),config=require('../../config');
 Page({
- data:{city:repo.catalog.city,version:repo.catalog.datasetVersion,routes:repo.list({includeDrafts:config.includeDrafts})},
- open(e){wx.navigateTo({url:'/pages/detail/detail?id='+e.currentTarget.dataset.id});},
+ data:{city:'',version:'',routes:[],districts:[]},
+ onShow(){const meta=repo.metadata();this.setData({city:meta.city,version:meta.datasetVersion,
+  routes:repo.list({includeDrafts:config.includeDrafts}),districts:repo.facets({includeDrafts:config.includeDrafts}).districts.filter(d=>d!=='全部')});},
+ open(e){wx.navigateTo({url:'/pages/detail/detail?id='+e.detail.id});},
+ district(e){getApp().globalData.pendingFilter={district:e.currentTarget.dataset.value};wx.switchTab({url:'/pages/routes/routes'});},
  routes(){wx.switchTab({url:'/pages/routes/routes'});}
 });

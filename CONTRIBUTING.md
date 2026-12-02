@@ -1,36 +1,33 @@
-# GitHub协作规则
+# 团队协作
 
-## 首次加入
+先读START_HERE.md和docs/interfaces.md。
+A是组织组长；C（Ning-star0）是技术负责人。各成员用自己的GitHub账号认领任务，不冒名提交。
 
-成员使用自己的GitHub账号。加入仓库后：
+## 工作流
 ```sh
-git clone <实际仓库URL>
-cd guiyang-citywalk
-git switch -c feat/member4-route-filters
+git switch main
+git pull --ff-only
+git switch -c feat/E01-route-pages
 npm run check
+git add <自己的文件>
+git commit -m "feat(E01): 完善路线列表"
+git push -u origin feat/E01-route-pages
 ```
+随后创建PR，关联对应Issue，由C做技术审阅，A确认业务范围。
+从框架分支抢先开工时，必须先与C约定基线，避免框架未合并导致重复实现。
 
-主分支使用main，不增加一条长期dev分支。每项Issue对应一个短期分支：
-feat/memberN-topic、fix/memberN-topic、data/member2-topic、docs/memberN-topic。
+## 文件边界
+B改XML及核验记录；C改contracts/services/map/update；D改styles/components；
+E改四个业务pages/checkins；F改tests和验收材料；A改需求和会议/验收记录。
+跨目录变化先在Issue说明。D改页面视觉时，应先交原型/组件，再与E约定小PR，避免同时重写同个WXML。
 
-## 提交与合并
+## 合并门槛
+npm run check通过。XML变化先npm run data:build，生成物与源文件一起提交。
+页面变化附微信工具验证；平台权限/API需要真机验证。
+每个stub实现补上测试，不能把NOT_IMPLEMENTED换成假成功。
+默认不直接push main，分支保护是否生效以实际GitHub设置为准。
 
-1. 从最新main建分支，在Issue中声明认领。
-2. 只修改自己任务涉及的目录；跨模块变更先协商。
-3. 修改XML后执行npm run data:build并一起提交生成物。
-4. 运行npm run check；页面变更附微信开发者工具截图及测试步骤。
-5. 提交Pull Request，正文写Closes #实际Issue号，说明交付与未完成项。
-6. 成员1审阅并合并，数据相关PR同时由成员3复核。
-7. 普通成员不直接push main；保护规则需负责人在GitHub实际启用，模板本身不会自动保护分支。
-
-## 敏感信息
-
-不提交AppSecret、密钥、令牌、.env、服务器密码或project.private.config.json。
-project.config.json保留touristappid。各成员在本机开发者工具中选择自己的AppID。
-不要把本机绝对路径、其他课程资料或服务器配置中无关的秘密上传到仓库。
-
-## 推荐仓库设置
-
-建议私有仓库；开启Issues；为main要求PR和CI检查（套餐不支持时执行人工审阅）。
-CODEOWNERS目前仅登记架构负责人；成员账号齐全后再添加目录负责人。
-GitHub Project看板可使用Todo、In progress、Review、Done四列；尚未自动创建。
+## 配置
+不提交密钥、地图Key、AppSecret、.env或project.private.config.json。
+本机AppID由各成员在工具中配置。仓库保持touristappid。
+协作分支与PR不得包含无关课程资料或API实验原始记录。

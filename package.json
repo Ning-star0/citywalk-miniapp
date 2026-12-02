@@ -1,9 +1,10 @@
 {
   "name": "guiyang-citywalk",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "贵阳城市微旅：XML 驱动的轻量级微信小程序骨架",
+  "description": "贵阳城市微旅：可供A～F六人按模块填充的微信小程序框架",
   "scripts": {
+    "assets:build": "node scripts/build-marker.cjs",
     "data:build": "python3 scripts/build_catalog.py",
     "data:check": "python3 scripts/build_catalog.py --check",
     "data:release": "python3 scripts/build_catalog.py --release --outdir dist",

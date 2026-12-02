@@ -1,0 +1,33 @@
+{
+  "roles": {
+    "A": {
+      "name": "组长/需求/验收",
+      "github": null
+    },
+    "B": {
+      "name": "数据",
+      "github": null
+    },
+    "C": {
+      "name": "整体架构",
+      "github": "Ning-star0"
+    },
+    "D": {
+      "name": "设计/组件",
+      "github": null
+    },
+    "E": {
+      "name": "业务开发",
+      "github": null
+    },
+    "F": {
+      "name": "测试/文档/演示",
+      "github": null
+    }
+  },
+  "unclaimedImplementation": [
+    "地图实际导航与路径服务接入",
+    "在线更新与缓存恢复"
+  ],
+  "note": "未认领实现任务由A协调，C负责接口和集成审查，不默认把全部实现归C。"
+}
