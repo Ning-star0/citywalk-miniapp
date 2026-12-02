@@ -6,7 +6,7 @@
 常见失败：INVALID_DATA、INVALID_POINT、INVALID_ROUTE、NOT_CONFIGURED、NETWORK_ERROR、STORAGE_ERROR。
 页面展示message，不能仅因为Promise resolve就弹出“成功”。
 
-## 数据服务 services/catalog.js（C维护）
+## 数据服务 services/catalog.js（E维护）
 - list({keyword,district,metroStation,theme,maxMinutes,includeDrafts}) → Route[]。
 - detail(routeId) → ExpandedRoute|null；每个stop新增point。
 - facets({includeDrafts}) → {districts:string[],metros:string[],themes:string[]}，首项均为全部。
@@ -49,18 +49,18 @@ list() → routeId[]；toggle(routeId) → boolean（收藏后的状态）。
 - 失败不修改缓存；写入完成才返回ok:true。
 - 当前implemented=false，list返回[]、toggle返回NOT_IMPLEMENTED。
 
-## 更新 features/update/index.js（C定协议，实现者待认领）
+## 更新 features/update/index.js（E负责架构与实现统筹）
 refresh() → Promise<Result>；成功data={datasetVersion,routeCount,pointCount}。
 配置→超时请求→响应状态→validate→版本策略→缓存写入→replace。
 不支持结构版本、JSON解析失败、数据校验失败、缓存失败均保留旧数据。
 不得把服务端任意内容写入缓存后才验证。首次离线仍能使用随包数据。
 当前implemented=false，仅返回NOT_IMPLEMENTED，不发出网络请求。
 
-## 组件 components/route-card（D维护）
+## 组件 components/route-card（D交设计，E统筹编码）
 输入：route:Route|null。输出：open事件，detail={id:routeId}。
 组件只展示并发事件，不调用navigateTo、不收藏、不解析数据。
 页面通过bind:open绑定处理函数，用e.detail.id取业务ID。
 
 ## 变更规则
-任何人不得自行改导出名、缓存键、字段含义；先提契约Issue，由C审核。
+任何人不得自行改导出名、缓存键、字段含义；先提契约Issue，由E审核。
 不要将旧issue编号A01误解为“你是组长”；角色按本轮A～F表执行。

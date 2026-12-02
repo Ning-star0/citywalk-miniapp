@@ -1,9 +1,12 @@
 # B：数据调查与维护
 
-先读START_HERE.md和docs/interfaces.md，再按本任务卡开工。
-实际执行人用自己的GitHub账号认领；不虚构成员姓名或完成状态。
+先读START_HERE.md和docs/interfaces.md，再按本卡开工。
+A组织分工，E维护架构与公共接口。C只负责地图，D只负责设计。
 
-## B01 点位与来源数据填充
+## [B01][B] [B01][B] 点位与来源数据填充
+### 认领
+角色B待认领。请评论角色与GitHub用户名。
+
 ### 修改范围
 data/source/citywalk.xml、docs/data-review.md
 
@@ -16,12 +19,15 @@ data/source/citywalk.xml、docs/data-review.md
 - [ ] PR注明实际验证和未完成项
 
 ### 前置依赖
-C01
+E01
 
 ### 协作
-A组织分工，C审公共接口；不直接推main。不把技术负责人C写成组长。
+A组织分工，E审公共接口；不直接推main。不把架构负责人E写成组长。
 
-## B02 路线、路段与耗时填充
+## [B02][B] [B02][B] 路线、路段与耗时填充
+### 认领
+角色B待认领。请评论角色与GitHub用户名。
+
 ### 修改范围
 data/source/citywalk.xml
 
@@ -37,9 +43,12 @@ data/source/citywalk.xml
 B01
 
 ### 协作
-A组织分工，C审公共接口；不直接推main。不把技术负责人C写成组长。
+A组织分工，E审公共接口；不直接推main。不把架构负责人E写成组长。
 
-## B03 质量审校与生成物提交
+## [B03][B] [B03][B] 质量审校与生成物提交
+### 认领
+角色B待认领。请评论角色与GitHub用户名。
+
 ### 修改范围
 data/generated/、miniprogram/data/、核验表
 
@@ -55,13 +64,6 @@ data/generated/、miniprogram/data/、核验表
 B01、B02
 
 ### 协作
-A组织分工，C审公共接口；不直接推main。不把技术负责人C写成组长。
+A组织分工，E审公共接口；不直接推main。不把架构负责人E写成组长。
 
-## 开工示例
-```sh
-git switch main
-git pull --ff-only
-git switch -c feat/B01-module
-npm run check
-```
-没有正式功能的stub保持NOT_IMPLEMENTED。修改完成后新增自己的验收用例，再提交PR。
+认领后使用自己的账号开分支、提交PR，保留真实交付与验证记录。设计任务不强制编码；功能stub不假报成功。

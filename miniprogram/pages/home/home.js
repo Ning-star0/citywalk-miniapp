@@ -1,4 +1,4 @@
-// E维护业务，D维护组件，C维护数据服务。
+// E统筹业务、组件与公共服务；D只交设计；C只负责地图。
 const repo=require('../../services/catalog'),config=require('../../config');
 Page({
  data:{city:'',version:'',routes:[],districts:[]},

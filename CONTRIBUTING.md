@@ -1,33 +1,25 @@
 # 团队协作
-
-先读START_HERE.md和docs/interfaces.md。
-A是组织组长；C（Ning-star0）是技术负责人。各成员用自己的GitHub账号认领任务，不冒名提交。
+先读START_HERE.md和docs/interfaces.md。A是组长，E（Ning-star0）负责整体架构和技术审阅。
 
 ## 工作流
 ```sh
 git switch main
 git pull --ff-only
-git switch -c feat/E01-route-pages
+git switch -c feat/C01-map-view
 npm run check
 git add <自己的文件>
-git commit -m "feat(E01): 完善路线列表"
-git push -u origin feat/E01-route-pages
+git commit -m "feat(C01): 地图页展示"
+git push -u origin feat/C01-map-view
 ```
-随后创建PR，关联对应Issue，由C做技术审阅，A确认业务范围。
-从框架分支抢先开工时，必须先与C约定基线，避免框架未合并导致重复实现。
+从未合并框架分支开工前先与E约定基线。PR关联任务，由E技术审阅、A业务验收。
 
 ## 文件边界
-B改XML及核验记录；C改contracts/services/map/update；D改styles/components；
-E改四个业务pages/checkins；F改tests和验收材料；A改需求和会议/验收记录。
-跨目录变化先在Issue说明。D改页面视觉时，应先交原型/组件，再与E约定小PR，避免同时重写同个WXML。
+B维护XML和证据；C只改地图页、地图服务及地图专用素材；D交原型和设计文档，不写组件/页面代码。
+E维护架构、公共服务与非地图代码实现；F组织测试和验收材料；A维护需求与组织记录。
+跨模块接口变更先提Issue请E审核。D向C/E交设计规范，由C/E实现。
 
-## 合并门槛
-npm run check通过。XML变化先npm run data:build，生成物与源文件一起提交。
-页面变化附微信工具验证；平台权限/API需要真机验证。
-每个stub实现补上测试，不能把NOT_IMPLEMENTED换成假成功。
-默认不直接push main，分支保护是否生效以实际GitHub设置为准。
-
-## 配置
-不提交密钥、地图Key、AppSecret、.env或project.private.config.json。
-本机AppID由各成员在工具中配置。仓库保持touristappid。
-协作分支与PR不得包含无关课程资料或API实验原始记录。
+## 门槛
+代码/数据变更须npm run check通过；XML变更运行npm run data:build并一起提交生成物。
+stub只有真实实现并验证后才能改成OK；平台能力需微信工具/真机验证。
+不直接push main，保护规则以实际GitHub设置为准。
+不要提交密钥、AppSecret、本机私有配置或无关实验材料。

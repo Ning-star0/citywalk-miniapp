@@ -1,9 +1,12 @@
 # F：测试、文档与演示
 
-先读START_HERE.md和docs/interfaces.md，再按本任务卡开工。
-实际执行人用自己的GitHub账号认领；不虚构成员姓名或完成状态。
+先读START_HERE.md和docs/interfaces.md，再按本卡开工。
+A组织分工，E维护架构与公共接口。C只负责地图，D只负责设计。
 
-## F01 接口和数据用例扩充
+## [F01][F] [F01][F] 接口和数据用例扩充
+### 认领
+角色F待认领。请评论角色与GitHub用户名。
+
 ### 修改范围
 tests/、docs/test-plan.md
 
@@ -16,12 +19,15 @@ tests/、docs/test-plan.md
 - [ ] PR注明实际验证和未完成项
 
 ### 前置依赖
-C02
+E02
 
 ### 协作
-A组织分工，C审公共接口；不直接推main。不把技术负责人C写成组长。
+A组织分工，E审公共接口；不直接推main。不把架构负责人E写成组长。
 
-## F02 微信工具、真机和异常验收
+## [F02][F] [F02][F] 微信工具、真机和异常验收
+### 认领
+角色F待认领。请评论角色与GitHub用户名。
+
 ### 修改范围
 docs/evidence/、docs/acceptance.md
 
@@ -37,9 +43,12 @@ docs/evidence/、docs/acceptance.md
 各实现模块
 
 ### 协作
-A组织分工，C审公共接口；不直接推main。不把技术负责人C写成组长。
+A组织分工，E审公共接口；不直接推main。不把架构负责人E写成组长。
 
-## F03 文档统稿与演示材料
+## [F03][F] [F03][F] 文档统稿与演示材料
+### 认领
+角色F待认领。请评论角色与GitHub用户名。
+
 ### 修改范围
 docs/、真实演示素材
 
@@ -55,13 +64,6 @@ docs/、真实演示素材
 F02、各成员材料
 
 ### 协作
-A组织分工，C审公共接口；不直接推main。不把技术负责人C写成组长。
+A组织分工，E审公共接口；不直接推main。不把架构负责人E写成组长。
 
-## 开工示例
-```sh
-git switch main
-git pull --ff-only
-git switch -c feat/F01-module
-npm run check
-```
-没有正式功能的stub保持NOT_IMPLEMENTED。修改完成后新增自己的验收用例，再提交PR。
+认领后使用自己的账号开分支、提交PR，保留真实交付与验证记录。设计任务不强制编码；功能stub不假报成功。

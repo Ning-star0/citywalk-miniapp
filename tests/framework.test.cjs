@@ -101,9 +101,11 @@ test('路线卡片只发open事件，页面依赖均已声明',()=>{
   assert.equal(config.usingComponents['route-card'],'/components/route-card/route-card');
  }
 });
-test('A为组长，C为架构负责人，任务与角色卡一致',()=>{
+test('A为组长，C只地图，D只设计，E负责架构，任务与角色卡一致',()=>{
  const team=require('../.github/team.json'),tasks=require('../.github/tasks.json');
- assert.equal(team.roles.C.github,'Ning-star0');assert.notEqual(team.roles.A.github,'Ning-star0');
+ assert.equal(team.roles.E.github,'Ning-star0');assert.notEqual(team.roles.A.github,'Ning-star0');
+ assert.match(team.roles.C.name,/地图/);assert.doesNotMatch(team.roles.C.name,/架构/);
+ assert.match(team.roles.D.name,/不编码/);assert.match(team.roles.E.name,/架构/);
  assert.equal(tasks.length,18);assert.equal(new Set(tasks.map(t=>t.code)).size,18);
  for(const role of ['A','B','C','D','E','F']){
   assert.equal(tasks.filter(t=>t.role===role).length,3);

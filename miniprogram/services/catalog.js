@@ -1,4 +1,4 @@
-// C维护公共数据入口。页面只能读取返回副本，不得写共享数据。
+// E维护公共数据入口。页面只能读取返回副本，不得写共享数据。
 const seed = require('../data/catalog');
 const { validate } = require('../contracts/validate-catalog');
 const copy = value => JSON.parse(JSON.stringify(value));

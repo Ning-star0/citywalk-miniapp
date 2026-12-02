@@ -1,4 +1,4 @@
-// C维护：跨模块常量。契约变更先修改docs/interfaces.md。
+// E维护：跨模块常量。契约变更先修改docs/interfaces.md。
 module.exports = {
   SCHEMA_VERSION: 1,
   STORAGE: { favorites:'citywalk:favorites:v1', checkins:'citywalk:checkins:v1', catalog:'citywalk:catalog:v1' },

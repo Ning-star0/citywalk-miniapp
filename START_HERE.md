@@ -1,35 +1,36 @@
 # 团队从这里开始
 
-这是可联调的v0.2团队框架。当前真实数据仍为3个点位、2条draft路线；8条路线/59个点位是计划规模，不是现有成果。
+v0.2是可联调框架，不是已完成产品。现有数据仍为3个点位、2条draft路线；8条路线/59个点位是计划。
 
-## 先做三件事
-1. 运行 `npm run check`，确认数据和接口测试通过。
-2. 读[分工](docs/team-tasks.md)，按A～F选择自己的模块。Ning-star0是C技术负责人，不是A组长。
-3. 从最新main建立个人分支，只修改自己负责的目录；提交PR让C做技术审阅、A做需求验收。
+## 最新职责
+- A：组长、需求、进度、业务验收。
+- B：数据整理和核验。
+- C：只负责地图，包括地图页、标记、导航和地图异常处理。
+- D：只负责设计，包括原型、视觉规范、素材与视觉走查；不承担组件或页面编码。
+- E：整体架构、数据契约、公共服务与技术集成，并统筹非地图功能开发。
+- F：测试、文档统稿、演示和汇报。
 
-## 七步主流程
-首页发现 → 条件筛选 → 路线详情 → 路线地图 → 收藏 → 打卡 → 我的记录。
-当前地图、打卡和在线更新只接好入口，返回明确的待实现状态；其余基础流程可用草案联调。
+Ning-star0对应E架构负责人，不是A组长。所有任务以本表和各角色任务卡为准。
 
-## 每个人填哪里
-|角色|先读|主要填充位置|
-|---|---|---|
-|A 组长/需求/验收|[A任务卡](docs/modules/A.md)|docs/requirements.md、docs/evidence/|
-|B 数据负责人|[B任务卡](docs/modules/B.md)|data/source/citywalk.xml、docs/data-review.md|
-|C 你：整体架构|[C任务卡](docs/modules/C.md)|contracts/、services/、地图/更新接口与集成规范|
-|D 设计/组件|[D任务卡](docs/modules/D.md)|styles/、components/、docs/design.md|
-|E 业务开发|[E任务卡](docs/modules/E.md)|pages/home、routes、detail、mine、features/checkins/|
-|F 测试/文档/演示|[F任务卡](docs/modules/F.md)|tests/、docs/test-plan.md、docs/evidence/|
+## 开工
+1. 运行npm run check，读docs/interfaces.md。
+2. 到docs/modules/A.md至F.md阅读自己的任务卡。
+3. 从已确认的框架基线建立个人分支，按文件边界填充模块，交E技术审阅、A业务验收。
 
-以上代码目录均相对miniprogram。完整接口见[接口契约](docs/interfaces.md)。
-优先使用现有服务，不在页面重新解析XML、不复制一份数据、不自建另一套ID。
+## 填哪里
+|角色|主要位置|
+|---|---|
+|A|docs/requirements.md、docs/evidence/|
+|B|data/source/citywalk.xml、docs/data-review.md|
+|C|pages/map/、services/map.js、地图专用素材|
+|D|docs/design.md、原型和视觉素材，不修改业务代码|
+|E|contracts/、公共services/、四个业务pages、components/、styles/、features/|
+|F|tests/、docs/test-plan.md、实际验收证据|
 
-## 一个填充示例
-E实现打卡时，只替换features/checkins/index.js中的list/toggle，保持导出名与返回结构。
-详情页已调用toggle，“我的”已调用list，所以不需要改动地图模块。
-F按同一接口测试重启恢复、取消、配额失败；C审阅是否符合契约。
+代码目录相对miniprogram。D交设计规范，E实现通用样式和组件；C实现地图模块外观并遵守D的规范。
+七步主流程：首页→筛选→详情→地图→收藏→打卡→我的记录。
+地图导航、打卡、更新未实现时明确返回NOT_IMPLEMENTED，不假报成功。
 
-## 如何运行
-微信开发者工具导入仓库根目录，在本机填写自己的AppID。当前游客配置只用于联调。
-Node.js 20+、Python 3.9+和xmllint用于命令行检查；不需要npm第三方依赖。
-本次没有执行微信开发者工具编译或真机验证。地图/在线更新实现任务待A协调认领，C审接口，F验收。
+## 运行
+微信开发者工具导入仓库根目录，在本机配置AppID。Node.js 20+、Python 3.9+和xmllint用于检查，无npm第三方依赖。
+本次尚未进行微信工具编译或真机验证。C负责地图平台接入，E审阅架构，F组织验证。

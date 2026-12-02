@@ -1,9 +1,12 @@
 # A：组长、需求与业务验收
 
-先读START_HERE.md和docs/interfaces.md，再按本任务卡开工。
-实际执行人用自己的GitHub账号认领；不虚构成员姓名或完成状态。
+先读START_HERE.md和docs/interfaces.md，再按本卡开工。
+A组织分工，E维护架构与公共接口。C只负责地图，D只负责设计。
 
-## A01 需求与首版范围确认
+## [A01][A] [A01][A] 需求与首版范围确认
+### 认领
+角色A待认领。请评论角色与GitHub用户名。
+
 ### 修改范围
 docs/requirements.md
 
@@ -19,9 +22,12 @@ docs/requirements.md
 无
 
 ### 协作
-A组织分工，C审公共接口；不直接推main。不把技术负责人C写成组长。
+A组织分工，E审公共接口；不直接推main。不把架构负责人E写成组长。
 
-## A02 认领、进度与协作组织
+## [A02][A] [A02][A] 认领、进度与协作组织
+### 认领
+角色A待认领。请评论角色与GitHub用户名。
+
 ### 修改范围
 GitHub任务、docs/evidence/
 
@@ -37,9 +43,12 @@ GitHub任务、docs/evidence/
 A01
 
 ### 协作
-A组织分工，C审公共接口；不直接推main。不把技术负责人C写成组长。
+A组织分工，E审公共接口；不直接推main。不把架构负责人E写成组长。
 
-## A03 业务验收与提交组织
+## [A03][A] [A03][A] 业务验收与提交组织
+### 认领
+角色A待认领。请评论角色与GitHub用户名。
+
 ### 修改范围
 docs/acceptance.md、提交清单
 
@@ -55,13 +64,6 @@ docs/acceptance.md、提交清单
 各模块PR、F02
 
 ### 协作
-A组织分工，C审公共接口；不直接推main。不把技术负责人C写成组长。
+A组织分工，E审公共接口；不直接推main。不把架构负责人E写成组长。
 
-## 开工示例
-```sh
-git switch main
-git pull --ff-only
-git switch -c feat/A01-module
-npm run check
-```
-没有正式功能的stub保持NOT_IMPLEMENTED。修改完成后新增自己的验收用例，再提交PR。
+认领后使用自己的账号开分支、提交PR，保留真实交付与验证记录。设计任务不强制编码；功能stub不假报成功。

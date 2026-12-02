@@ -1,4 +1,4 @@
-// C维护地图接口；实际导航由A协调认领。当前仅生成DTO，不采集用户位置。
+// C只负责地图实现，公共接口由E审核。当前仅生成DTO，不采集用户位置。
 const catalog=require('./catalog');
 const {validCoordinates}=require('../contracts/validate-catalog');
 function routeView(id) {
