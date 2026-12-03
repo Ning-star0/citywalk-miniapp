@@ -1,10 +1,14 @@
-const {test}=require('node:test');
+const {test,beforeEach,afterEach}=require('node:test');
 const assert=require('node:assert/strict');
 const repo=require('../miniprogram/services/catalog');
 const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
 const {createRequire}=require('node:module');
+const fixture=require('./fixtures/catalog.json');
+const dataset=repo.snapshot();
+beforeEach(()=>{assert.equal(repo.replace(fixture).ok,true);});
+afterEach(()=>{assert.equal(repo.replace(dataset).ok,true);delete global.wx;});
 
 test('默认不推荐草案，开发模式显式可见',()=>{
  assert.equal(repo.list().length,0);
