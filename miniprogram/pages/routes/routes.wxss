@@ -1,0 +1,24 @@
+.routes{padding-bottom:70rpx}
+/* 吸顶头：必须不透明，否则列表会从底下透出来 */
+.routes__head{position:sticky;top:0;z-index:10;background:var(--color-bg,#f5f7f4);padding:16rpx 24rpx 0;border-bottom:1rpx solid #e6ece6}
+.routes__body{padding:8rpx 32rpx 0}
+
+.searchbar{display:flex;align-items:center;gap:12rpx;height:72rpx;padding:0 24rpx;border-radius:999rpx;background:#fff;border:1rpx solid #d9e2d9}
+.searchbar__input{flex:1;font-size:27rpx;color:var(--color-text,#203b32)}
+.searchbar__ph{color:#9db0a5;font-size:26rpx}
+.searchbar__clear{padding:0 6rpx;color:#9aa39c;font-size:24rpx}
+
+/* 横向 Tab 三件套：scroll-x + track 不换行 + 子项 flex:0 0 auto，缺一不可 */
+.areatabs{width:100%;white-space:nowrap;margin-top:16rpx}
+.areatabs__track{display:flex;flex-direction:row;align-items:center;padding-bottom:16rpx}
+.areatab{flex:0 0 auto;display:flex;align-items:center;gap:8rpx;height:58rpx;padding:0 24rpx;margin-right:14rpx;border-radius:999rpx;background:#e9efe9;color:#54685d;font-size:25rpx;transition:background-color .2s ease,color .2s ease,transform .15s ease}
+.areatab--on{background:var(--color-primary,#176c5a);color:#fff;font-weight:600}
+.areatab:active{transform:scale(.96)}
+.areatab__count{font-size:20rpx;opacity:.62}
+.areatab--on .areatab__count{opacity:.85}
+/* 隐藏滚动条，iOS/安卓都要覆盖 */
+.areatabs::-webkit-scrollbar{display:none;width:0;height:0}
+
+.filter-label{font-size:23rpx;color:var(--color-muted,#71867b);margin:18rpx 0 6rpx}
+.chips{display:flex;flex-wrap:wrap}
+.result-head{margin-top:22rpx}
