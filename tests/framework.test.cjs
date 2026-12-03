@@ -1,13 +1,15 @@
-const {test,afterEach}=require('node:test');
+const {test,beforeEach,afterEach}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const {createRequire}=require('node:module');
 const repo=require('../miniprogram/services/catalog');
 const {validate}=require('../miniprogram/contracts/validate-catalog');
 const maps=require('../miniprogram/services/map');
-const original=repo.snapshot();
+const dataset=repo.snapshot();
+const original=require('./fixtures/catalog.json');
 const copy=v=>JSON.parse(JSON.stringify(v));
-afterEach(()=>{repo.replace(original);});
+beforeEach(()=>{assert.equal(repo.replace(copy(original)).ok,true);});
+afterEach(()=>{assert.equal(repo.replace(dataset).ok,true);delete global.wx;});
 
 test('页面修改返回值不会污染共享索引',()=>{
  const list=repo.list({includeDrafts:true});list[0].name='页面篡改';
