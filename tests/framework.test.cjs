@@ -129,7 +129,8 @@ test('我的页面展示待实现提示，并恢复按钮状态',async()=>{
 });
 test('路线卡片只发open事件，页面依赖均已声明',()=>{
  const root=path.join(__dirname,'../miniprogram');
- let component;vm.runInNewContext(fs.readFileSync(path.join(root,'components/route-card/route-card.js'),'utf8'),{Component:d=>{component=d;}});
+ const cardFile=path.join(root,'components/route-card/route-card.js');
+ let component;vm.runInNewContext(fs.readFileSync(cardFile,'utf8'),{Component:d=>{component=d;},require:createRequire(cardFile)},{filename:cardFile});
  let event;component.methods.open.call({data:{route:{id:'gyr_001'}},triggerEvent:(name,data)=>{event={name,data};}});
  assert.equal(event.name,'open');assert.equal(event.data.id,'gyr_001');
  for(const name of ['home','routes','mine']){

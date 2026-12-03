@@ -1,1 +1,11 @@
-.card{background:var(--color-surface,#fff);border:1rpx solid #e0e8e0;border-radius:var(--radius-card,20rpx);padding:28rpx;margin:20rpx 0}.name{font-size:33rpx;font-weight:600}.muted{font-size:25rpx;color:var(--color-muted,#71867b)}.tag{display:inline-block;font-size:22rpx;padding:3rpx 12rpx;margin:10rpx 0;border-radius:8rpx;background:#e7f0e6;color:#34715b}.draft{background:#fff0d9;color:#94662a}
+.card{position:relative;background:var(--color-surface,#fff);border:1rpx solid #e0e8e0;border-radius:var(--radius-card,20rpx);padding:28rpx;margin:20rpx 0}
+.card--grid{margin:0;padding:24rpx}
+.name{font-size:33rpx;font-weight:600}
+.card--grid .name{font-size:29rpx;line-height:1.5}
+.muted{font-size:25rpx;color:var(--color-muted,#71867b)}
+.card--grid .muted{font-size:23rpx}
+.tags{display:flex;flex-wrap:wrap;gap:10rpx;margin:12rpx 0}
+.tag{display:inline-block;font-size:22rpx;padding:3rpx 12rpx;border-radius:8rpx;background:#e7f0e6;color:#34715b}
+.draft{background:#fff0d9;color:#94662a}
+/* 片区徽标：缺少 profile.area 时不渲染，不拿商圈冒充片区 */
+.badge{display:inline-block;font-size:21rpx;line-height:1.6;padding:2rpx 14rpx;margin-bottom:10rpx;border-radius:999rpx;background:#176c5a;color:#fff;opacity:.92}

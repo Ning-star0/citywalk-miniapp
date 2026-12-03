@@ -9,13 +9,13 @@
 
 |编号|功能|实现主责/配合|填充位置|当前状态与验收要点|
 |---|---|---|---|---|
-|F1.1|六宫格片区入口|E / D、B|pages/home/；services/catalog.js|部分：现为旧商圈标签；改用facets().areas，由B提供6个真实片区，点击传area|
-|F1.2|首页搜索|E / B|pages/home/、pages/routes/|列表搜索已有；首页入口待接。路线名、点位名、地铁站均可命中|
+|F1.1|六宫格片区入口|E / D、B|pages/home/；contracts/areas.js；services/discover.js|基础页面：首页为吸顶搜索框＋片区横向Tab（六片区＋全部＋未归档），Tab 计数随关键词变化，点击片区在本页过滤并传area给路线库；未经微信工具/真机验收|
+|F1.2|首页搜索|E / B|pages/home/、pages/routes/、contracts/keywords.js|基础页面：首页与路线库共用搜索框，关键词在所选片区内二次过滤；口语词同义词扩写（美食→饮食）已接；未经真机验收|
 |F1.3|主题快捷入口|E / D、B|pages/home/；contracts/constants.js|待实现入口；profile.themes固定饮食/观光/夜景/亲子/文艺/滨河，不把自由tags自动改成主题|
-|F1.4|附近推荐|E / C、B|pages/home/；services/map.js|待实现。C提供定位结果，E按已核验路线起点计算接近程度；拒绝定位可继续浏览|
+|F1.4|附近推荐|E / C、B|pages/home/；services/discover.js|部分：「离我最近」分块按片区中心点估算最近片区并显示距离；中心点是近似值，需C用真实定位/踩点校准；拒绝定位降级为首片区，可继续浏览|
 |F1.5|周末精选|E / B|pages/home/|待实现。基于已核验路线与总耗时选择最多2条，数量不足不凑数|
-|F2.1|路线卡片|E / D、B|components/route-card/|基础页面：名称/距离/时长已有；封面、主题、难度与缺图状态待接profile|
-|F2.2|片区筛选|E / B|pages/routes/；services/catalog.js|area服务可用，页面仍用旧district；接入后与商圈条件独立取交集|
+|F2.1|路线卡片|E / D、B|components/route-card/|基础页面：名称/距离/时长/片区徽标/主题标签已有；封面与难度待接profile，缺图状态待D确认|
+|F2.2|片区筛选|E / B|pages/routes/；contracts/areas.js|基础页面：路线库片区Tab与商圈/地铁/主题/耗时独立取交集，跨片区路线同时命中两个Tab，Tab计数只随关键词变化；未经真机验收|
 |F2.3|主题筛选|E / B|pages/routes/；services/catalog.js|基础页面；优先使用profile.themes，旧数据兼容tags；六类主题数据待B填充|
 |F2.4|地铁站筛选|E / B、C|pages/routes/；services/catalog.js|基础页面与本地筛选已有；B维护关联，C地图点站复用同一查询，不另建筛选接口|
 |F2.5|商圈筛选|E / B|pages/routes/；services/catalog.js|businessDistrict服务可用，独立控件待接；静态关联由本地索引提供，C不承担全局接口|
