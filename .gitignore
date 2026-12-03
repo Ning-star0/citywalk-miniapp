@@ -9,3 +9,5 @@ __pycache__/
 *.log
 dist/
 coverage/
+.idea/
+.seed-backup/
