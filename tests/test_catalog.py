@@ -1,18 +1,20 @@
 import copy
 import importlib.util
+import json
 import tempfile
 import unittest
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]
+FIXTURES=ROOT/"tests/fixtures"
 spec=importlib.util.spec_from_file_location("builder",ROOT/"scripts/build_catalog.py")
 builder=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(builder)
 
 class CatalogContractTests(unittest.TestCase):
     def setUp(self):
-        self.root=ET.parse(ROOT/"data/source/citywalk.xml").getroot()
+        self.root=ET.parse(FIXTURES/"citywalk.xml").getroot()
 
     def build(self, root=None, release=False):
         with tempfile.TemporaryDirectory() as folder:
@@ -25,6 +27,10 @@ class CatalogContractTests(unittest.TestCase):
         self.assertEqual([r["totalMinutes"] for r in data["routes"]],[85,70])
         self.assertEqual(data["routes"][0]["walkingMinutes"],35)
         self.assertEqual(data["routes"][0]["stayingMinutes"],50)
+
+    def test_node_fixture_matches_xml_fixture(self):
+        # Python和Node共用同一组固定样例；生成JSON过期时明确失败。
+        self.assertEqual(self.build(),json.loads((FIXTURES/"catalog.json").read_text(encoding="utf-8")))
 
     def test_draft_release_denied(self):
         with self.assertRaisesRegex(ValueError,"draft"):self.build(release=True)
@@ -93,15 +99,36 @@ class CatalogContractTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"重复引用"):self.build()
 
     def test_verified_without_source(self):
-        self.root.find("points/point").set("status","verified")
+        p=self.root.find("points/point")
+        p.set("status","verified")
+        sources=p.find("sources")
+        if sources is not None:p.remove(sources)
+        self.coordinates(p)
         with self.assertRaisesRegex(ValueError,"来源"):self.build()
+
+    def coordinates(self,p,latitude="26.5",longitude="106.7"):
+        existing=p.find("coordinates")
+        if existing is not None:p.remove(existing)
+        c=ET.Element("coordinates",{"system":"gcj02"})
+        ET.SubElement(c,"latitude").text=latitude
+        ET.SubElement(c,"longitude").text=longitude
+        p.insert(list(p).index(p.find("notice")),c)
+
+    def test_complete_verified_fixture_can_release(self):
+        # 正向验证发布仍可用；虚构测试来源不是业务数据的真实核验依据。
+        for p in self.root.findall("points/point"):
+            self.coordinates(p)
+        for item in self.root.findall("points/point")+self.root.findall("routes/route"):
+            item.set("status","verified")
+            sources=ET.SubElement(item,"sources")
+            ET.SubElement(sources,"source",{"url":"https://example.com/test-only","checkedAt":"2026-12-03"}).text="固定测试来源"
+        data=self.build(release=True)
+        self.assertTrue(all(p["status"]=="verified" for p in data["points"]))
+        self.assertTrue(all(r["status"]=="verified" for r in data["routes"]))
 
     def test_invalid_coordinates(self):
         p=self.root.find("points/point")
-        c=ET.Element("coordinates",{"system":"gcj02"})
-        ET.SubElement(c,"latitude").text="100"
-        ET.SubElement(c,"longitude").text="106.7"
-        p.insert(4,c)
+        self.coordinates(p,latitude="100")
         with self.assertRaises(ValueError):self.build()
 
     def test_negative_distance(self):
@@ -109,7 +136,12 @@ class CatalogContractTests(unittest.TestCase):
         with self.assertRaises(ValueError):self.build()
 
     def test_bad_source_url(self):
-        s=ET.SubElement(self.root.find("points/point"),"sources")
+        p=self.root.find("points/point")
+        existing=p.find("sources")
+        if existing is not None:p.remove(existing)
+        s=ET.Element("sources")
+        photo_tags=p.find("photoTags")
+        p.insert(list(p).index(photo_tags) if photo_tags is not None else len(p),s)
         ET.SubElement(s,"source",{"url":"javascript:alert(1)","checkedAt":"2026-11-11"}).text="测试来源"
         with self.assertRaisesRegex(ValueError,"HTTP"):self.build()
 
