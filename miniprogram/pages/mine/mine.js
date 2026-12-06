@@ -11,5 +11,5 @@ Page({
    history:visits.map(r=>{const route=repo.detail(r.routeId);return {...r,name:route?route.name:'已下架路线'};}),message:messages.join('；')});
  },
  open(e){const id=e.detail&&e.detail.id||e.currentTarget&&e.currentTarget.dataset.id;if(!repo.detail(id)){wx.showToast({title:'这条路线已下架',icon:'none'});return;}wx.navigateTo({url:'/pages/detail/detail?id='+encodeURIComponent(id)});},
- async update(){if(this.data.busy)return;this.setData({busy:true});try{const result=await update.refresh();this.setData({message:result.message});if(result.ok)this.refresh();}catch(_){this.setData({message:'更新失败，已保留原数据'});}finally{this.setData({busy:false});}}
+ async update(){if(this.data.busy)return;this.setData({busy:true});try{const result=await update.refresh();if(result.ok)this.refresh();this.setData({message:result.message});}catch(_){this.setData({message:'更新失败，已保留原数据'});}finally{this.setData({busy:false});}}
 });

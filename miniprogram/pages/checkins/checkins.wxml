@@ -1,13 +1,22 @@
 <view class="page" wx:if="{{route}}">
  <view class="kicker">CITYWALK CHECKINS</view><view class="title">{{route.name}}</view>
- <view class="notice">记录保存在当前设备；照片上传暂未开放。</view>
+ <view class="notice">打卡保存在当前设备。上传会将所选照片保存至项目服务器，仅当前设备可读取；每点最多3张、每张不超过5MB，可随时删除。取消打卡会同时删除该点照片。请勿上传他人隐私照片。</view>
  <view class="heading" wx:if="{{progress}}">已完成 {{progress.completed}} / {{progress.total}} 个点位</view>
  <view class="card" wx:for="{{tasks}}" wx:key="pointId">
   <view class="name">{{item.name}}</view>
   <view class="muted" wx:if="{{!item.photoTags.length}}">这个点位暂无拍照任务，可记录到访。</view>
   <text class="tag" wx:for="{{item.photoTags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
-  <button class="button {{item.completed?'secondary':''}}" data-id="{{item.pointId}}" bindtap="record">{{item.completed?'已打卡 · 点击取消':'记录打卡'}}</button>
+  <button class="button {{item.completed?'secondary':''}}" data-id="{{item.pointId}}" bindtap="record" disabled="{{busy}}">{{item.completed?'已打卡 · 点击取消':'记录打卡'}}</button>
+  <button class="button secondary" data-id="{{item.pointId}}" bindtap="upload" disabled="{{busy || item.photoIds.length >= 3}}">上传照片并打卡 · {{item.photoIds.length}}/3</button>
+  <view class="photo-row" wx:for="{{item.photoIds}}" wx:for-item="photo" wx:for-index="photoIndex" wx:key="*this">
+   <button class="photo-action" data-photo="{{photo}}" bindtap="previewPhoto" disabled="{{busy}}">查看照片 {{photoIndex + 1}}</button>
+   <button class="photo-action" data-id="{{item.pointId}}" data-photo="{{photo}}" bindtap="removePhoto" disabled="{{busy}}">删除照片</button>
+  </view>
  </view>
+ <button class="button" bindtap="shareCard" loading="{{busy}}" disabled="{{busy}}">生成我的打卡卡片</button>
+ <canvas wx:if="{{posterVisible}}" canvas-id="checkinPoster" class="poster-canvas" disable-scroll="true"></canvas>
+ <view class="card" wx:if="{{posterPath}}"><image class="poster-preview" src="{{posterPath}}" mode="widthFix" bindtap="previewCard"/><button class="button secondary" bindtap="saveCard" disabled="{{busy}}">保存卡片到相册</button><view class="muted">可在图片预览中长按分享，或保存后发送给朋友。</view></view>
+ <button class="button secondary" open-type="share" disabled="{{busy}}">分享这条路线</button>
  <view class="muted" aria-live="polite">{{message}}</view>
 </view>
 <view class="page empty" wx:else>路线不存在或已下架。<button class="button" bindtap="routes">返回路线库</button></view>

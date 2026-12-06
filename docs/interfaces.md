@@ -49,21 +49,25 @@ list() → routeId[]；toggle(routeId) → boolean（收藏后的状态）。
 ## 打卡 features/checkins/index.js（本机持久化已接入）
 - list() → Checkin[]。
 - toggle({routeId,pointId:null|string}) → Result。
-- Checkin={id,routeId,pointId:null|string,createdAt:ISO8601字符串}。
+- Checkin={id,routeId,pointId:null|string,createdAt:ISO8601字符串,photoIds?:string[]}，兼容旧记录，照片最多3张。
 - routeId必须存在；pointId非空时必须属于该路线。路线打卡与单点打卡使用不同键。
 - 同一对象重复toggle代表取消；创建时固定createdAt，不在读取时改写。
 - 失败不修改缓存；写入完成才返回ok:true。
 - 当前implemented=true；toggle成功data={checked:boolean,record:Checkin}。
 - progress(routeId) → Result，成功data={completed,total,pointIds:[]}；只统计该路线有效单点打卡，路线级记录不算全部点位完成。
 - list读取失败或格式损坏时抛STORAGE_ERROR，页面显示异常；toggle/progress返回失败Result，不覆盖原记录。
-- 不随目录更新删除下架记录；列表可显示已下架路线/点位。照片上传仍未接入。
+- 不随目录更新删除下架记录；列表可显示已下架路线/点位。
+- attachPhoto({routeId,pointId,photoId}) → Result；在真实上传后保存引用，必要时创建单点打卡，不改旧createdAt。
+- removePhoto({routeId,pointId,photoId}) → Result；保留打卡，只移除照片引用并加入待清理队列。
+- 取消有照片的打卡同样先持久化清理队列，再改记录；队列失败不删除记录。清理器不会删除仍被记录引用的照片。
 
 ## 更新 features/update/index.js（E负责架构与实现统筹）
 refresh() → Promise<Result>；成功data={datasetVersion,routeCount,pointCount}。
 配置→超时请求→响应状态→validate→版本策略→缓存写入→replace。
 不支持结构版本、JSON解析失败、数据校验失败、缓存失败均保留旧数据。
 不得把服务端任意内容写入缓存后才验证。首次离线仍能使用随包数据。
-当前implemented=false，仅返回NOT_IMPLEMENTED，不发出网络请求。
+当前implemented=true。使用config.catalogUrl真实GET请求；支持ETag/304。缓存键不变，值为{catalog,etag,fetchedAt}，兼容旧Catalog值。
+restore() → Result；App.onLaunch恢复经校验的离线缓存。日期较旧的在线数据不替换当前数据；datasetVersion是不可排序的内容标识。同日不同版本允许更新；完整性使用ETag判断，不擅自比较版本号大小。
 
 ## 组件 components/route-card（D交设计，E统筹编码）
 输入：route:Route|null。输出：open事件，detail={id:routeId}。
@@ -82,9 +86,10 @@ sortBy支持distance/duration/difficulty升序；缺难度置末，平局按ID�
 
 ## 后续能力边界（当前未导出，勿直接调用）
 C补地图接口：locate()、allPointsView()、planWalking({routeId})、searchNearby({keyword,location})，异步能力均返回Promise<Result>。
-E后续照片接口：tasks(routeId)、save({routeId,pointId,photoId})、remove(id)仍未导出；progress(routeId)现已实现，见上文。
-照片服务与地图转接的目标契约见../server/README.md，尚无真实HTTP接口。照片文件和用户记录不写入catalog/XML。
-现有toggle只在本机存储写入完成后返回成功，不代表照片上传或云端同步。
+照片和更新已有真实HTTP实现，见../server/README.md；地图转接仍待C交付。照片文件和用户记录不写入catalog/XML。
+features/photos：upload({routeId,pointId})、download(photoId)、remove(photoId)、drainGarbage()均返回Promise<Result>。upload负责选图→设备授权→multipart→保存打卡引用，失败尝试回收服务器文件；download返回临时filePath。删除队列失败保留任务，返回打卡页后继续重试。
+features/share-card：model(routeId)→Result，generate(routeId,page)→Promise<Result>（data.filePath为PNG），save(filePath)→Promise<Result>。必须至少有一个有效单点打卡；只显示实际进度，草案标识保留；微信转发路线路径与PNG图片分享分别处理。
+现有toggle只代表本机记录持久化，不代表跨设备云端同步。
 
 ## E主流程接入
 - 首页和列表关键词查询、Tab计数均复用catalog.list；支持沿途点位名，不让两个页面产生不同搜索结果。
