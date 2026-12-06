@@ -80,3 +80,7 @@ module 'features/update.js' is not defined, require args is './features/update'
 `miniprogram/app.js` 第 1 行引用目录 `./features/update`，实现位于 `miniprogram/features/update/index.js`。本次运行的微信模块加载器查找了 `features/update.js`。请 E 在 #15 中修正入口并检查打卡、照片、卡片和「我的」中的同类引用。F 收到修复提交后先复测冷启动，再继续真机权限、照片、PNG、分享与离线恢复。
 
 F 又在同一模拟器中逐页执行 reLaunch。详情、地图与打卡传入随包路线 gyr_001。每页最多查询 8 次，间隔 500 毫秒；首页查询模板根节点 `.home`，路线库查询 `.routes`，详情、地图、打卡和「我的」查询 `.page`。六页在观察窗口内均未返回对应节点。本轮只确认启动阻断影响了这六项页面观察，尚无法逐项判定页内功能。[已回传 E 的复现记录](https://github.com/Ning-star0/citywalk-miniapp/issues/15#issuecomment-7458197857)。
+
+### #20 修复后的微信模拟器复测通过
+
+2026-12-06，F 将联调修复 `2da1999` 合入测试分支，确认小程序源码与该提交一致。在原开发者工具、基础库及本机 AppID 环境重新打开自动化会话、重新启动首页。搜索框和首页标题可读取，截图中可见「老城烟火慢行线」与「老城文艺古建线」，数据版本为 2026-12-06.2-review。复测监听窗口内 console 错误及异常事件均为 0，旧的 features/update.js 缺失错误未复现。[修复后模拟器截图](simulator-home-fixed.png)。此结果覆盖 #20 的启动白屏；完整主流程和真机验收继续在 #16 跟踪。
