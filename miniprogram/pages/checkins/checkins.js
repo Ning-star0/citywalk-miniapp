@@ -1,4 +1,4 @@
-const repo=require('../../services/catalog'),checkins=require('../../features/checkins'),photos=require('../../features/photos'),cards=require('../../features/share-card');
+const repo=require('../../services/catalog'),checkins=require('../../features/checkins/index.js'),photos=require('../../features/photos/index.js'),cards=require('../../features/share-card/index.js');
 Page({
  data:{route:null,tasks:[],progress:null,message:'',busy:false,posterVisible:false,posterPath:''},
  onLoad(options){this.alive=true;this.id=options.id;this.refresh();},

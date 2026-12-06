@@ -1,4 +1,4 @@
-const repo=require('../../services/catalog'),favorites=require('../../services/favorites'),checkins=require('../../features/checkins'),update=require('../../features/update'),history=require('../../services/history');
+const repo=require('../../services/catalog'),favorites=require('../../services/favorites'),checkins=require('../../features/checkins/index.js'),update=require('../../features/update/index.js'),history=require('../../services/history');
 Page({
  data:{routes:[],checkins:[],history:[],metadata:null,message:'',busy:false},
  onShow(){this.refresh();},
