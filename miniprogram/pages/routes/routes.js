@@ -35,7 +35,7 @@ Page({
     const facets = repo.facets({ includeDrafts });
     const keyword = String(this.data.keyword || '').trim();
     // Tab 计数只看关键词，不看当前片区，否则选中一个片区后其他片区全变 0
-    const areas = discover.areaTabs(repo.list({ includeDrafts }), { keyword });
+    const areas = discover.areaTabs(repo.list({ includeDrafts }), { keyword, points: repo.pointById });
     const current = areas.find(tab => tab.key === this.data.area) || areas[0];
     this.setData({
       districts: facets.districts,

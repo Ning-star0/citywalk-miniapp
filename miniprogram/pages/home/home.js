@@ -23,14 +23,15 @@ Page({
     this.visible = repo.list({ includeDrafts: config.includeDrafts });
     this.setData({ city: meta.city, version: meta.datasetVersion, hasData: this.visible.length > 0 });
     this.refresh();
-    this.locate();
   },
+  onUnload() { this._unloaded = true; cancel(this.timer); },
   refresh() {
     const rows = this.visible || [];
     const keyword = String(this.data.keyword || '').trim();
     const area = this.data.area || ALL;
-    const indexed = discover.buildIndex(rows);
-    const areas = discover.areaTabs(rows, { keyword });
+    const points = repo.pointById;
+    const indexed = discover.buildIndex(rows, { points });
+    const areas = discover.areaTabs(rows, { keyword, points });
     const current = areas.find(tab => tab.key === area) || areas[0];
 
     if (keyword) {
@@ -45,12 +46,14 @@ Page({
     }
     // 选中具体片区时，直接给该片区全量路线，不再叠加三个推荐块（否则同一张卡出现两次）
     const sections = area === ALL
-      ? discover.buildSections(indexed, { nearest: this.nearest })
+      ? discover.buildSections(indexed, { nearest: this.nearest, points })
       : (discover.filterRoutes({ list: indexed, area, keyword: '' }).length
         ? [{ key: 'area', title: area, sub: '该片区全部路线', list: discover.filterRoutes({ list: indexed, area, keyword: '' }) }]
         : []);
     this.setData({ mode: 'browse', areas, activeTabId: current.id, sections, results: [] });
   },
+  // 定位只在用户点击按钮后触发；onShow 不自动请求 wx.getLocation。
+  onLocate() { this.locate(); },
   locate() {
     if (!this.nearest) this.nearest = { area: AREA_ORDER[0], km: null };
     if (typeof wx === 'undefined' || typeof wx.getLocation !== 'function') return;
@@ -58,11 +61,13 @@ Page({
     wx.getLocation({
       type: 'gcj02',
       success: res => {
+        if (this._unloaded) return;
         const near = discover.nearestArea(res.longitude, res.latitude);
         if (near) this.nearest = near;
       },
       fail: () => { /* 拒绝授权不打断首屏，保持默认片区 */ },
       complete: () => {
+        if (this._unloaded) return;
         this.setData({ locating: false });
         if (!String(this.data.keyword || '').trim() && this.data.area === ALL) this.refresh();
       }

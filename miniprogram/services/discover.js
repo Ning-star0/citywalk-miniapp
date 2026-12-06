@@ -20,8 +20,15 @@ function themesOf(route) {
   return (route && route.tags) || [];
 }
 
+// 沿途点位名索引；points 为 pointById 字典，缺失时跳过，不让坏数据打断搜索。
+function pointNames(stops, points) {
+  if (!points || !Array.isArray(stops)) return [];
+  return stops.map(s => points[s.pointId] && points[s.pointId].name).filter(Boolean);
+}
+
 // 预先拼好检索文本，之后只做一次 includes；已建过索引的不重复计算。
-function buildIndex(routes) {
+// 检索口径与 catalog.list 对齐：路线名/摘要/商圈/地铁/片区/主题之外，也包含沿途点位名。
+function buildIndex(routes, { points } = {}) {
   return (routes || []).map(route => {
     if (route && route._searchText) return route;
     const areaText = parseAreas(route && route.profile && route.profile.area).join(' ');
@@ -33,7 +40,8 @@ function buildIndex(routes) {
         route.metroStation,
         areaText,
         ...(route.tags || []),
-        ...themesOf(route)
+        ...themesOf(route),
+        ...pointNames(route.stops, points)
       ]
         .join(' ')
         .toLowerCase(),
@@ -90,8 +98,8 @@ function countByArea(routes) {
 
 // Tab 列表：6个固定片区 + 全部（+ 存在未归档数据时才出现未归档）
 // 计数只跟关键词联动，不跟片区联动，否则选中一个片区后其他片区全变 0，像没数据。
-function areaTabs(routes, { keyword = '', withUnknown = true } = {}) {
-  const indexed = buildIndex(routes);
+function areaTabs(routes, { keyword = '', withUnknown = true, points } = {}) {
+  const indexed = buildIndex(routes, { points });
   const matched = filterRoutes({ list: indexed, area: ALL, keyword });
   const dict = groupByArea(matched);
   const tabs = [{ key: ALL, label: '全部', id: 'tab-0', count: matched.length }];
@@ -135,8 +143,8 @@ function nearestArea(longitude, latitude, centers = AREA_CENTER) {
  * 首页推荐分块。返回原始路线对象（卡片组件自己取片区/主题），跨块按 id 去重，
  * 避免「离我最近」命中老城核心时，第一块和第二块出现完全相同的卡片。
  */
-function buildSections(routes, { nearest = null, limits = {} } = {}) {
-  const indexed = buildIndex(routes);
+function buildSections(routes, { nearest = null, limits = {}, points } = {}) {
+  const indexed = buildIndex(routes, { points });
   const dict = groupByArea(indexed);
   const cap = Object.assign({ nearest: 3, oldTown: 3, themed: 4 }, limits);
   const seen = Object.create(null);
@@ -153,13 +161,15 @@ function buildSections(routes, { nearest = null, limits = {} } = {}) {
   };
 
   const nearArea = (nearest && nearest.area) || AREA_ORDER[0];
+  const located = nearest && Number.isFinite(nearest.km);
   const sections = [];
 
   const nearestList = take(dict[nearArea] || [], cap.nearest);
   if (nearestList.length) {
     sections.push({
       key: 'nearest',
-      title: nearest && Number.isFinite(nearest.km) ? '离我最近 · ' + Math.round(nearest.km) + 'km' : '离我最近',
+      // 未定位/定位失败时不暗示 proximity，只作普通片区探索；已定位标注为直线估算距离。
+      title: located ? '附近片区 · 直线约 ' + Math.round(nearest.km) + 'km' : '片区探索',
       sub: nearArea,
       list: nearestList
     });

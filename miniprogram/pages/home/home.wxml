@@ -4,6 +4,7 @@
       <icon type="search" size="14" color="#8aa39a"/>
       <input class="searchbar__input" value="{{keyword}}" placeholder="{{area==='全部'?'搜路线、美食、夜景…':'在「'+area+'」内搜索'}}" placeholder-class="searchbar__ph" confirm-type="search" bindinput="search" bindconfirm="search"/>
       <view wx:if="{{keyword}}" class="searchbar__clear" catchtap="clearKeyword">✕</view>
+      <button class="searchbar__locate" size="mini" disabled="{{locating}}" bindtap="onLocate">{{locating?'定位中…':'定位'}}</button>
     </view>
     <scroll-view class="areatabs" scroll-x enhanced show-scrollbar="{{false}}" scroll-with-animation scroll-into-view="{{activeTabId}}" enable-flex>
       <view class="areatabs__track">

@@ -102,7 +102,7 @@ test('推荐分块：离我最近带距离、老城必逛锁定首片区、跨�
   const indexed = discover.buildIndex(ROUTES);
   const sections = discover.buildSections(indexed, {nearest: {area: '黔灵山', km: 1.4}});
   assert.deepEqual(sections.map(s => s.key), ['nearest', 'oldtown', 'themed']);
-  assert.match(sections[0].title, /离我最近 · 1km/);
+  assert.match(sections[0].title, /附近片区 · 直线约 1km/);
   assert.equal(sections[0].sub, '黔灵山');
   assert.deepEqual(sections[0].list.map(r => r.id), ['gyr_107']);
   assert.equal(sections[1].title, '老城必逛');
@@ -125,8 +125,21 @@ test('定位：最近片区可计算，坐标缺失返回 null 而不是伪造�
   assert.equal(near.km, 0);
   assert.equal(discover.nearestArea(undefined, 26.5), null);
   assert.equal(discover.distanceKm({longitude: 1}, {longitude: 2, latitude: 2}), null);
-  // 定位失败时按首片区降级，不编造距离
+  // 定位失败时按首片区降级，不编造距离，也不暗示 proximity
   const fallback = discover.buildSections(discover.buildIndex(ROUTES), {nearest: null});
-  assert.equal(fallback[0].title, '离我最近');
+  assert.equal(fallback[0].title, '片区探索');
   assert.equal(fallback[0].sub, AREA_ORDER[0]);
+});
+
+test('首页/列表一致：沿途点位名进入检索索引，搜点位名能命中对应路线', () => {
+  const points = { gyp_001: { name: '甲秀楼' }, gyp_002: { name: '民生路' } };
+  const indexed = discover.buildIndex(ROUTES, { points });
+  // 样例路线都停靠 gyp_001/gyp_002，搜任一途经点位名都应命中全部样例路线
+  assert.deepEqual(discover.filterRoutes({ list: indexed, area: ALL, keyword: '甲秀楼' }).map(r => r.id),
+    ROUTES.map(r => r.id));
+  const tabs = discover.areaTabs(ROUTES, { keyword: '民生路', points });
+  assert.equal(tabs[0].count, ROUTES.length);
+  // 不传点位表时不抛错；点位名「民生路」不出现在路线名/摘要里，旧索引检索为空
+  const legacy = discover.buildIndex(ROUTES);
+  assert.deepEqual(discover.filterRoutes({ list: legacy, area: ALL, keyword: '民生路' }), []);
 });
