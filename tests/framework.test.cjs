@@ -58,19 +58,17 @@ test('导航尚未实现时，即使坐标有效也不假报成功',async()=>{
  assert.ok(fs.existsSync(path.join(__dirname,'../miniprogram'+map.data.markers[0].iconPath)));
  assert.equal((await maps.openPoint('gyp_001')).code,'NOT_IMPLEMENTED');
 });
-test('打卡和更新stub不写数据、不假报成功',async()=>{
- const checkins=require('../miniprogram/features/checkins');
+test('尚未实现的在线更新不写数据、不假报成功',async()=>{
  const update=require('../miniprogram/features/update');
  global.wx={setStorageSync(){throw Error('stub不应写入');},request(){throw Error('stub不应请求');}};
- assert.deepEqual(checkins.list(),[]);
- assert.equal(checkins.toggle({routeId:'gyr_001'}).code,'NOT_IMPLEMENTED');
  assert.equal((await update.refresh()).code,'NOT_IMPLEMENTED');
  assert.deepEqual(repo.snapshot(),original);
 });
 
 function page(name){
  const file=path.join(__dirname,'../miniprogram/pages',name,name+'.js');
- const app={globalData:{}},wx={getStorageSync:()=>'',setStorageSync(){},navigateTo(){},switchTab(){},showToast(){}};
+ const values=new Map();
+ const app={globalData:{}},wx={getStorageSync:k=>values.has(k)?copy(values.get(k)):'',setStorageSync:(k,v)=>values.set(k,copy(v)),navigateTo(){},switchTab(){},showToast(){}};
  global.wx=wx;let def;
  vm.runInNewContext(fs.readFileSync(file,'utf8'),{require:createRequire(file),Page:d=>{def=d;},wx,getApp:()=>app},{filename:file});
  const instance={data:copy(def.data),setData(patch){Object.assign(this.data,patch);}};
@@ -101,14 +99,15 @@ test('非法扩展字段不能覆盖原数据，旧版本无扩展仍可读',()=
   d=>{d.routes[0].profile={audiences:[],themes:[],startPointId:'gyp_999'};}
  ]){const next=copy(original);change(next);assert.equal(repo.replace(next).ok,false);assert.deepEqual(repo.snapshot(),original);}
 });
-test('详情进入独立打卡页，任务操作仍明确返回待实现',()=>{
+test('详情进入独立打卡页，任务操作更新本机进度',()=>{
  const detail=page('detail');detail.instance.onLoad({id:'gyr_001'});
  let target;detail.wx.navigateTo=options=>{target=options.url;};detail.instance.checkin();
  assert.equal(target,'/pages/checkins/checkins?id=gyr_001');
  const checkins=page('checkins').instance;checkins.onLoad({id:'gyr_001'});
  assert.equal(checkins.data.tasks.length,2);
  checkins.record({currentTarget:{dataset:{id:'gyp_001'}}});
- assert.match(checkins.data.message,/待实现/);
+ assert.equal(checkins.data.progress.completed,1);
+ assert.match(checkins.data.message,/已记录/);
  checkins.onLoad({id:'missing'});assert.equal(checkins.data.route,null);assert.equal(checkins.data.tasks.length,0);
 });
 test('首页片区能传到列表，筛选状态支持重置',()=>{

@@ -1,11 +1,12 @@
-const repo=require('../../services/catalog'),favorites=require('../../services/favorites');
+const repo=require('../../services/catalog'),favorites=require('../../services/favorites'),history=require('../../services/history');
 Page({
  data:{route:null,saved:false,message:''},
- onLoad(options){this.id=options.id;this.refresh();},
+ onLoad(options){this.id=options.id;this.refresh();if(this.data.route){const result=history.record(this.id);if(!result.ok)this.setData({message:result.message});}},
  onShow(){if(this.id)this.refresh();},
  refresh(){const route=repo.detail(this.id);this.setData({route,saved:!!route&&favorites.list().includes(route.id)});},
  favorite(){if(!this.data.route)return;try{this.setData({saved:favorites.toggle(this.id)});wx.showToast({title:this.data.saved?'已收藏':'已取消',icon:'none'});}catch(_){wx.showToast({title:'保存失败，请检查存储空间',icon:'none'});}},
  map(){wx.navigateTo({url:'/pages/map/map?id='+this.id});},
  checkin(){if(this.data.route)wx.navigateTo({url:'/pages/checkins/checkins?id='+encodeURIComponent(this.id)});},
+ onShareAppMessage(){return this.data.route?{title:this.data.route.name,path:'/pages/detail/detail?id='+encodeURIComponent(this.id)}:{title:'贵阳城市微旅',path:'/pages/home/home'};},
  routes(){wx.switchTab({url:'/pages/routes/routes'});}
 });

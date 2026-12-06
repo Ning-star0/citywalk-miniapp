@@ -4,6 +4,7 @@ const { validate } = require('../contracts/validate-catalog');
 const { DIFFICULTIES } = require('../contracts/constants');
 const { parseAreas, matchArea, AREA_ORDER } = require('../contracts/areas');
 const { expandKeyword } = require('../contracts/keywords');
+const metros = require('../contracts/metros');
 const copy = value => JSON.parse(JSON.stringify(value));
 let state, pointById, routeById;
 function replace(data) {
@@ -29,7 +30,7 @@ function areaKeys(routes) {
 function list({keyword='',district='全部',area='全部',businessDistrict:business='全部',metroStation='全部',theme='全部',maxMinutes=0,sortBy='',includeDrafts=false}={}) {
   const kwGroup = expandKeyword(keyword), limit = Number(maxMinutes);
   const routes=state.routes.filter(r => (includeDrafts || r.status === 'verified') &&
-    (district === '全部' || r.district === district) && (metroStation === '全部' || r.metroStation === metroStation) &&
+    (district === '全部' || r.district === district) && metros.matches(r.metroStation,metroStation) &&
     matchArea(r.profile && r.profile.area, area) && (business === '全部' || businessDistrict(r) === business) &&
     (theme === '全部' || themes(r).includes(theme)) && (!Number.isFinite(limit) || limit <= 0 || r.totalMinutes <= limit) &&
     (!kwGroup.length || kwGroup.some(word => haystack(r).includes(word))));
@@ -45,7 +46,7 @@ function detail(id) {
 }
 function facets({includeDrafts=false}={}) {
   const routes=list({includeDrafts});
-  return {districts:['全部',...new Set(routes.map(r=>r.district))],metros:['全部',...new Set(routes.map(r=>r.metroStation))],
+  return {districts:['全部',...new Set(routes.map(r=>r.district))],metros:['全部',...new Set(routes.flatMap(r=>metros.names(r.metroStation)))],
     areas:['全部',...areaKeys(routes)],
     businessDistricts:['全部',...new Set(routes.map(businessDistrict))],
     themes:['全部',...new Set(routes.reduce((tags,r)=>tags.concat(themes(r)),[]))]};

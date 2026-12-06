@@ -19,9 +19,9 @@
 - 收藏ID不随数据替换而删除；下架收藏的展示策略由E补充，不应静默删除本机ID。
 
 ## 片区与搜索词契约（E维护）
-- `contracts/areas.js`：`AREA_ORDER` 是六个规范片区名，页面只认这六个值。`parseAreas` 兼容别名（如「老城核心」「喷水池」）、全/半角括号、半角破折号，以及「老城核心（喷水池）/甲秀楼—青云市集」这类跨片区写法，返回规范名数组；未登记名称原样保留，不静默归并。`matchArea` 被 `list(area)` 与 `facets().areas` 共用，禁止再写 `r.profile.area === area` 直接比较。
+- `contracts/areas.js`：`AREA_ORDER` 是六个规范片区名，六片区使用这些规范值，未登记片区也保留独立Tab。`parseAreas` 兼容别名（如「老城核心」「喷水池」）、全/半角括号、半角破折号，以及「老城核心（喷水池）/甲秀楼—青云市集」这类跨片区写法，返回规范名数组；未登记名称原样保留，不静默归并。`matchArea` 被 `list(area)` 与 `facets().areas` 共用，禁止再写 `r.profile.area === area` 直接比较。
 - `contracts/keywords.js`：`expandKeyword` 把「美食」「带娃」「拍照」等口语词扩成同义词组（如美食→饮食/小吃/餐饮），`list(keyword)` 组内任一命中即算匹配。只做明确近义扩写，不做拼音或模糊匹配。
-- `services/discover.js`：展示层纯函数（不读写wx，可单测）——`filterRoutes`（片区硬过滤＋关键词二次过滤）、`groupByArea`/`countByArea`、`areaTabs`（Tab 与计数）、`buildSections`（离我最近／老城必逛／夜景美食，跨块按 id 去重）、`nearestArea`（haversine，缺坐标返回 null，不伪造距离）。
+- `services/discover.js`：展示层纯函数（不读写wx，可单测）——`filterRoutes`（片区硬过滤＋关键词二次过滤）、`groupByArea`/`countByArea`、`areaTabs`（Tab 与计数）、`buildSections`（片区探索或附近片区／老城必逛／夜景美食，跨块按 id 去重）、`nearestArea`（haversine，缺坐标返回 null，不伪造距离）。
 
 
 ## Catalog和实体
@@ -46,14 +46,17 @@ schemaVersion是结构主版本；datasetVersion是内容版本，不是可直�
 list() → routeId[]；toggle(routeId) → boolean（收藏后的状态）。
 写入异常抛出，调用页面必须catch；这条旧接口为兼容保留，不强行改成Result。
 
-## 打卡 features/checkins/index.js（E补全）
+## 打卡 features/checkins/index.js（本机持久化已接入）
 - list() → Checkin[]。
 - toggle({routeId,pointId:null|string}) → Result。
 - Checkin={id,routeId,pointId:null|string,createdAt:ISO8601字符串}。
 - routeId必须存在；pointId非空时必须属于该路线。路线打卡与单点打卡使用不同键。
 - 同一对象重复toggle代表取消；创建时固定createdAt，不在读取时改写。
 - 失败不修改缓存；写入完成才返回ok:true。
-- 当前implemented=false，list返回[]、toggle返回NOT_IMPLEMENTED。
+- 当前implemented=true；toggle成功data={checked:boolean,record:Checkin}。
+- progress(routeId) → Result，成功data={completed,total,pointIds:[]}；只统计该路线有效单点打卡，路线级记录不算全部点位完成。
+- list读取失败或格式损坏时抛STORAGE_ERROR，页面显示异常；toggle/progress返回失败Result，不覆盖原记录。
+- 不随目录更新删除下架记录；列表可显示已下架路线/点位。照片上传仍未接入。
 
 ## 更新 features/update/index.js（E负责架构与实现统筹）
 refresh() → Promise<Result>；成功data={datasetVersion,routeCount,pointCount}。
@@ -79,6 +82,13 @@ sortBy支持distance/duration/difficulty升序；缺难度置末，平局按ID�
 
 ## 后续能力边界（当前未导出，勿直接调用）
 C补地图接口：locate()、allPointsView()、planWalking({routeId})、searchNearby({keyword,location})，异步能力均返回Promise<Result>。
-E补打卡接口：tasks(routeId)、save({routeId,pointId,photoId})、remove(id)、progress(routeId)；未实现前沿用现有NOT_IMPLEMENTED。
+E后续照片接口：tasks(routeId)、save({routeId,pointId,photoId})、remove(id)仍未导出；progress(routeId)现已实现，见上文。
 照片服务与地图转接的目标契约见../server/README.md，尚无真实HTTP接口。照片文件和用户记录不写入catalog/XML。
-现有toggle为旧占位接口，不要将一次点击成功、选择照片成功或Promise resolve当作上传/持久化完成。
+现有toggle只在本机存储写入完成后返回成功，不代表照片上传或云端同步。
+
+## E主流程接入
+- 首页和列表关键词查询、Tab计数均复用catalog.list；支持沿途点位名，不让两个页面产生不同搜索结果。
+- 定位仅在用户点击按钮后请求；拒绝后普通浏览可用。附近片区公里数是到近似片区中心的直线估算，不是路线导航距离。
+- contracts/metros.js提取接驳描述中的单站名；facets().metros返回单站，list({metroStation})兼容单站名和旧整段描述，不改变XML原文。
+- services/history.js：list()→{routeId,viewedAt}[]；record(routeId)→Result，验证真实路线后按最近浏览去重，最多50条。键为citywalk:history:v1，失败保留原缓存。
+- 收藏/打卡/历史在当前设备持久化，不跨设备同步。详情提供onShareAppMessage路径与原routeId；平台转发仍需微信工具/真机验证。

@@ -1,11 +1,12 @@
 <view class="page" wx:if="{{route}}">
  <view class="kicker">CITYWALK CHECKINS</view><view class="title">{{route.name}}</view>
- <view class="notice">当前为打卡页骨架，点击任务会显示待实现提示。</view>
+ <view class="notice">记录保存在当前设备；照片上传暂未开放。</view>
+ <view class="heading" wx:if="{{progress}}">已完成 {{progress.completed}} / {{progress.total}} 个点位</view>
  <view class="card" wx:for="{{tasks}}" wx:key="pointId">
   <view class="name">{{item.name}}</view>
-  <view class="muted" wx:if="{{!item.photoTags.length}}">拍照任务待B填写XML photoTags</view>
+  <view class="muted" wx:if="{{!item.photoTags.length}}">这个点位暂无拍照任务，可记录到访。</view>
   <text class="tag" wx:for="{{item.photoTags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
-  <button class="button secondary" data-id="{{item.pointId}}" bindtap="record">记录打卡（待实现）</button>
+  <button class="button {{item.completed?'secondary':''}}" data-id="{{item.pointId}}" bindtap="record">{{item.completed?'已打卡 · 点击取消':'记录打卡'}}</button>
  </view>
  <view class="muted" aria-live="polite">{{message}}</view>
 </view>
