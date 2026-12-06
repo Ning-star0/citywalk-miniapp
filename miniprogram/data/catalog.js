@@ -1,23 +1,19 @@
 // 自动生成，请修改data/source/citywalk.xml
 module.exports = {
   "schemaVersion": 1,
-  "datasetVersion": "2026-12-02.2",
+  "datasetVersion": "2026-12-06.1",
   "city": "贵阳",
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-06",
   "points": [
     {
       "id": "gyp_001",
-      "status": "verified",
+      "status": "draft",
       "name": "喷水池商圈",
       "category": "商圈/交通枢纽",
       "address": "云岩区延安中路与中华北路交叉口",
       "description": "老城老牌市中心，1/2号线换乘枢纽，夜市摊贩聚集，市井烟火气浓。",
-      "notice": "已核验；开放情况以现场为准。",
-      "coordinates": {
-        "system": "gcj02",
-        "latitude": 26.5886,
-        "longitude": 106.7126
-      },
+      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。",
+      "coordinates": null,
       "sources": [
         {
           "title": "公开地图站点信息",
@@ -33,17 +29,13 @@ module.exports = {
     },
     {
       "id": "gyp_002",
-      "status": "verified",
+      "status": "draft",
       "name": "民生路美食街",
       "category": "美食街巷",
       "address": "云岩区民生路（近喷水池）",
       "description": "洋芋粑、豆腐圆子、丝娃娃等本地小吃集中，贵阳美食地标。",
-      "notice": "已核验；营业时间以店铺公示为准。",
-      "coordinates": {
-        "system": "gcj02",
-        "latitude": 26.5869,
-        "longitude": 106.7152
-      },
+      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。",
+      "coordinates": null,
       "sources": [
         {
           "title": "公开地图站点信息与公开攻略",
@@ -124,17 +116,13 @@ module.exports = {
     },
     {
       "id": "gyp_006",
-      "status": "verified",
+      "status": "draft",
       "name": "文昌阁",
       "category": "文物古迹",
       "address": "云岩区文昌街8号",
       "description": "明万历年间九角三檐古阁，国内少见的三层三檐九角顶，旁有老城城墙遗存。",
-      "notice": "已核验；开放时间以文物部门公告为准。",
-      "coordinates": {
-        "system": "gcj02",
-        "latitude": 26.57869,
-        "longitude": 106.719288
-      },
+      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。",
+      "coordinates": null,
       "sources": [
         {
           "title": "高德地图POI与贵阳市政府公开资料",
@@ -171,17 +159,13 @@ module.exports = {
     },
     {
       "id": "gyp_008",
-      "status": "verified",
+      "status": "draft",
       "name": "河滨公园",
       "category": "城市公园",
       "address": "南明区瑞金南路31号",
       "description": "临河城市公园，步道平缓，有老牌公园的年代感，可作为市集前的散步过渡。",
-      "notice": "已核验；开放时间以园区公示为准。",
-      "coordinates": {
-        "system": "gcj02",
-        "latitude": 26.5761,
-        "longitude": 106.7134
-      },
+      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。",
+      "coordinates": null,
       "sources": [
         {
           "title": "贵阳本地宝与公开地图站点信息",
@@ -289,17 +273,13 @@ module.exports = {
     },
     {
       "id": "gyp_013",
-      "status": "verified",
+      "status": "draft",
       "name": "青云市集（青云路夜市）",
       "category": "夜市/美食市集",
       "address": "南明区青云路",
       "description": "老字号与新潮店铺并肩，烙锅、烤串、豆腐圆子香气集中，赛博朋克风夜景与本地小吃。",
-      "notice": "已核验；夜市营业以现场为准。",
-      "coordinates": {
-        "system": "gcj02",
-        "latitude": 26.5702,
-        "longitude": 106.7156
-      },
+      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。",
+      "coordinates": null,
       "sources": [
         {
           "title": "携程/抖音公开攻略",
@@ -385,17 +365,13 @@ module.exports = {
     },
     {
       "id": "gyp_017",
-      "status": "verified",
+      "status": "draft",
       "name": "三岭湾猕猴观赏区",
       "category": "自然观览/动物",
       "address": "黔灵山公园内入园约10分钟处",
       "description": "上百只野生猕猴，可近距离观察；勿外露食物、不触摸挑逗。",
-      "notice": "已核验；观赏须知以园区公告为准。",
-      "coordinates": {
-        "system": "gcj02",
-        "latitude": 26.5998,
-        "longitude": 106.6905
-      },
+      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。",
+      "coordinates": null,
       "sources": [
         {
           "title": "携程公开攻略",
@@ -433,17 +409,13 @@ module.exports = {
     },
     {
       "id": "gyp_019",
-      "status": "verified",
+      "status": "draft",
       "name": "弘福寺",
       "category": "宗教古建",
       "address": "黔灵山公园内",
       "description": "康熙年间古寺，红墙青瓦藏于山林，可祈福、吃素面素包。",
-      "notice": "已核验；香花券与开放时间以寺院公示为准。",
-      "coordinates": {
-        "system": "gcj02",
-        "latitude": 26.6032,
-        "longitude": 106.6874
-      },
+      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。",
+      "coordinates": null,
       "sources": [
         {
           "title": "携程公开攻略",
@@ -481,17 +453,13 @@ module.exports = {
     },
     {
       "id": "gyp_021",
-      "status": "verified",
+      "status": "draft",
       "name": "熊猫馆",
       "category": "动物场馆",
       "address": "黔灵山公园内",
       "description": "免费看大熊猫“海浜”“星宝”，上午最活跃，下午易休息。",
-      "notice": "已核验；熊猫活动时间以场馆公告为准。",
-      "coordinates": {
-        "system": "gcj02",
-        "latitude": 26.6048,
-        "longitude": 106.6889
-      },
+      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。",
+      "coordinates": null,
       "sources": [
         {
           "title": "携程公开攻略",
@@ -573,17 +541,13 @@ module.exports = {
     },
     {
       "id": "gyp_025",
-      "status": "verified",
+      "status": "draft",
       "name": "花果园湿地公园",
       "category": "城市公园/观景机位",
       "address": "南明区花果园片区",
       "description": "环湖步道，正对白宫的经典倒影机位，傍晚到夜间灯光层次好。",
-      "notice": "已核验；夜景以实际灯光为准。",
-      "coordinates": {
-        "system": "gcj02",
-        "latitude": 26.5688,
-        "longitude": 106.6876
-      },
+      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。",
+      "coordinates": null,
       "sources": [
         {
           "title": "公开地图站点信息与抖音攻略",
@@ -739,17 +703,13 @@ module.exports = {
     },
     {
       "id": "gyp_032",
-      "status": "verified",
+      "status": "draft",
       "name": "观山湖公园东门",
       "category": "城市公园入口",
       "address": "观山湖区林城东路",
       "description": "超大城市公园主入口，环湖绿道平缓，东门沿湖一带有大草坪。",
-      "notice": "已核验；开放时间以园区公示为准。",
-      "coordinates": {
-        "system": "gcj02",
-        "latitude": 26.632956,
-        "longitude": 106.634079
-      },
+      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。",
+      "coordinates": null,
       "sources": [
         {
           "title": "POILIST坐标与省政府公开资料",
@@ -884,7 +844,7 @@ module.exports = {
       "category": "自然公园/步道",
       "address": "观山湖区金阳南路附近",
       "description": "喀斯特地貌石林步道，植被茂密，人少清幽。",
-      "notice": "待核验：公园位置与入口待现场确认。",
+      "notice": "待核验：公园位置与入口待现场确认；与 gyp_039 段按候选坐标直线约1.5km，步行耗时待现场复核，候选坐标非实测。",
       "coordinates": null,
       "sources": [
         {
@@ -906,7 +866,7 @@ module.exports = {
       "category": "公园出口/接驳点",
       "address": "观山湖区观山湖公园西侧",
       "description": "公园西侧出口，靠近公交与地铁接驳，作为路线收尾返回城区。",
-      "notice": "待核验：出口位置与接驳线路待现场确认。",
+      "notice": "待核验：出口位置与接驳线路待现场确认；与 gyp_038 段候选直线约1.5km、10分钟步行估算待复核，候选坐标非实测。",
       "coordinates": null,
       "sources": [
         {
@@ -923,17 +883,13 @@ module.exports = {
     },
     {
       "id": "gyp_040",
-      "status": "verified",
+      "status": "draft",
       "name": "十里河滩湿地公园北入口",
       "category": "湿地绿道入口",
       "address": "花溪区花溪大道北段",
       "description": "湿地公园北入口，绿道起点，出城后田园视野开阔。",
-      "notice": "已核验；核心区与绿道分时段管理以官方为准。",
-      "coordinates": {
-        "system": "gcj02",
-        "latitude": 26.4318,
-        "longitude": 106.6612
-      },
+      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。",
+      "coordinates": null,
       "sources": [
         {
           "title": "省政府公开资料与抖音攻略",
@@ -1015,17 +971,13 @@ module.exports = {
     },
     {
       "id": "gyp_044",
-      "status": "verified",
+      "status": "draft",
       "name": "花溪公园",
       "category": "老牌城市公园",
       "address": "花溪区花溪大道南段3108号",
       "description": "水杉环绕的老牌公园，水系曲折，坝上桥、百步桥出片，周边美食众多。",
-      "notice": "已核验；开放时间以园区公示为准。",
-      "coordinates": {
-        "system": "gcj02",
-        "latitude": 26.4213,
-        "longitude": 106.6489
-      },
+      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。",
+      "coordinates": null,
       "sources": [
         {
           "title": "贵阳本地宝与省政府公开资料",
@@ -1063,17 +1015,13 @@ module.exports = {
     },
     {
       "id": "gyp_046",
-      "status": "verified",
+      "status": "draft",
       "name": "花溪十字街",
       "category": "街区/大学城美食",
       "address": "花溪区花溪公园旁",
       "description": "靠近大学城，文创小店与小吃密集，年轻氛围浓，可衔接河滩路线。",
-      "notice": "已核验；店铺时间以现场公示为准。",
-      "coordinates": {
-        "system": "gcj02",
-        "latitude": 26.4195,
-        "longitude": 106.6513
-      },
+      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。",
+      "coordinates": null,
       "sources": [
         {
           "title": "抖音公开攻略",
@@ -1133,17 +1081,13 @@ module.exports = {
     },
     {
       "id": "gyp_049",
-      "status": "verified",
+      "status": "draft",
       "name": "阳明祠",
       "category": "文物古迹/人文",
       "address": "云岩区扶风山麓（螺丝湾路）",
       "description": "王阳明讲学相关祠宇，古树参天、清幽雅致，黔中王学人文地标。",
-      "notice": "已核验；开放时间以文物部门公告为准。",
-      "coordinates": {
-        "system": "gcj02",
-        "latitude": 26.5768,
-        "longitude": 106.7231
-      },
+      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。",
+      "coordinates": null,
       "sources": [
         {
           "title": "贵阳网公开开放时间",
@@ -1230,7 +1174,7 @@ module.exports = {
       "category": "文物古迹/地标",
       "address": "南明区翠微巷8号",
       "description": "甲秀楼及周边古建片区，科甲挺秀的老城文脉核心。",
-      "notice": "已核验；与 gyp_010 同址，作为人文线停靠点。",
+      "notice": "已核验；与 gyp_010 同址（甲秀楼），作为人文线停靠点；子点位边界待现场确认，不单独计为独立场所。",
       "coordinates": {
         "system": "gcj02",
         "latitude": 26.571358,
@@ -1366,7 +1310,7 @@ module.exports = {
       "category": "公共文化/亲子科普",
       "address": "观山湖区林城东路107号",
       "description": "博物馆古生物王国与民族展陈适合亲子研学，室内避雨避暑。",
-      "notice": "已核验；与 gyp_035 同址，作为亲子线停靠点。",
+      "notice": "已核验；与 gyp_035 同址（贵州省博物馆），作为亲子线停靠点；子点位边界待现场确认，不单独计为独立场所。",
       "coordinates": {
         "system": "gcj02",
         "latitude": 26.6302,

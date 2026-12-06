@@ -1,9 +1,16 @@
 # -*- coding: utf-8 -*-
 """
-城市微旅 任务B · 按仓库 citywalk-miniapp 契约构建数据集
-主源：data/source/citywalk.xml（schemaVersion=1, city=贵阳）
-生成物：data/generated/catalog.json、miniprogram/data/catalog.js（规则对齐 scripts/build_catalog.py）
-辅助：主题分类表、走查回填表、数据说明。
+【一次性初始导入器 · 冻结，勿用于日常维护】
+本脚本仅在数据集初次交付时使用：内置硬编码的点位/路线快照表（P[]/R[]），
+用于一次性生成 XML、catalog.json/js 与辅助 CSV 的初稿。
+
+正式维护口径（务必遵守）：
+  1. 唯一主源为 data/source/citywalk.xml，编辑数据只改 XML；
+  2. 生成物（data/generated/catalog.json、miniprogram/data/catalog.js）由
+     scripts/build_catalog.py 从 XML 构建，禁止再用本脚本回填覆盖；
+  3. 辅助 CSV / 汇总 Excel 以 catalog.json 与 data/点位明细.csv 为准导出。
+
+本脚本重跑时产物写入 scripts/_import_output/ 隔离目录，不会覆盖仓库 data/ 下的正式交付物。
 坐标：GCJ-02。status: verified=已人工核验(带来源+坐标)；draft=待核验。
 """
 import csv
@@ -14,6 +21,8 @@ import xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape
 
 BASE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(OUT, "_import_output")
+os.makedirs(OUT, exist_ok=True)
 DATASET_VERSION = "2026-12-02.2"
 UPDATED_AT = "2026-12-02"
 
@@ -490,7 +499,7 @@ def build_xml():
     lines.append('</citywalk>')
     return "\n".join(lines) + "\n"
 
-xml_path = os.path.join(BASE, "citywalk.xml")
+xml_path = os.path.join(OUT, "citywalk.xml")
 with open(xml_path, "w", encoding="utf-8") as f:
     f.write(build_xml())
 
@@ -529,20 +538,20 @@ def catalog():
             "updatedAt": UPDATED_AT, "points": points_out, "routes": routes_out}
 
 cat = catalog()
-with open(os.path.join(BASE, "catalog.json"), "w", encoding="utf-8") as f:
+with open(os.path.join(OUT, "catalog.json"), "w", encoding="utf-8") as f:
     json.dump(cat, f, ensure_ascii=False, indent=2)
     f.write("\n")
 
 # catalog.js 小程序模块
 js = "// 自动生成，请修改 data/source/citywalk.xml\nmodule.exports = " + \
      json.dumps(cat, ensure_ascii=False, indent=2) + ";\n"
-with open(os.path.join(BASE, "catalog.js"), "w", encoding="utf-8") as f:
+with open(os.path.join(OUT, "catalog.js"), "w", encoding="utf-8") as f:
     f.write(js)
 
 # ---------------------------------------------------------------------------
 # 3) 辅助 CSV：点位表 / 路线表 / 路段表 / 主题分类表 / 走查回填表
 # ---------------------------------------------------------------------------
-with open(os.path.join(BASE, "B-点位明细.csv"), "w", encoding="utf-8-sig", newline="") as f:
+with open(os.path.join(OUT, "B-点位明细.csv"), "w", encoding="utf-8-sig", newline="") as f:
     w = csv.writer(f)
     w.writerow(["点位编号","状态","所属路线","序号","片区","点位名称","类型","地址","纬度","经度",
                 "开放/停留提示","建议停留(分钟)","主主题","副主题","打卡标签(photoTags)","介绍","备注/notice","来源标题","来源URL","核验日期"])
@@ -554,7 +563,7 @@ with open(os.path.join(BASE, "B-点位明细.csv"), "w", encoding="utf-8-sig", n
                         p["address"], p["lat"], p["lon"], p["open_hint"], stay, p["main"], p["sub"],
                         "、".join(p["photo"]), p["desc"], p["notice"], p["src_title"], p["src_url"], UPDATED_AT])
 
-with open(os.path.join(BASE, "B-路线攻略.csv"), "w", encoding="utf-8-sig", newline="") as f:
+with open(os.path.join(OUT, "B-路线攻略.csv"), "w", encoding="utf-8-sig", newline="") as f:
     w = csv.writer(f)
     w.writerow(["路线编号","状态","路线名称","商圈(district)","片区(area)","地铁接驳","主题themes","自由tags",
                 "难度","建议时段","适合人群","起点点位","点位数","里程km","步行分钟","停留分钟","总分钟","路线亮点summary","来源URL"])
@@ -565,7 +574,7 @@ with open(os.path.join(BASE, "B-路线攻略.csv"), "w", encoding="utf-8-sig", n
                     sum(s[2] for s in r["stops"]), sum(s[1] for s in r["stops"]),
                     sum(s[1]+s[2] for s in r["stops"]), r["summary"], r["src_url"]])
 
-with open(os.path.join(BASE, "B-路段连接表.csv"), "w", encoding="utf-8-sig", newline="") as f:
+with open(os.path.join(OUT, "B-路段连接表.csv"), "w", encoding="utf-8-sig", newline="") as f:
     w = csv.writer(f)
     w.writerow(["路段编号","路线编号","路段序号","起点点位","终点点位","起点编号","终点编号","前站步行(分钟)"])
     n = 0
@@ -576,7 +585,7 @@ with open(os.path.join(BASE, "B-路段连接表.csv"), "w", encoding="utf-8-sig"
             w.writerow([f"S{n:02d}", r["id"], i+1, pmap[a[0]]["name"], pmap[b[0]]["name"], a[0], b[0], b[2]])
 
 themes = ["饮食","观光","夜景","亲子","文艺","滨河"]
-with open(os.path.join(BASE, "B-主题分类表.csv"), "w", encoding="utf-8-sig", newline="") as f:
+with open(os.path.join(OUT, "B-主题分类表.csv"), "w", encoding="utf-8-sig", newline="") as f:
     w = csv.writer(f)
     w.writerow(["主题标签","说明","包含路线","包含点位"])
     desc = {"饮食":"美食街巷、夜市市集、本地小吃与夜宵聚集","观光":"地标古建、公园山水、城市广场等常规观光",
@@ -587,7 +596,7 @@ with open(os.path.join(BASE, "B-主题分类表.csv"), "w", encoding="utf-8-sig"
         pids = sorted({p["id"] for p in P if t in (p["main"], p["sub"])})
         w.writerow([t, desc[t], "、".join(rids), "、".join(pids)])
 
-with open(os.path.join(BASE, "B-走查回填表.csv"), "w", encoding="utf-8-sig", newline="") as f:
+with open(os.path.join(OUT, "B-走查回填表.csv"), "w", encoding="utf-8-sig", newline="") as f:
     w = csv.writer(f)
     w.writerow(["点位编号","点位名称","状态","待核验项","回填结果","核验人","核验日期"])
     for p in P:
