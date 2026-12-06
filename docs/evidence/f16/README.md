@@ -78,3 +78,5 @@ module 'features/update.js' is not defined, require args is './features/update'
 ```
 
 `miniprogram/app.js` 第 1 行引用目录 `./features/update`，实现位于 `miniprogram/features/update/index.js`。本次运行的微信模块加载器查找了 `features/update.js`。请 E 在 #15 中修正入口并检查打卡、照片、卡片和「我的」中的同类引用。F 收到修复提交后先复测冷启动，再继续真机权限、照片、PNG、分享与离线恢复。
+
+F 又在同一模拟器中逐页执行 reLaunch。详情、地图与打卡传入随包路线 gyr_001。每页最多查询 8 次，间隔 500 毫秒；首页查询模板根节点 `.home`，路线库查询 `.routes`，详情、地图、打卡和「我的」查询 `.page`。六页在观察窗口内均未返回对应节点。本轮只确认启动阻断影响了这六项页面观察，尚无法逐项判定页内功能。[已回传 E 的复现记录](https://github.com/Ning-star0/citywalk-miniapp/issues/15#issuecomment-7458197857)。
