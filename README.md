@@ -39,6 +39,6 @@ Node.js 20+、Python 3.10+、xmllint；无第三方npm依赖。运行完整检�
 - [模块验收](docs/acceptance.md)
 
 仓库：[Ning-star0/citywalk-miniapp](https://github.com/Ning-star0/citywalk-miniapp)。
-A为组长，E（Ning-star0）为架构/核心开发负责人。GitHub仓库所有者与小组组长不等同。
+A（Chen-322）为组长/需求/业务验收负责人，F（AvenBai）负责测试/文档/演示，E（Ning-star0）为架构/核心开发负责人。GitHub仓库所有者与小组组长不等同。
 
 E接入、复现与F验收步骤见[主流程联调说明](docs/e-integration.md)。
