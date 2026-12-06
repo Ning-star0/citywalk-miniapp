@@ -1,5 +1,5 @@
 const config=require('../../config'),http=require('../../services/http');
-const checkins=require('../checkins'),repo=require('../../services/catalog');
+const checkins=require('../checkins/index.js'),repo=require('../../services/catalog');
 const store=require('../../services/local-list'),KEY=require('../../contracts/constants').STORAGE;
 let signing=null,cleaning=null;
 const fail=http.fail;
