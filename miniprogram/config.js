@@ -1,2 +1,6 @@
-// E维护配置契约并统筹在线更新实现；不复用诗词数据地址。
-module.exports = { catalogUrl: '', includeDrafts: true };
+// 只包含公开地址。设备照片凭证由服务端动态签发，不在源码中放密钥。
+module.exports = {
+  apiBaseUrl: 'https://me.aurorastar.cn/citywalk/api/v1',
+  catalogUrl: 'https://me.aurorastar.cn/citywalk/api/v1/catalog',
+  includeDrafts: true
+};

@@ -1,0 +1,23 @@
+[Unit]
+Description=Guiyang Citywalk lightweight API
+After=network.target
+
+[Service]
+User=citywalk
+Group=citywalk
+WorkingDirectory=/opt/citywalk/current
+ExecStart=/opt/citywalk/venv/bin/python /opt/citywalk/current/app.py --host 127.0.0.1 --port 8793 --data-dir /var/lib/citywalk --catalog /var/lib/citywalk/catalog.json
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/citywalk
+MemoryMax=256M
+TasksMax=64
+LimitNOFILE=256
+
+[Install]
+WantedBy=multi-user.target

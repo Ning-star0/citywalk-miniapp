@@ -58,10 +58,10 @@ test('导航尚未实现时，即使坐标有效也不假报成功',async()=>{
  assert.ok(fs.existsSync(path.join(__dirname,'../miniprogram'+map.data.markers[0].iconPath)));
  assert.equal((await maps.openPoint('gyp_001')).code,'NOT_IMPLEMENTED');
 });
-test('尚未实现的在线更新不写数据、不假报成功',async()=>{
+test('更新无法读取缓存时不写数据、不假报成功',async()=>{
  const update=require('../miniprogram/features/update');
  global.wx={setStorageSync(){throw Error('stub不应写入');},request(){throw Error('stub不应请求');}};
- assert.equal((await update.refresh()).code,'NOT_IMPLEMENTED');
+ assert.equal((await update.refresh()).code,'STORAGE_ERROR');
  assert.deepEqual(repo.snapshot(),original);
 });
 
@@ -120,10 +120,10 @@ test('首页片区能传到列表，筛选状态支持重置',()=>{
  assert.equal(routes.instance.data.results.length,0);
  routes.instance.reset();assert.equal(routes.instance.data.results.length,2);
 });
-test('我的页面展示待实现提示，并恢复按钮状态',async()=>{
+test('我的页面展示更新失败提示，并恢复按钮状态',async()=>{
  const mine=page('mine').instance;mine.onShow();await mine.update();
  assert.equal(mine.data.busy,false);
- assert.match(mine.data.message,/待实现/);
+ assert.match(mine.data.message,/无法发起网络请求/);
  assert.equal(mine.data.routes.length,0);
 });
 test('路线卡片只发open事件，页面依赖均已声明',()=>{
