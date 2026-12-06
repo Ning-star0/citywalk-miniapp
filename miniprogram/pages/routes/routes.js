@@ -9,11 +9,12 @@ const delay = (fn, ms) => (typeof setTimeout === 'function' ? setTimeout(fn, ms)
 
 Page({
   data: {
-    keyword: '', area: ALL, district: '全部', metroStation: '全部', theme: '全部', maxMinutes: 0,
+    keyword: '', area: ALL, district: '全部', metroStation: '全部', theme: '全部', maxMinutes: 0, sortBy: '',
     includeDrafts: config.includeDrafts,
     areas: [], activeTabId: 'tab-0',
     districts: [], metros: [], themes: [],
     durations: [{ label: '全部耗时', value: 0 }, { label: '90分钟内', value: 90 }, { label: '120分钟内', value: 120 }],
+    sorts: [{label:'默认顺序',value:''},{label:'路线长度',value:'distance'},{label:'总耗时',value:'duration'},{label:'难度',value:'difficulty'}],
     results: []
   },
   onShow() {
@@ -35,22 +36,24 @@ Page({
     const facets = repo.facets({ includeDrafts });
     const keyword = String(this.data.keyword || '').trim();
     // Tab 计数只看关键词，不看当前片区，否则选中一个片区后其他片区全变 0
-    const areas = discover.areaTabs(repo.list({ includeDrafts }), { keyword });
+    const areas = discover.areaTabs(repo.list({ includeDrafts, keyword }));
     const current = areas.find(tab => tab.key === this.data.area) || areas[0];
     this.setData({
       districts: facets.districts,
       metros: facets.metros,
       themes: facets.themes,
       areas,
+      area: current.key,
       activeTabId: current.id,
       results: repo.list({
         includeDrafts,
         keyword: this.data.keyword,
-        area: this.data.area,
+        area: current.key,
         district: this.data.district,
         metroStation: this.data.metroStation,
         theme: this.data.theme,
-        maxMinutes: this.data.maxMinutes
+        maxMinutes: this.data.maxMinutes,
+        sortBy: this.data.sortBy
       })
     });
   },
@@ -72,13 +75,13 @@ Page({
   },
   filter(e) {
     const { key, value } = e.currentTarget.dataset;
-    if (!['area', 'district', 'metroStation', 'theme', 'maxMinutes'].includes(key)) return;
+    if (!['area', 'district', 'metroStation', 'theme', 'maxMinutes', 'sortBy'].includes(key)) return;
     this.setData({ [key]: value });
     this.refresh();
   },
   reset() {
     cancel(this.timer);
-    this.setData({ keyword: '', area: ALL, district: '全部', metroStation: '全部', theme: '全部', maxMinutes: 0 });
+    this.setData({ keyword: '', area: ALL, district: '全部', metroStation: '全部', theme: '全部', maxMinutes: 0, sortBy: '' });
     this.refresh();
   },
   open(e) { wx.navigateTo({ url: '/pages/detail/detail?id=' + e.detail.id }); }

@@ -33,6 +33,8 @@
       <text class="chip {{maxMinutes==item.value?'active':''}}" wx:for="{{durations}}" wx:key="value" data-key="maxMinutes" data-value="{{item.value}}" bindtap="filter">{{item.label}}</text>
     </view>
 
+    <view class="filter-label">升序排列</view>
+    <view class="chips"><text class="chip {{sortBy===item.value?'active':''}}" wx:for="{{sorts}}" wx:key="value" data-key="sortBy" data-value="{{item.value}}" bindtap="filter">{{item.label}}</text></view>
     <view class="row result-head">
       <text>共 {{results.length}} 条</text>
       <text class="muted" bindtap="reset">重置筛选</text>

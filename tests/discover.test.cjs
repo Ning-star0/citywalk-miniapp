@@ -102,8 +102,8 @@ test('推荐分块：离我最近带距离、老城必逛锁定首片区、跨�
   const indexed = discover.buildIndex(ROUTES);
   const sections = discover.buildSections(indexed, {nearest: {area: '黔灵山', km: 1.4}});
   assert.deepEqual(sections.map(s => s.key), ['nearest', 'oldtown', 'themed']);
-  assert.match(sections[0].title, /离我最近 · 1km/);
-  assert.equal(sections[0].sub, '黔灵山');
+  assert.match(sections[0].title, /附近片区 · 约1.4km/);
+  assert.match(sections[0].sub, /黔灵山.*估算/);
   assert.deepEqual(sections[0].list.map(r => r.id), ['gyr_107']);
   assert.equal(sections[1].title, '老城必逛');
   const ids = sections.reduce((acc, s) => acc.concat(s.list.map(r => r.id)), []);
@@ -127,6 +127,14 @@ test('定位：最近片区可计算，坐标缺失返回 null 而不是伪造�
   assert.equal(discover.distanceKm({longitude: 1}, {longitude: 2, latitude: 2}), null);
   // 定位失败时按首片区降级，不编造距离
   const fallback = discover.buildSections(discover.buildIndex(ROUTES), {nearest: null});
-  assert.equal(fallback[0].title, '离我最近');
+  assert.equal(fallback[0].title, '片区探索');
   assert.equal(fallback[0].sub, AREA_ORDER[0]);
+});
+
+test('未登记片区保留Tab，最近中心比较不受提前四舍五入影响',()=>{
+ const tabs=discover.areaTabs([route('gyr_999','新的测试片区',['观光'])]);
+ assert.equal(tabs.find(t=>t.key==='新的测试片区').count,1);
+ const near=discover.nearestArea(0,0,{far:{longitude:0.0013,latitude:0},closer:{longitude:0.0011,latitude:0}});
+ assert.equal(near.area,'closer');
+ assert.equal(discover.nearestArea(106,100),null);
 });

@@ -98,6 +98,9 @@ function areaTabs(routes, { keyword = '', withUnknown = true } = {}) {
   AREA_ORDER.forEach((area, index) => {
     tabs.push({ key: area, label: area, id: 'tab-' + (index + 1), count: (dict[area] || []).length });
   });
+  Object.keys(dict).filter(area => area !== UNKNOWN && !AREA_ORDER.includes(area)).forEach(area => {
+    tabs.push({ key: area, label: area, id: 'tab-' + tabs.length, count: dict[area].length });
+  });
   if (withUnknown && dict[UNKNOWN] && dict[UNKNOWN].length) {
     tabs.push({ key: UNKNOWN, label: UNKNOWN, id: 'tab-' + tabs.length, count: dict[UNKNOWN].length });
   }
@@ -109,14 +112,14 @@ const RAD = deg => (deg * Math.PI) / 180;
 // haversine，单位 km。坐标缺失时返回 null，不猜 0,0。
 function distanceKm(a, b) {
   if (!a || !b) return null;
-  if (!Number.isFinite(a.longitude) || !Number.isFinite(a.latitude)) return null;
-  if (!Number.isFinite(b.longitude) || !Number.isFinite(b.latitude)) return null;
+  const valid = p => Number.isFinite(p.longitude) && Math.abs(p.longitude) <= 180 && Number.isFinite(p.latitude) && Math.abs(p.latitude) <= 90;
+  if (!valid(a) || !valid(b)) return null;
   const dLat = RAD(b.latitude - a.latitude);
   const dLng = RAD(b.longitude - a.longitude);
   const h =
     Math.sin(dLat / 2) ** 2 +
     Math.cos(RAD(a.latitude)) * Math.cos(RAD(b.latitude)) * Math.sin(dLng / 2) ** 2;
-  return 2 * 6371 * Math.asin(Math.sqrt(h));
+  return 2 * 6371 * Math.asin(Math.sqrt(Math.min(1, Math.max(0, h))));
 }
 
 // 离用户最近的片区；定位缺失返回 null，由页面降级，不伪造距离
@@ -126,7 +129,7 @@ function nearestArea(longitude, latitude, centers = AREA_CENTER) {
   Object.keys(centers).forEach(area => {
     const km = distanceKm({ longitude, latitude }, centers[area]);
     if (km == null) return;
-    if (!best || km < best.km) best = { area, km: Number(km.toFixed(1)) };
+    if (!best || km < best.km) best = { area, km };
   });
   return best;
 }
@@ -159,8 +162,8 @@ function buildSections(routes, { nearest = null, limits = {} } = {}) {
   if (nearestList.length) {
     sections.push({
       key: 'nearest',
-      title: nearest && Number.isFinite(nearest.km) ? '离我最近 · ' + Math.round(nearest.km) + 'km' : '离我最近',
-      sub: nearArea,
+      title: nearest && Number.isFinite(nearest.km) ? '附近片区 · 约' + nearest.km.toFixed(1) + 'km' : '片区探索',
+      sub: nearArea + (nearest && Number.isFinite(nearest.km) ? ' · 距近似中心的直线估算' : ''),
       list: nearestList
     });
   }

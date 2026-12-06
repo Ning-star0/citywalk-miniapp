@@ -20,6 +20,8 @@
     <view class="title">把周末，交给一条小路。</view>
     <view class="muted">{{city}} · 城市微旅 · 数据版本 {{version}}</view>
     <view class="notice">草案点位未核验，请勿作为实际出行攻略。</view>
+    <button class="button secondary" bindtap="locate" loading="{{locating}}" disabled="{{locating}}">查看附近片区</button>
+    <view class="muted" aria-live="polite">{{locationMessage}}</view>
 
     <!-- 搜索态：平铺结果 -->
     <block wx:if="{{mode==='search'}}">
