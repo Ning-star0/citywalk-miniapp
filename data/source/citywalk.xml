@@ -345,7 +345,7 @@
       <category>自然公园/步道</category>
       <address>观山湖区金阳南路附近</address>
       <description>喀斯特地貌石林步道，植被茂密，人少清幽。</description>
-      <notice>待核验：公园位置与入口待现场确认；与 gyp_039 段按候选坐标直线约1.5km，步行耗时待现场复核，候选坐标非实测。</notice>
+      <notice>待核验：公园位置与入口待现场确认；与 gyp_039 段候选坐标直线约1.5km，按约4km/h估算步行约25分钟，耗时与路径待现场复核，候选坐标非实测。</notice>
       <sources><source url="https://www.iesdouyin.com/" checkedAt="2026-12-02">公开地图站点信息与抖音攻略</source></sources>
       <photoTags><tag>喀斯特石林</tag><tag>林荫步道</tag><tag>自然植被</tag></photoTags>
     </point>
@@ -354,7 +354,7 @@
       <category>公园出口/接驳点</category>
       <address>观山湖区观山湖公园西侧</address>
       <description>公园西侧出口，靠近公交与地铁接驳，作为路线收尾返回城区。</description>
-      <notice>待核验：出口位置与接驳线路待现场确认；与 gyp_038 段候选直线约1.5km、10分钟步行估算待复核，候选坐标非实测。</notice>
+      <notice>待核验：出口位置与接驳线路待现场确认；与 gyp_038 段候选直线约1.5km，按约4km/h估算步行约25分钟，耗时与路径待现场复核，候选坐标非实测。</notice>
       <sources><source url="https://ditu.amap.com/" checkedAt="2026-12-02">公开地图站点信息</source></sources>
       <photoTags><tag>西门出口</tag><tag>公交/地铁接驳点</tag><tag>路线收尾标识</tag></photoTags>
     </point>
@@ -672,7 +672,7 @@
         <stop order="5" pointRef="gyp_036" stayMinutes="20" walkMinutesFromPrevious="8" />
         <stop order="6" pointRef="gyp_037" stayMinutes="15" walkMinutesFromPrevious="5" />
         <stop order="7" pointRef="gyp_038" stayMinutes="45" walkMinutesFromPrevious="12" />
-        <stop order="8" pointRef="gyp_039" stayMinutes="10" walkMinutesFromPrevious="10" />
+        <stop order="8" pointRef="gyp_039" stayMinutes="10" walkMinutesFromPrevious="25" />
       </stops>
       <notice>距离与耗时为估算；博物馆周一闭馆，入馆需按官方渠道预约。</notice>
       <sources><source url="https://www.guiyang.gov.cn/" checkedAt="2026-12-02">公开攻略与地图站点信息整理</source></sources>

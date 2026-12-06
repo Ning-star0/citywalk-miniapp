@@ -843,7 +843,7 @@
       "category": "自然公园/步道",
       "address": "观山湖区金阳南路附近",
       "description": "喀斯特地貌石林步道，植被茂密，人少清幽。",
-      "notice": "待核验：公园位置与入口待现场确认；与 gyp_039 段按候选坐标直线约1.5km，步行耗时待现场复核，候选坐标非实测。",
+      "notice": "待核验：公园位置与入口待现场确认；与 gyp_039 段候选坐标直线约1.5km，按约4km/h估算步行约25分钟，耗时与路径待现场复核，候选坐标非实测。",
       "coordinates": null,
       "sources": [
         {
@@ -865,7 +865,7 @@
       "category": "公园出口/接驳点",
       "address": "观山湖区观山湖公园西侧",
       "description": "公园西侧出口，靠近公交与地铁接驳，作为路线收尾返回城区。",
-      "notice": "待核验：出口位置与接驳线路待现场确认；与 gyp_038 段候选直线约1.5km、10分钟步行估算待复核，候选坐标非实测。",
+      "notice": "待核验：出口位置与接驳线路待现场确认；与 gyp_038 段候选直线约1.5km，按约4km/h估算步行约25分钟，耗时与路径待现场复核，候选坐标非实测。",
       "coordinates": null,
       "sources": [
         {
@@ -1754,12 +1754,12 @@
           "order": 8,
           "pointId": "gyp_039",
           "stayMinutes": 10,
-          "walkMinutesFromPrevious": 10
+          "walkMinutesFromPrevious": 25
         }
       ],
-      "walkingMinutes": 63,
+      "walkingMinutes": 78,
       "stayingMinutes": 280,
-      "totalMinutes": 343,
+      "totalMinutes": 358,
       "notice": "距离与耗时为估算；博物馆周一闭馆，入馆需按官方渠道预约。",
       "sources": [
         {
