@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<citywalk schemaVersion="1" datasetVersion="2026-12-06.1" city="贵阳" updatedAt="2026-12-06">
+<citywalk schemaVersion="1" datasetVersion="2026-12-06.2" city="贵阳" updatedAt="2026-12-06">
 <!-- 任务B 数据调查填充；verified 为已人工核验并附来源，draft 为待现场走查回填。距离与耗时为估算值，不构成实时出行承诺。 -->
   <points>
     <point id="gyp_001" status="draft">
@@ -312,14 +312,13 @@
       <sources><source url="https://ditu.amap.com/" checkedAt="2026-12-02">公开地图站点信息</source></sources>
       <photoTags><tag>湖心平台</tag><tag>湖面视野</tag><tag>水鸟观察</tag></photoTags>
     </point>
-    <point id="gyp_035" status="verified">
+    <point id="gyp_035" status="draft">
       <name>贵州省博物馆</name>
       <category>公共文化场馆</category>
       <address>观山湖区林城东路107号</address>
       <description>一楼民族贵州、二楼古生物王国、三楼历史贵州，可系统了解贵州历史民族。</description>
-      <coordinates system="gcj02"><latitude>26.6302</latitude><longitude>106.6308</longitude></coordinates>
-      <notice>已核验；入馆需按官方渠道预约。</notice>
-      <sources><source url="https://www.guizhou.gov.cn/zwgk/zdlygk/whty/index.html" checkedAt="2026-12-02">贵州省政府公开资料</source></sources>
+      <notice>待核验：具体可核对来源与坐标依据仍按 #12 补齐；当前来源为省政府栏目索引页，不作为已核验依据；入馆需按官方渠道预约。</notice>
+      <sources><source url="https://www.guizhou.gov.cn/zwgk/zdlygk/whty/index.html" checkedAt="2026-12-02">贵州省政府公开资料（栏目索引页，待补具体POI/公告）</source></sources>
       <photoTags><tag>博物馆正门</tag><tag>民族贵州展陈</tag><tag>古生物王国展品</tag></photoTags>
     </point>
     <point id="gyp_036" status="draft">
@@ -530,14 +529,13 @@
       <sources><source url="https://ditu.amap.com/" checkedAt="2026-12-02">公开地图站点信息</source></sources>
       <photoTags><tag>湖岸平缓步道</tag><tag>湖面视野</tag><tag>亲子慢走</tag></photoTags>
     </point>
-    <point id="gyp_059" status="verified">
+    <point id="gyp_059" status="draft">
       <name>贵州省博物馆（亲子科普馆区）</name>
       <category>公共文化/亲子科普</category>
       <address>观山湖区林城东路107号</address>
       <description>博物馆古生物王国与民族展陈适合亲子研学，室内避雨避暑。</description>
-      <coordinates system="gcj02"><latitude>26.6302</latitude><longitude>106.6308</longitude></coordinates>
-      <notice>已核验；与 gyp_035 同址（贵州省博物馆），作为亲子线停靠点；子点位边界待现场确认，不单独计为独立场所。</notice>
-      <sources><source url="https://www.guizhou.gov.cn/zwgk/zdlygk/whty/index.html" checkedAt="2026-12-02">贵州省政府公开资料</source></sources>
+      <notice>待核验：与 gyp_035 同址；具体来源与实测坐标按 #12 补齐；子点位边界待现场确认，不单独计为独立场所。</notice>
+      <sources><source url="https://www.guizhou.gov.cn/zwgk/zdlygk/whty/index.html" checkedAt="2026-12-02">贵州省政府公开资料（栏目索引页，待补具体POI/公告）</source></sources>
       <photoTags><tag>古生物科普展品</tag><tag>民族展陈</tag><tag>亲子研学视角</tag></photoTags>
     </point>
   </points>

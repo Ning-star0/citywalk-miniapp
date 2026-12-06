@@ -1,7 +1,7 @@
 // 自动生成，请修改data/source/citywalk.xml
 module.exports = {
   "schemaVersion": 1,
-  "datasetVersion": "2026-12-06.1",
+  "datasetVersion": "2026-12-06.2",
   "city": "贵阳",
   "updatedAt": "2026-12-06",
   "points": [
@@ -769,20 +769,16 @@ module.exports = {
     },
     {
       "id": "gyp_035",
-      "status": "verified",
+      "status": "draft",
       "name": "贵州省博物馆",
       "category": "公共文化场馆",
       "address": "观山湖区林城东路107号",
       "description": "一楼民族贵州、二楼古生物王国、三楼历史贵州，可系统了解贵州历史民族。",
-      "notice": "已核验；入馆需按官方渠道预约。",
-      "coordinates": {
-        "system": "gcj02",
-        "latitude": 26.6302,
-        "longitude": 106.6308
-      },
+      "notice": "待核验：具体可核对来源与坐标依据仍按 #12 补齐；当前来源为省政府栏目索引页，不作为已核验依据；入馆需按官方渠道预约。",
+      "coordinates": null,
       "sources": [
         {
-          "title": "贵州省政府公开资料",
+          "title": "贵州省政府公开资料（栏目索引页，待补具体POI/公告）",
           "url": "https://www.guizhou.gov.cn/zwgk/zdlygk/whty/index.html",
           "checkedAt": "2026-12-02"
         }
@@ -1305,20 +1301,16 @@ module.exports = {
     },
     {
       "id": "gyp_059",
-      "status": "verified",
+      "status": "draft",
       "name": "贵州省博物馆（亲子科普馆区）",
       "category": "公共文化/亲子科普",
       "address": "观山湖区林城东路107号",
       "description": "博物馆古生物王国与民族展陈适合亲子研学，室内避雨避暑。",
-      "notice": "已核验；与 gyp_035 同址（贵州省博物馆），作为亲子线停靠点；子点位边界待现场确认，不单独计为独立场所。",
-      "coordinates": {
-        "system": "gcj02",
-        "latitude": 26.6302,
-        "longitude": 106.6308
-      },
+      "notice": "待核验：与 gyp_035 同址；具体来源与实测坐标按 #12 补齐；子点位边界待现场确认，不单独计为独立场所。",
+      "coordinates": null,
       "sources": [
         {
-          "title": "贵州省政府公开资料",
+          "title": "贵州省政府公开资料（栏目索引页，待补具体POI/公告）",
           "url": "https://www.guizhou.gov.cn/zwgk/zdlygk/whty/index.html",
           "checkedAt": "2026-12-02"
         }
