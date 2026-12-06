@@ -27,18 +27,21 @@ function pointNames(stops, points) {
 }
 
 // 预先拼好检索文本，之后只做一次 includes；已建过索引的不重复计算。
-// 检索口径与 catalog.list 对齐：路线名/摘要/商圈/地铁/片区/主题之外，也包含沿途点位名。
+// 检索字段与 catalog.list 的 haystack 完全对齐：路线名/摘要/片区/地铁/商圈/主题/点位名，
+// 片区保留 profile.area 原始字符串（不在这里做归一改写），商圈取 profile.businessDistrict，缺失回退 district。
 function buildIndex(routes, { points } = {}) {
   return (routes || []).map(route => {
     if (route && route._searchText) return route;
-    const areaText = parseAreas(route && route.profile && route.profile.area).join(' ');
+    const profile = route && route.profile;
+    const business = (profile && profile.businessDistrict) || route.district;
     return Object.assign({}, route, {
       _searchText: [
         route.name,
         route.summary,
         route.district,
         route.metroStation,
-        areaText,
+        profile && profile.area,
+        business,
         ...(route.tags || []),
         ...themesOf(route),
         ...pointNames(route.stops, points)
@@ -106,6 +109,12 @@ function areaTabs(routes, { keyword = '', withUnknown = true, points } = {}) {
   AREA_ORDER.forEach((area, index) => {
     tabs.push({ key: area, label: area, id: 'tab-' + (index + 1), count: (dict[area] || []).length });
   });
+  // 规范六片区之外、实际出现的非空片区原样追加，不静默归并或丢弃；未归档（无片区字段）单独兜底。
+  Object.keys(dict)
+    .filter(area => !AREA_ORDER.includes(area) && area !== UNKNOWN)
+    .forEach(area => {
+      tabs.push({ key: area, label: area, id: 'tab-' + tabs.length, count: (dict[area] || []).length });
+    });
   if (withUnknown && dict[UNKNOWN] && dict[UNKNOWN].length) {
     tabs.push({ key: UNKNOWN, label: UNKNOWN, id: 'tab-' + tabs.length, count: dict[UNKNOWN].length });
   }

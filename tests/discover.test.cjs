@@ -131,6 +131,44 @@ test('定位：最近片区可计算，坐标缺失返回 null 而不是伪造�
   assert.equal(fallback[0].sub, AREA_ORDER[0]);
 });
 
+test('检索索引覆盖商圈字段：businessDistrict 独立于名称/摘要/片区可被搜到', () => {
+  const routes = [{
+    id: 'gyr_201', status: 'draft', name: '滨河漫步线', district: '老城片区', metroStation: '地铁1号线',
+    summary: '沿河岸慢行', tags: ['滨河'], stops: [], walkingMinutes: 0, stayingMinutes: 0, totalMinutes: 30,
+    profile: { area: '黔灵山', businessDistrict: '花溪公园商圈', audiences: [], themes: ['观光'], difficulty: null }
+  }];
+  const indexed = discover.buildIndex(routes);
+  // 商圈名不出现在路线名/摘要/片区/地铁/主题里，仍应通过 businessDistrict 命中，口径与 catalog.list 一致
+  assert.deepEqual(discover.filterRoutes({ list: indexed, area: ALL, keyword: '花溪公园商圈' }).map(r => r.id),
+    ['gyr_201']);
+});
+
+test('片区保留 profile.area 原始字符串：原始跨片区写法可被检索，不被归一文本替代', () => {
+  const routes = [{
+    id: 'gyr_202', status: 'draft', name: '跨区漫游线', district: '老城片区', metroStation: '地铁2号线',
+    summary: '串联两处片区', tags: [], stops: [], walkingMinutes: 0, stayingMinutes: 0, totalMinutes: 30,
+    profile: { area: '老城核心（喷水池）/甲秀楼—青云市集', businessDistrict: '老城商圈', audiences: [], themes: ['文艺'], difficulty: null }
+  }];
+  const indexed = discover.buildIndex(routes);
+  assert.deepEqual(discover.filterRoutes({ list: indexed, area: ALL, keyword: '喷水池' }).map(r => r.id), ['gyr_202']);
+  assert.deepEqual(discover.filterRoutes({ list: indexed, area: ALL, keyword: '甲秀楼—青云市集' }).map(r => r.id), ['gyr_202']);
+});
+
+test('未登记的非空片区保留为独立 Tab，计数正确且可按该片区筛选', () => {
+  const routes = [
+    route('gyr_301', '新增片区', ['观光'], '新增片区线'),
+    route('gyr_302', '新增片区', ['亲子'], '新增片区二线'),
+    route('gyr_303', '黔灵山', ['观光'], '标准片区线')
+  ];
+  const tabs = discover.areaTabs(routes, { keyword: '' });
+  const extra = tabs.find(t => t.key === '新增片区');
+  assert.ok(extra, '未登记非空片区应有独立 Tab');
+  assert.equal(extra.count, 2);
+  assert.equal(new Set(tabs.map(t => t.id)).size, tabs.length, 'Tab id 唯一');
+  const filtered = discover.filterRoutes({ list: discover.buildIndex(routes), area: '新增片区', keyword: '' });
+  assert.deepEqual(filtered.map(r => r.id), ['gyr_301', 'gyr_302']);
+});
+
 test('首页/列表一致：沿途点位名进入检索索引，搜点位名能命中对应路线', () => {
   const points = { gyp_001: { name: '甲秀楼' }, gyp_002: { name: '民生路' } };
   const indexed = discover.buildIndex(ROUTES, { points });
