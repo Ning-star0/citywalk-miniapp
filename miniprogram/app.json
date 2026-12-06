@@ -32,5 +32,13 @@
       }
     ]
   },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于推荐离你最近的片区路线"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
   "sitemapLocation": "sitemap.json"
 }

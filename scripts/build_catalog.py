@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""XML/XSD -> 稳定JSON与小程序模块。仅使用Python标准库和xmllint。"""
+"""XML/XSD -> 稳定JSON与小程序模块。
+
+优先调用系统 xmllint 做 XSD 校验；本机没有 xmllint 时（如未装
+libxml2-utils 的 Windows），回退到已安装的 lxml 按同一份
+data/schema/citywalk.xsd 校验，规则与错误口径保持一致。
+"""
 import argparse
 import json
 import re
@@ -72,16 +77,31 @@ def validate_business(root, release=False):
         if sum(int(s.get("stayMinutes")) + int(s.get("walkMinutesFromPrevious")) for s in stops) > 1440:
             raise ValueError("路线总耗时不可超过1440分钟")
 
+def validate_schema(xml_path):
+    """按 citywalk.xsd 校验；优先 xmllint，缺失时回退 lxml。"""
+    xsd_path = ROOT / "data/schema/citywalk.xsd"
+    executable = shutil.which("xmllint")
+    if executable:
+        result = subprocess.run([executable, "--nonet", "--noout", "--schema", str(xsd_path), str(xml_path)],
+                                capture_output=True, text=True)
+        if result.returncode:
+            raise ValueError(result.stderr.strip())
+        return
+    try:
+        from lxml import etree as lxml_etree
+    except ImportError as exc:
+        raise RuntimeError("缺少 xmllint 且未安装 lxml：Ubuntu 安装 libxml2-utils，或本机 pip 安装 lxml") from exc
+    schema = lxml_etree.XMLSchema(lxml_etree.parse(str(xsd_path)))
+    doc = lxml_etree.parse(str(xml_path))
+    if not schema.validate(doc):
+        messages = "; ".join(e.message.strip() for e in schema.error_log if e.message.strip())
+        raise ValueError("XSD 校验未通过: " + (messages or "未知错误"))
+
 def build(xml_path, release=False):
     raw = xml_path.read_bytes()
     if len(raw) > 2 * 1024 * 1024 or re.search(br"<!DOCTYPE|<!ENTITY", raw, re.I):
         raise ValueError("XML过大或包含不允许的DTD/实体声明")
-    executable = shutil.which("xmllint")
-    if not executable:
-        raise RuntimeError("请安装xmllint：macOS通常自带；Ubuntu安装libxml2-utils；Windows可用WSL运行npm脚本")
-    result = subprocess.run([executable, "--nonet", "--noout", "--schema", str(ROOT / "data/schema/citywalk.xsd"), str(xml_path)], capture_output=True, text=True)
-    if result.returncode:
-        raise ValueError(result.stderr.strip())
+    validate_schema(xml_path)
     root = ET.fromstring(raw)
     validate_business(root, release)
     points = []

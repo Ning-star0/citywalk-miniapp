@@ -4,7 +4,7 @@
 单元测试使用tests/fixtures/的固定XML/JSON，与B维护的业务数据隔离；真实数据仍通过data:check和dataset.test.cjs接入校验，不放宽来源/坐标/发布规则。
 新增测试要使用隔离数据与微信API替身，不真实请求付费接口。
 ## 待补用例
-- [ ] 首页片区跳转与组合筛选、重置、空结果
+- [x] 首页片区跳转与组合筛选、重置、空结果（tests/discover.test.cjs + framework.test.cjs；仅逻辑层，未经微信工具/真机）
 - [ ] 详情非法ID、耗时拆分、共享数据不可被页面写坏
 - [ ] draft点位不导航；verified失败回调明确提示
 - [ ] 打卡创建、取消、重启恢复、存储配额异常

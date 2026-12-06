@@ -18,6 +18,12 @@
 - replace只管内存；更新模块负责先持久化、再调用replace，保证失败回退。
 - 收藏ID不随数据替换而删除；下架收藏的展示策略由E补充，不应静默删除本机ID。
 
+## 片区与搜索词契约（E维护）
+- `contracts/areas.js`：`AREA_ORDER` 是六个规范片区名，页面只认这六个值。`parseAreas` 兼容别名（如「老城核心」「喷水池」）、全/半角括号、半角破折号，以及「老城核心（喷水池）/甲秀楼—青云市集」这类跨片区写法，返回规范名数组；未登记名称原样保留，不静默归并。`matchArea` 被 `list(area)` 与 `facets().areas` 共用，禁止再写 `r.profile.area === area` 直接比较。
+- `contracts/keywords.js`：`expandKeyword` 把「美食」「带娃」「拍照」等口语词扩成同义词组（如美食→饮食/小吃/餐饮），`list(keyword)` 组内任一命中即算匹配。只做明确近义扩写，不做拼音或模糊匹配。
+- `services/discover.js`：展示层纯函数（不读写wx，可单测）——`filterRoutes`（片区硬过滤＋关键词二次过滤）、`groupByArea`/`countByArea`、`areaTabs`（Tab 与计数）、`buildSections`（离我最近／老城必逛／夜景美食，跨块按 id 去重）、`nearestArea`（haversine，缺坐标返回 null，不伪造距离）。
+
+
 ## Catalog和实体
 根：schemaVersion=1、datasetVersion、city=贵阳、updatedAt、points[]、routes[]。
 数据字段与XML转换保持一致，详见xml-contract.md。
