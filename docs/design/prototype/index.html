@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=375, initial-scale=1">
+<title>贵阳城市微旅 · 六页设计原型 v1（D）</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="board">
+  <div class="board-head">
+    <h1>贵阳城市微旅 · 六页设计原型 v1</h1>
+    <span>角色 D · 2026-12-06 · 低保真交互稿，F 编号标注功能点</span>
+  </div>
+  <div class="phones">
+
+  <!-- 01 首页 -->
+  <div class="frame">
+    <section class="phone" id="home">
+      <div class="statusbar"><span>9:41</span><div class="sys"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="wifi">⌁</span><span class="battery"><i></i></span></div></div>
+      <div class="screen">
+        <header class="head">
+          <div class="kicker">GUIYANG CITYWALK</div>
+          <h1>把周末，<br>交给一条小路。</h1>
+          <div class="sub"><span>贵阳 · 城市微旅</span><span class="ver">v0.3 草案</span></div>
+        </header>
+
+        <div class="searchbar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          <span>搜索路线、点位、地铁站</span><span class="fno">F1.2</span>
+        </div>
+
+        <section class="hero">
+          <div class="hero-eyebrow">本周主题 · 老城慢行</div>
+          <div class="hero-title">一条路线，<br>一次城市相遇。</div>
+          <p class="hero-sub">按片区、地铁、主题和耗时，挑一条今天走得完的路。</p>
+          <div class="hero-row"><span class="hero-link">开始探索 →</span><span class="hero-note">目标 8 条路线 · 59 个点位</span></div>
+        </section>
+
+        <div class="notice"><b>草案数据</b> 联调阶段未核验，请勿当作实际出行攻略。<span class="fno">draft</span></div>
+
+        <div class="sec-head"><h2>按片区探索</h2><span class="fno">F1.1</span></div>
+        <div class="grid6">
+          <div class="tile"><span class="tile-ico">云</span><b>云岩老城</b><small>待 B 填路线</small></div>
+          <div class="tile"><span class="tile-ico">南</span><b>南明河畔</b><small>待 B 填路线</small></div>
+          <div class="tile"><span class="tile-ico">花</span><b>花溪山水</b><small>待 B 填路线</small></div>
+          <div class="tile"><span class="tile-ico">观</span><b>观山湖</b><small>待 B 填路线</small></div>
+          <div class="tile"><span class="tile-ico">乌</span><b>乌当</b><small>待 B 填路线</small></div>
+          <div class="tile"><span class="tile-ico">白</span><b>白云</b><small>待 B 填路线</small></div>
+        </div>
+
+        <div class="sec-head"><h2>按主题逛</h2><span class="fno">F1.3</span></div>
+        <div class="chips">
+          <span class="chip on">全部</span><span class="chip">饮食</span><span class="chip">观光</span>
+          <span class="chip">夜景</span><span class="chip">亲子</span><span class="chip">文艺</span><span class="chip">滨河</span>
+        </div>
+
+        <div class="sec-head"><h2>附近路线</h2><span class="fno">F1.4</span></div>
+        <div class="loccard">
+          <div><b>开启定位，看附近 30 分钟能到的路线</b><span>仅在你点击后请求；拒绝定位仍可正常浏览。</span></div>
+          <button class="btn sm line">开启定位</button>
+        </div>
+
+        <div class="sec-head"><h2>周末精选</h2><span class="fno">F1.5</span></div>
+        <div class="empty-card">只从<b>已核验</b>路线里选最多 2 条，当前 0 条。数据核验后自动出现，不凑数。</div>
+
+        <div class="sec-head"><h2>路线发现</h2><span class="link">全部 →</span></div>
+        <article class="rcard">
+          <div class="cover"><span class="badge draft">草案</span>封面待补</div>
+          <div class="rc-body">
+            <div class="rc-title">贵阳老城漫步 · 联调草案</div>
+            <div class="rc-meta">云岩 · 2.4 km · 约 85 分钟 · 2 个点位</div>
+            <div class="rc-tags"><span class="chip xs">老城</span><span class="chip xs">文化</span><span class="chip xs ghost">难度待定</span></div>
+          </div>
+        </article>
+        <article class="rcard">
+          <div class="cover"><span class="badge draft">草案</span>封面待补</div>
+          <div class="rc-body">
+            <div class="rc-title">贵阳文化街区 · 联调草案</div>
+            <div class="rc-meta">南明 · 1.8 km · 约 70 分钟 · 2 个点位</div>
+            <div class="rc-tags"><span class="chip xs">街巷</span><span class="chip xs">文化</span><span class="chip xs ghost">难度待定</span></div>
+          </div>
+        </article>
+        <div class="tiny" style="margin:10px 0 2px">数据版本 2026-12-02.framework1 · 3 个点位 / 2 条草案</div>
+      </div>
+      <nav class="tabbar">
+        <div class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>发现</span></div>
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6h9M8 12h9M8 18h9"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg><span>路线</span></div>
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.4-3.2 3.9-4.8 7-4.8s5.6 1.6 7 4.8"/></svg><span>我的</span></div>
+      </nav>
+    </section>
+    <div class="caption"><b>01 首页 · 发现</b>　六宫格 · 搜索 · 主题 · 附近 · 精选</div>
+  </div>
+
+  <!-- 02 路线列表 -->
+  <div class="frame">
+    <section class="phone" id="routes">
+      <div class="statusbar"><span>9:41</span><div class="sys"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="wifi">⌁</span><span class="battery"><i></i></span></div></div>
+      <div class="screen">
+        <header class="head">
+          <div class="kicker">ROUTES</div>
+          <h1 class="sm">寻找一条适合的路线</h1>
+          <div class="sub"><span>片区 · 商圈 · 地铁 · 主题 · 耗时</span></div>
+        </header>
+
+        <div class="searchbar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          <span>搜索路线、点位、主题</span><span class="fno">F1.2</span>
+        </div>
+
+        <div class="filter-label">片区 <span class="fno">F2.2</span></div>
+        <div class="chips">
+          <span class="chip on">全部</span><span class="chip">云岩</span><span class="chip">南明</span>
+          <span class="chip">花溪</span><span class="chip">观山湖</span><span class="chip">乌当</span><span class="chip">白云</span>
+        </div>
+
+        <div class="filter-label">主题 <span class="fno">F2.3</span></div>
+        <div class="chips">
+          <span class="chip on">全部</span><span class="chip">饮食</span><span class="chip">观光</span>
+          <span class="chip">夜景</span><span class="chip">亲子</span><span class="chip">文艺</span><span class="chip">滨河</span>
+        </div>
+
+        <div class="morefilter">＋ 更多筛选：商圈、地铁站、耗时 <span class="fno">F2.5 F2.4 F2.6</span></div>
+
+        <div class="sortrow">
+          <span class="count">共 2 条</span>
+          <span class="sort">排序：距离 ↑ <span class="fno">F2.7</span></span>
+          <span class="reset">重置</span>
+        </div>
+
+        <article class="rcard">
+          <div class="cover"><span class="badge draft">草案</span>封面待补</div>
+          <div class="rc-body">
+            <div class="rc-title">贵阳文化街区 · 联调草案</div>
+            <div class="rc-meta">南明 · 1.8 km · 约 70 分钟 · 2 个点位</div>
+            <div class="rc-tags"><span class="chip xs">街巷</span><span class="chip xs">文化</span><span class="chip xs ghost">难度待定</span></div>
+          </div>
+        </article>
+        <article class="rcard">
+          <div class="cover"><span class="badge draft">草案</span>封面待补</div>
+          <div class="rc-body">
+            <div class="rc-title">贵阳老城漫步 · 联调草案</div>
+            <div class="rc-meta">云岩 · 2.4 km · 约 85 分钟 · 2 个点位</div>
+            <div class="rc-tags"><span class="chip xs">老城</span><span class="chip xs">文化</span><span class="chip xs ghost">难度待定</span></div>
+          </div>
+        </article>
+
+        <div class="tiny" style="margin-top:10px">空结果保留筛选条件并提供“重置筛选”；条件取交集，耗时含步行与停留，难度缺失排末尾。</div>
+      </div>
+      <nav class="tabbar">
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>发现</span></div>
+        <div class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6h9M8 12h9M8 18h9"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg><span>路线</span></div>
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.4-3.2 3.9-4.8 7-4.8s5.6 1.6 7 4.8"/></svg><span>我的</span></div>
+      </nav>
+    </section>
+    <div class="caption"><b>02 路线列表</b>　筛选 · 排序 · 空结果</div>
+  </div>
+
+  <!-- 03 详情 -->
+  <div class="frame">
+    <section class="phone" id="detail">
+      <div class="statusbar"><span>9:41</span><div class="sys"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="wifi">⌁</span><span class="battery"><i></i></span></div></div>
+      <div class="screen" style="padding-bottom:84px">
+        <div class="cover-hero"><span class="badge draft">草案</span>封面待补 · 由 D 提供版式 / B 供图</div>
+
+        <h1 class="detail-title">贵阳老城漫步</h1>
+        <div class="sub"><span>云岩 · 待核验商圈A · 2 个点位</span></div>
+        <div class="tagrow">
+          <span class="chip xs">文化</span><span class="chip xs">老城</span>
+          <span class="chip xs ghost">难度待定</span><span class="chip xs ghost">最佳时段待核验</span>
+        </div>
+
+        <div class="statgrid">
+          <div><b>2.4</b><span>公里 · 估算</span></div>
+          <div><b>35</b><span>分钟步行</span></div>
+          <div><b>50</b><span>分钟停留</span></div>
+          <div><b>85</b><span>总耗时</span></div>
+        </div>
+
+        <div class="notice"><b>草案数据</b> 未核验，不构成出行建议。<span class="fno">F3.1</span></div>
+        <p class="summary">演示两点路线与耗时汇总，非已核验攻略。距离与停留时间为联调占位值，发布前由 B 替换。</p>
+
+        <div class="mini-map">
+          <svg viewBox="0 0 343 96" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%">
+            <rect width="343" height="96" fill="#E7EFE6"/>
+            <path d="M-10 70 H 360" stroke="#fff" stroke-width="7"/>
+            <path d="M-10 30 H 360" stroke="#fff" stroke-width="5"/>
+            <path d="M90 -10 V 110" stroke="#fff" stroke-width="6"/>
+            <path d="M230 -10 V 110" stroke="#fff" stroke-width="6"/>
+            <path d="M-10 88 C 70 70 130 92 200 74 S 300 60 360 70" stroke="#CFE4EA" stroke-width="9" fill="none"/>
+          </svg>
+          <span class="mm-dot" style="left:33%;top:56%"></span>
+          <span class="mm-dot" style="left:62%;top:40%"></span>
+          <span class="mm-label">地图预览 · C 的 routeView</span>
+          <span class="mm-cta">查看地图 →</span>
+        </div>
+        <div class="mapcta">
+          <span class="chip xs ghost">导航到起点 · 起点待核验</span>
+          <span class="fno">F3.4 F3.5</span>
+        </div>
+
+        <div class="sec-head"><h2>沿途点位</h2><span class="fno">F3.2 F3.3</span></div>
+        <div class="timeline">
+          <div class="stop">
+            <div class="no">STOP 01</div>
+            <b>甲秀楼（待核验）</b>
+            <div class="walk">文化地标 · 首站 · 停留 20 分钟</div>
+            <p>示例点位；开放情况、位置、步行入口和介绍来源需要核验。</p>
+            <div class="chips" style="margin-top:5px"><span class="chip xs ghost">拍照标签待 B 补</span></div>
+          </div>
+          <div class="stop">
+            <div class="no">STOP 02</div>
+            <b>青云路（待核验）</b>
+            <div class="walk">街区 · 从前站步行 35 分钟 · 停留 30 分钟</div>
+            <p>示例点位；街区范围、通行条件和适宜停留点需要核验。</p>
+            <div class="notice" style="margin:6px 0 0;padding:6px 8px">未核验，暂不支持地图导航。</div>
+          </div>
+        </div>
+
+        <div class="notice" style="margin-top:10px">路线连通性未验证，仅供开发测试。</div>
+      </div>
+      <div class="actionbar">
+        <div class="iconbtn on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9z"/></svg>收藏</div>
+        <div class="iconbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="12" r="2"/><circle cx="17" cy="6" r="2"/><circle cx="17" cy="18" r="2"/><path d="M8 11l7-4M8 13l7 4"/></svg>分享</div>
+        <button class="btn">路线打卡</button>
+      </div>
+    </section>
+    <div class="caption"><b>03 路线详情</b>　概览 · 时间轴 · 预览 · 操作</div>
+  </div>
+
+  <!-- 04 地图 -->
+  <div class="frame">
+    <section class="phone" id="map">
+      <div class="statusbar"><span>9:41</span><div class="sys"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="wifi">⌁</span><span class="battery"><i></i></span></div></div>
+      <div class="screen">
+        <header class="head" style="padding-bottom:9px">
+          <div class="kicker">MAP · 布局示意</div>
+          <h1 class="sm">贵阳老城漫步</h1>
+          <div class="sub"><span>2 个待核验点位 · 0 个已核验坐标</span></div>
+        </header>
+
+        <div class="mapbox">
+          <svg viewBox="0 0 343 322" preserveAspectRatio="xMidYMid slice">
+            <rect width="343" height="322" fill="#E7EFE6"/>
+            <path d="M-20 60 C 60 50 120 90 200 70 S 320 40 380 60" stroke="#CFE0D3" stroke-width="24" fill="none"/>
+            <path d="M-20 250 C 80 210 120 260 220 200 S 330 170 390 190" stroke="#CFE4EA" stroke-width="18" fill="none"/>
+            <g stroke="#FFFFFF" stroke-width="4" opacity=".95">
+              <path d="M-10 96 H 360"/><path d="M-10 168 H 360"/><path d="M-10 240 H 360"/>
+              <path d="M70 -10 V 340"/><path d="M165 -10 V 340"/><path d="M260 -10 V 340"/>
+            </g>
+            <g stroke="#D6E4D8" stroke-width="2" opacity=".9">
+              <path d="M-10 132 H 360"/><path d="M-10 204 H 360"/>
+              <path d="M118 -10 V 340"/><path d="M212 -10 V 340"/><path d="M308 -10 V 340"/>
+            </g>
+            <rect x="186" y="34" width="96" height="56" rx="10" fill="#DDEBD8"/>
+            <rect x="26" y="176" width="66" height="42" rx="8" fill="#DDEBD8"/>
+            <text x="198" y="66" font-size="8" fill="#8FA592" font-family="sans-serif">公园（示意）</text>
+            <text x="36" y="200" font-size="8" fill="#8FA592" font-family="sans-serif">河滨（示意）</text>
+          </svg>
+          <svg viewBox="0 0 343 322" style="position:absolute;inset:0;width:100%;height:100%">
+            <path d="M132 138 L 228 188" stroke="#176C5A" stroke-width="3" stroke-dasharray="6 5" fill="none" opacity=".8"/>
+          </svg>
+          <div class="map-top"><span class="map-chip on">本路线</span><span class="map-chip">全部点位</span></div>
+          <span class="marker" style="left:34%;top:39%">1</span>
+          <span class="marker" style="left:62%;top:54%">2</span>
+          <div class="map-note">顺序示意线 · 非实际步行路径</div>
+          <div class="fab"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div>
+        </div>
+
+        <div class="legend"><span><i class="dot g"></i>已核验 0</span><span><i class="dot h"></i>待核验 2</span><span><i class="dot h"></i>缺坐标 0</span></div>
+
+        <div class="notice"><b>无已核验坐标</b> 地图为版式示意，不编造位置；接入真实底图后按 marker 展示，缺坐标点位只列文字。<span class="fno">F4.1 F4.3</span></div>
+
+        <div class="sheet">
+          <div class="sheet-head"><b>沿途点位</b><span class="link">地铁站反查 <span class="fno">F4.7</span></span></div>
+          <div class="prow"><span class="idx">1</span><div class="pi"><b>甲秀楼（待核验）</b><span>地址待 B 补 · 无坐标</span></div><span class="nav-btn off">导航不可用</span></div>
+          <div class="prow"><span class="idx">2</span><div class="pi"><b>青云路（待核验）</b><span>地址待 B 补 · 无坐标</span></div><span class="nav-btn off">导航不可用</span></div>
+          <div class="prow" style="border-top:1px solid #f0f4f0"><span class="idx">◎</span><div class="pi"><b>定位与附近</b><span>仅点击后请求；拒绝不影响浏览</span></div><span class="nav-btn">开启 <span class="fno">F4.2</span></span></div>
+        </div>
+        <div class="tiny" style="margin-top:8px">选中列表项时高亮同一 marker；marker 数字 ID 与 pointId 分开，不混用。</div>
+      </div>
+    </section>
+    <div class="caption"><b>04 地图</b>　底图 · 落点 · 示意线 · 列表联动 · 缺失态</div>
+  </div>
+
+  <!-- 05 打卡 -->
+  <div class="frame">
+    <section class="phone" id="checkins">
+      <div class="statusbar"><span>9:41</span><div class="sys"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="wifi">⌁</span><span class="battery"><i></i></span></div></div>
+      <div class="screen">
+        <header class="head">
+          <div class="kicker">CITYWALK CHECKINS</div>
+          <h1 class="sm">沿途打卡</h1>
+          <div class="sub"><span>贵阳老城漫步 · 2 个点位</span></div>
+        </header>
+
+        <div class="progress">
+          <div class="progress-top"><b>打卡进度</b><span class="fno">F5.4</span></div>
+          <div class="bar"><i></i></div>
+          <div class="meta"><span>已完成 0 / 0</span><span>进度与保存待实现</span></div>
+        </div>
+
+        <div class="notice" style="margin-top:9px"><b>版式稿</b> 记录、上传、进度当前返回 NOT_IMPLEMENTED，不产生真实打卡，也不显示虚构的 0/8。</div>
+
+        <div class="sec-head"><h2>沿途任务</h2><span class="fno">F5.1</span></div>
+        <div class="empty-card">本路线 photoTags 为空（待 B 补数据），暂无任务。空状态不伪造任务。</div>
+
+        <div class="sec-head"><h2>任务卡版式（示例）</h2><span class="fno">F5.2</span></div>
+        <div class="task">
+          <div class="task-top"><b>01 · 甲秀楼</b><span class="chip xs">文化地标</span></div>
+          <div class="task-desc">拍一张能代表“老城与河”的照片；相册权限被拒时给出明确提示。</div>
+          <div class="photo-row">
+            <div class="photo-slot">＋ 拍照 / 相册</div>
+            <div class="photo-slot">记录后预览</div>
+          </div>
+          <button class="btn ghost sm" style="width:100%;margin-top:8px">记录打卡（待实现）</button>
+        </div>
+
+        <div class="sec-head"><h2>打卡记录</h2><span class="fno">F5.3</span></div>
+        <div class="empty-card">还没有打卡记录。保存失败时保留原记录并提示，不把选图成功当作上传成功。</div>
+        <div class="tiny" style="margin-top:8px">分享卡片（F5.5）使用真实记录；无记录时不生成卡片。</div>
+      </div>
+    </section>
+    <div class="caption"><b>05 打卡</b>　任务 · 上传 · 进度 · 记录 · 失败态</div>
+  </div>
+
+  <!-- 06 我的 -->
+  <div class="frame">
+    <section class="phone" id="mine">
+      <div class="statusbar"><span>9:41</span><div class="sys"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="wifi">⌁</span><span class="battery"><i></i></span></div></div>
+      <div class="screen">
+        <header class="head" style="padding-bottom:2px">
+          <div class="kicker">MY CITYWALK</div>
+          <h1 class="sm">我的微旅</h1>
+        </header>
+
+        <div class="profile">
+          <div class="avatar">山</div>
+          <div><b>微旅者</b><span>贵阳 · 城市漫步 · 草案体验</span></div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><b>1</b><span>收藏</span></div>
+          <div class="stat"><b>0</b><span>打卡</span></div>
+          <div class="stat"><b>0</b><span>足迹</span></div>
+        </div>
+
+        <div class="sec-head"><h2>我的收藏</h2><span class="fno">F6.2</span></div>
+        <article class="rcard" style="margin-bottom:4px">
+          <div class="cover"><span class="badge draft">草案</span>封面待补</div>
+          <div class="rc-body">
+            <div class="rc-title">贵阳老城漫步 · 联调草案</div>
+            <div class="rc-meta">云岩 · 2.4 km · 约 85 分钟</div>
+            <div class="rc-tags"><span class="chip xs">已收藏</span><span class="chip xs ghost">下架策略待定</span></div>
+          </div>
+        </article>
+        <div class="tiny" style="margin:2px 0 0">下架路线的收藏 ID 不静默删除，按 E 的展示策略显示。</div>
+
+        <div class="sec-head"><h2>打卡记录</h2><span class="fno">F6.1</span></div>
+        <div class="empty-card">还没有打卡记录；记录与照片保存待实现。</div>
+
+        <div class="sec-head"><h2>浏览历史</h2><span class="fno">F6.3</span></div>
+        <div class="listcard">
+          <div class="listrow"><span class="ico">史</span><span>最近打开 0 条</span><span class="val">打开后自动记录</span></div>
+        </div>
+
+        <div class="sec-head"><h2>数据与关于</h2><span class="fno">F6.4</span></div>
+        <div class="listcard">
+          <div class="listrow"><span class="ico">版</span><span>数据版本</span><span class="val">2026-12-02.framework1</span></div>
+          <div class="listrow"><span class="ico">源</span><span>来源与核验说明</span><span class="arr">›</span></div>
+          <div class="listrow"><span class="ico">更</span><span>检查路线更新</span><span class="val">首次离线可用</span></div>
+        </div>
+
+        <button class="btn ghost" style="width:100%;margin-top:12px">检查路线数据更新</button>
+        <div class="tiny" style="margin-top:8px;line-height:1.6">当前数据为联调草案：3 个点位、2 条路线，均未实地核验。地图、打卡、上传等未实现能力会明确提示，不伪装成功。</div>
+      </div>
+      <nav class="tabbar">
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>发现</span></div>
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6h9M8 12h9M8 18h9"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg><span>路线</span></div>
+        <div class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.4-3.2 3.9-4.8 7-4.8s5.6 1.6 7 4.8"/></svg><span>我的</span></div>
+      </nav>
+    </section>
+    <div class="caption"><b>06 个人中心</b>　收藏 · 记录 · 历史 · 数据说明</div>
+  </div>
+
+  </div>
+</div>
+<script>
+  const screen = new URLSearchParams(location.search).get('screen');
+  if (screen) {
+    document.documentElement.dataset.solo = '';
+    document.getElementById(screen)?.classList.add('on');
+  }
+</script>
+</body>
+</html>
