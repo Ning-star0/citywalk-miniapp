@@ -1,4 +1,4 @@
-const repo=require('../../services/catalog'),checkins=require('../checkins'),photos=require('../photos');
+const repo=require('../../services/catalog'),checkins=require('../checkins/index.js'),photos=require('../photos/index.js');
 const fail=(code,message)=>({ok:false,code,message});
 function model(routeId){
  const route=repo.detail(routeId);
