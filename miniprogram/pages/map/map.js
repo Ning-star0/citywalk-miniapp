@@ -1,7 +1,7 @@
 const maps=require('../../services/map'), repo=require('../../services/catalog');
 // marker.id是视图内数字ID，pointId是业务ID；选中态一律用pointId，避免跨路线误选。
 Page({
-  data:{view:null,stops:[],selected:null,message:'',mapFailed:false},
+  data:{view:null,stops:[],selected:null,message:'',mapFailed:false,metros:[],station:'',metroRoutes:null},
   onLoad(options){
     const result=options.id?maps.routeView(options.id):maps.allPointsView();
     if(!result.ok){this.setData({message:result.message});return;}
@@ -10,7 +10,16 @@ Page({
     // orderHint只表达先后顺序，渲染为虚线并在页面标注，不冒充步行路径。
     const hint=result.data.orderHint;
     const orderLine=hint?[{points:hint.points,color:'#9bc4abAA',width:3,dottedLine:true}]:[];
-    this.setData({view:result.data,stops:detail?detail.stops:[],orderLine});
+    // 站名取自接驳描述文本，契约禁止把出口当坐标，故只列站名不做站点marker。
+    const metros=repo.facets({includeDrafts:true}).metros.filter(m=>m!=='全部');
+    this.setData({view:result.data,stops:detail?detail.stops:[],orderLine,metros});
+  },
+  // 地铁站反查：默认只列已核验路线；当前数据全为draft时如实返回空列表。
+  onMetroTap(e){
+    const station=e.currentTarget.dataset.station;
+    const result=maps.routesByMetro(station);
+    if(!result.ok){this.setData({station,metroRoutes:null,message:result.message});return;}
+    this.setData({station,metroRoutes:result.data.routes,message:''});
   },
   // 底图加载失败：给出提示并保留点位列表，不静默显示空白地图。
   onMapError(){this.setData({mapFailed:true,message:'地图底图加载失败，可先浏览下方点位列表'});},

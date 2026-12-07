@@ -15,5 +15,15 @@
   <view class="card" wx:for="{{stops}}" wx:key="order" data-id="{{item.point.id}}" bindtap="onStopTap"><view class="name">{{item.order}} · {{item.point.name}}</view><view class="muted">{{item.point.address}}</view>
     <view class="muted" wx:if="{{item.point.status!=='verified'||!item.point.coordinates}}">待核验，暂不落图</view>
     <button class="button secondary" data-id="{{item.point.id}}" bindtap="navigate" disabled="{{item.point.status!=='verified'||!item.point.coordinates}}">导航到此点位</button></view>
+  <view class="card" wx:if="{{metros.length}}">
+    <view class="name">按地铁站反查路线</view>
+    <view class="muted">站名取自接驳描述，仅作筛选入口，不代表站点位置。</view>
+    <text class="chip {{station===item?'active':''}}" wx:for="{{metros}}" wx:key="*this" data-station="{{item}}" bindtap="onMetroTap">{{item}}</text>
+    <view wx:if="{{station}}">
+      <view class="muted" wx:if="{{metroRoutes.length}}">{{station}} · {{metroRoutes.length}} 条已核验路线</view>
+      <view class="notice" wx:else>{{station}} 暂无已核验路线。</view>
+      <view class="muted" wx:for="{{metroRoutes}}" wx:key="routeId">{{item.name}} · 约 {{item.totalMinutes}} 分钟</view>
+    </view>
+  </view>
   <view class="muted" aria-live="polite">{{message}}</view>
 </view>

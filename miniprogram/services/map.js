@@ -41,10 +41,21 @@ function pointDetail(pointId) {
     coordinates:mappable(point)?{latitude:point.coordinates.latitude,longitude:point.coordinates.longitude}:null}};
 }
 
+// 地铁站反查：复用catalog.list({metroStation})，不另写筛选逻辑。
+// 站名只是接驳描述的文本，契约禁止把出口当作坐标，因此这里只返回路线，不生成站点marker。
+// 默认只列已核验路线；includeDrafts为true时才带上草案，由调用方显式声明。
+function routesByMetro(station, {includeDrafts=false}={}) {
+  const name=String(station||'').trim();
+  if(!name||name==='全部')return {ok:false,code:'INVALID_DATA',message:'请选择要反查的地铁站'};
+  const routes=catalog.list({metroStation:name,includeDrafts}).map(r=>({routeId:r.id,name:r.name,status:r.status,
+    metroStation:r.metroStation,totalMinutes:r.totalMinutes,distanceKm:r.distanceKm}));
+  return {ok:true,code:'OK',data:{station:name,routes,includeDrafts}};
+}
+
 function openPoint(id) {
   const point=catalog.pointById[id];
   if(!mappable(point))return Promise.resolve({ok:false,code:'INVALID_POINT',message:'点位或坐标尚未核验，暂不导航'});
   // TEAM-TODO MAP-IMPL：接入wx.openLocation，只在成功回调后返回ok:true。
   return Promise.resolve({ok:false,code:'NOT_IMPLEMENTED',message:'地图导航待实现'});
 }
-module.exports={routeView,allPointsView,pointDetail,openPoint};
+module.exports={routeView,allPointsView,pointDetail,routesByMetro,openPoint};
