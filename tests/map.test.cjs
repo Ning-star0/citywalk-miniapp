@@ -1,0 +1,127 @@
+const {test,beforeEach,afterEach}=require('node:test');
+const assert=require('node:assert/strict');
+const repo=require('../miniprogram/services/catalog');
+const maps=require('../miniprogram/services/map');
+const dataset=repo.snapshot();
+
+// 覆盖落图门槛：verified+坐标可落图，draft与缺坐标一律不落图。
+const fixture={
+  schemaVersion:1,datasetVersion:'2026-12-07.map-test',city:'贵阳',updatedAt:'2026-12-07',
+  points:[
+    {id:'gyp_001',status:'verified',name:'已核验有点位',category:'文化地标',address:'测试地址一',
+      description:'测试描述一',notice:'测试提示一',photoTags:[],
+      coordinates:{system:'gcj02',latitude:26.5713,longitude:106.7197},
+      sources:[{title:'测试来源',url:'https://example.com/a',checkedAt:'2026-12-07'}]},
+    {id:'gyp_002',status:'verified',name:'已核验有点位二',category:'街区',address:'测试地址二',
+      description:'测试描述二',notice:'测试提示二',photoTags:[],
+      coordinates:{system:'gcj02',latitude:26.5820,longitude:106.7152},
+      sources:[{title:'测试来源',url:'https://example.com/b',checkedAt:'2026-12-07'}]},
+    {id:'gyp_003',status:'draft',name:'草案有点位',category:'街区',address:'测试地址三',
+      description:'测试描述三',notice:'测试提示三',photoTags:[],
+      coordinates:{system:'gcj02',latitude:26.5600,longitude:106.7000},sources:[]},
+    {id:'gyp_004',status:'draft',name:'草案无坐标',category:'街区',address:'测试地址四',
+      description:'测试描述四',notice:'测试提示四',photoTags:[],coordinates:null,sources:[]}
+  ],
+  routes:[
+    {id:'gyr_001',status:'draft',name:'地图测试路线',district:'测试商圈',metroStation:'测试站',
+      summary:'测试摘要',distanceKm:2.4,distanceKind:'estimate',tags:['测试'],notice:'测试路线提示',sources:[],profile:null,
+      stops:[
+        {order:1,pointId:'gyp_001',stayMinutes:20,walkMinutesFromPrevious:0},
+        {order:2,pointId:'gyp_003',stayMinutes:30,walkMinutesFromPrevious:35},
+        {order:3,pointId:'gyp_004',stayMinutes:25,walkMinutesFromPrevious:25},
+        {order:4,pointId:'gyp_002',stayMinutes:15,walkMinutesFromPrevious:15}
+      ],
+      walkingMinutes:75,stayingMinutes:90,totalMinutes:165}
+  ]
+};
+
+beforeEach(()=>{assert.equal(repo.replace(fixture).ok,true);});
+afterEach(()=>{assert.equal(repo.replace(dataset).ok,true);});
+
+test('routeView只落图已核验点位，draft与缺坐标不落图',()=>{
+  const result=maps.routeView('gyr_001');
+  assert.equal(result.ok,true);
+  assert.deepEqual(result.data.markers.map(m=>m.pointId),['gyp_001','gyp_002']);
+  assert.equal(result.data.markers.length,2);
+});
+
+test('marker.id是视图内数字ID且与pointId不同',()=>{
+  const result=maps.routeView('gyr_001');
+  result.data.markers.forEach((marker,index)=>{
+    assert.equal(marker.id,index);
+    assert.equal(typeof marker.id,'number');
+    assert.match(marker.pointId,/^gyp_\d+$/);
+    assert.notEqual(marker.id,marker.pointId);
+  });
+});
+
+test('routeView不伪造步行路线',()=>{
+  const result=maps.routeView('gyr_001');
+  assert.deepEqual(result.data.polyline,[]);
+  assert.equal(result.data.routePlanningImplemented,false);
+});
+
+test('全部点位缺坐标时center为null，不编造位置',()=>{
+  const noCoord=JSON.parse(JSON.stringify(fixture));
+  noCoord.points.forEach(p=>{p.status='draft';p.coordinates=null;p.sources=[];});
+  assert.equal(repo.replace(noCoord).ok,true);
+  const result=maps.routeView('gyr_001');
+  assert.equal(result.ok,true);
+  assert.equal(result.data.center,null);
+  assert.deepEqual(result.data.markers,[]);
+});
+
+test('routeView对不存在的路线返回INVALID_ROUTE',()=>{
+  const result=maps.routeView('gyr_999');
+  assert.equal(result.ok,false);
+  assert.equal(result.code,'INVALID_ROUTE');
+});
+
+test('allPointsView跨路线去重且只含已核验点位',()=>{
+  const result=maps.allPointsView();
+  assert.equal(result.ok,true);
+  assert.deepEqual(result.data.markers.map(m=>m.pointId),['gyp_001','gyp_002']);
+  assert.equal(new Set(result.data.markers.map(m=>m.pointId)).size,result.data.markers.length);
+  assert.equal(result.data.routeId,null);
+});
+
+test('pointDetail返回业务数据，draft点位不给坐标',()=>{
+  const verified=maps.pointDetail('gyp_001');
+  assert.equal(verified.ok,true);
+  assert.equal(verified.data.pointId,'gyp_001');
+  assert.deepEqual(verified.data.coordinates,{latitude:26.5713,longitude:106.7197});
+  const draft=maps.pointDetail('gyp_003');
+  assert.equal(draft.ok,true);
+  assert.equal(draft.data.status,'draft');
+  assert.equal(draft.data.coordinates,null);
+});
+
+test('pointDetail对不存在的点位返回INVALID_POINT',()=>{
+  const result=maps.pointDetail('gyp_999');
+  assert.equal(result.ok,false);
+  assert.equal(result.code,'INVALID_POINT');
+});
+
+test('openPoint拒绝draft点位，且未实现时不返回成功',async()=>{
+  for(const id of ['gyp_003','gyp_004','gyp_999']){
+    const result=await maps.openPoint(id);
+    assert.equal(result.ok,false);
+    assert.equal(result.code,'INVALID_POINT');
+  }
+  const verified=await maps.openPoint('gyp_001');
+  assert.equal(verified.ok,false);
+  assert.equal(verified.code,'NOT_IMPLEMENTED');
+});
+
+test('地图页WXML事件均有对应处理函数',()=>{
+  const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+  const {createRequire}=require('node:module');
+  const base=path.join(__dirname,'../miniprogram/pages/map');
+  const file=path.join(base,'map.js');
+  let definition;
+  vm.runInNewContext(fs.readFileSync(file,'utf8'),{Page:value=>{definition=value;},require:createRequire(file),wx:{}},{filename:file});
+  const wxml=fs.readFileSync(path.join(base,'map.wxml'),'utf8');
+  const handlers=[...wxml.matchAll(/(?:bind|catch)(?::)?[a-z]+="([^"]+)"/g)].map(m=>m[1]);
+  assert.ok(handlers.length>0);
+  handlers.forEach(name=>assert.equal(typeof definition[name],'function','缺少事件 '+name));
+});
