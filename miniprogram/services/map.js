@@ -1,17 +1,37 @@
 // C只负责地图实现，公共接口由E审核。当前仅生成DTO，不采集用户位置。
 const catalog=require('./catalog');
 const {validCoordinates}=require('../contracts/validate-catalog');
+
+// 落图门槛：只有已核验且坐标合法的点位才生成marker。draft与缺坐标点位一律不落图，
+// 由页面给占位说明，避免让用户误以为草案点位可前往。
+const mappable=point=>!!point&&point.status==='verified'&&validCoordinates(point.coordinates);
+// marker.id是本次视图内的数字ID，pointId才是业务ID；两者不得混用。
+const toMarker=(point,index)=>({id:index,pointId:point.id,latitude:point.coordinates.latitude,
+  longitude:point.coordinates.longitude,title:point.name,iconPath:'/assets/map-marker.png',width:26,height:34});
+const centerOf=markers=>markers.length?{latitude:markers[0].latitude,longitude:markers[0].longitude}:null;
+
 function routeView(id) {
   const route=catalog.detail(id);
   if(!route)return {ok:false,code:'INVALID_ROUTE',message:'路线不存在'};
-  const stops=route.stops.filter(s=>s.point.status==='verified'&&validCoordinates(s.point.coordinates));
-  const markers=stops.map((s,index)=>({id:index,pointId:s.point.id,latitude:s.point.coordinates.latitude,longitude:s.point.coordinates.longitude,title:s.point.name,iconPath:'/assets/map-marker.png',width:26,height:34}));
-  return {ok:true,code:'OK',data:{routeId:id,name:route.name,markers,center:markers.length?{latitude:markers[0].latitude,longitude:markers[0].longitude}:null,polyline:[],routePlanningImplemented:false}};
+  const stops=route.stops.filter(s=>mappable(s.point));
+  const markers=stops.map((s,index)=>toMarker(s.point,index));
+  return {ok:true,code:'OK',data:{routeId:id,name:route.name,markers,center:centerOf(markers),polyline:[],routePlanningImplemented:false}};
 }
+
+// 全量点视图：跨路线去重后落图，供地图页在无routeId时展示全城已核验点位。
+function allPointsView() {
+  const seen=new Set(),markers=[];
+  catalog.snapshot().points.forEach(point=>{
+    if(!mappable(point)||seen.has(point.id))return;
+    seen.add(point.id);markers.push(toMarker(point,markers.length));
+  });
+  return {ok:true,code:'OK',data:{routeId:null,name:'全城已核验点位',markers,center:centerOf(markers),polyline:[],routePlanningImplemented:false}};
+}
+
 function openPoint(id) {
   const point=catalog.pointById[id];
-  if(!point||point.status!=='verified'||!validCoordinates(point.coordinates))return Promise.resolve({ok:false,code:'INVALID_POINT',message:'点位或坐标尚未核验，暂不导航'});
+  if(!mappable(point))return Promise.resolve({ok:false,code:'INVALID_POINT',message:'点位或坐标尚未核验，暂不导航'});
   // TEAM-TODO MAP-IMPL：接入wx.openLocation，只在成功回调后返回ok:true。
   return Promise.resolve({ok:false,code:'NOT_IMPLEMENTED',message:'地图导航待实现'});
 }
-module.exports={routeView,openPoint};
+module.exports={routeView,allPointsView,openPoint};
