@@ -15,6 +15,8 @@ Page({
     if(!marker){this.setData({message:'未找到对应点位'});return;}
     this.select(marker.pointId);
   },
+  // 列表点击与标记点击走同一入口，保证两侧选中态一致。
+  onStopTap(e){this.select(e.currentTarget.dataset.id);},
   select(pointId){
     const result=maps.pointDetail(pointId);
     if(!result.ok){this.setData({selected:null,message:result.message});return;}

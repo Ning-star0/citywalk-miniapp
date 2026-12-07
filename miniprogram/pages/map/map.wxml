@@ -10,7 +10,8 @@
     <view class="muted" wx:if="{{selected.notice}}">{{selected.notice}}</view>
     <view class="notice" wx:if="{{!selected.coordinates}}">该点位坐标尚未核验，暂不落图。</view>
   </view>
-  <view class="card" wx:for="{{stops}}" wx:key="order"><view class="name">{{item.order}} · {{item.point.name}}</view><view class="muted">{{item.point.address}}</view>
+  <view class="card" wx:for="{{stops}}" wx:key="order" data-id="{{item.point.id}}" bindtap="onStopTap"><view class="name">{{item.order}} · {{item.point.name}}</view><view class="muted">{{item.point.address}}</view>
+    <view class="muted" wx:if="{{item.point.status!=='verified'||!item.point.coordinates}}">待核验，暂不落图</view>
     <button class="button secondary" data-id="{{item.point.id}}" bindtap="navigate" disabled="{{item.point.status!=='verified'||!item.point.coordinates}}">导航到此点位</button></view>
   <view class="muted" aria-live="polite">{{message}}</view>
 </view>
