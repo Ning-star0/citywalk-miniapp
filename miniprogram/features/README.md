@@ -1,5 +1,5 @@
-# 可填模块
-- checkins和update由E按公共契约统筹实现，F验证，C不承担非地图功能。
-- stub返回NOT_IMPLEMENTED，不得伪造成功。
-- 公开接口及验收条件见docs/interfaces.md。
-- 搜索TEAM-TODO定位扩展点；补全后添加测试，再去掉标记。
+# 功能模块状态
+- checkins已接本机存储、取消和点位进度；异常不覆盖原记录，不代表照片上传或跨设备同步。
+- update仍为NOT_IMPLEMENTED，不发请求或伪造成功。
+- 地图由C按公共契约接入，E不把示意线当步行规划。
+- 接口见docs/interfaces.md，主流程验收见docs/e-integration.md。

@@ -1,0 +1,12 @@
+.detail-cover{height:300rpx;border-radius:24rpx;overflow:hidden;background:var(--color-primary-soft)}
+.detail-cover image{width:100%;height:100%;display:block}
+.detail-cover__empty{height:100%;display:flex;flex-direction:column;justify-content:center;padding:36rpx;background:linear-gradient(135deg,#e7f0e6,#c5ddcc);color:var(--color-primary-deep);font-size:38rpx;font-weight:600}
+.detail-cover__empty .kicker{color:var(--color-primary);font-weight:400;margin-bottom:12rpx}
+.detail-cover__caption{font-size:22rpx;color:var(--color-muted);font-weight:400;margin-top:20rpx}
+.detail-intro{margin:26rpx 0}.detail-intro .title{line-height:1.45}
+.metrics{display:flex;justify-content:space-between;border:1rpx solid var(--color-line);border-radius:20rpx;padding:26rpx 12rpx;background:var(--color-surface)}
+.metrics>view{width:33.33%;display:flex;flex-direction:column;align-items:center;font-size:22rpx;color:var(--color-muted)}
+.metrics__value{font-size:42rpx;font-weight:600;line-height:1.5;color:var(--color-text)}
+.step{padding-bottom:32rpx}.step__time{font-size:24rpx;color:var(--color-primary);margin:12rpx 0}.step .name{line-height:1.5}
+.detail-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14rpx;margin:24rpx 0}.detail-actions .button{width:100%;margin:0;font-size:25rpx;padding:0 10rpx;line-height:88rpx}
+.source{margin-top:18rpx;word-break:break-all}

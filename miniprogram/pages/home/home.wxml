@@ -1,7 +1,61 @@
-<view class="page"><view class="kicker">GUIYANG CITYWALK</view><view class="title">把周末，交给一条小路。</view><view class="muted">{{city}} · 城市微旅</view>
-<view class="hero"><view class="name">一条路线，一次城市相遇。</view><view class="muted">按片区、地铁、主题和耗时选择慢行路线。</view></view>
-<view class="notice">联调草案未核验，请勿作为实际出行攻略。</view>
-<view class="heading">按片区探索</view><text class="chip" wx:for="{{districts}}" wx:key="*this" data-value="{{item}}" bindtap="district">{{item}}</text>
-<view class="heading">路线发现</view><route-card wx:for="{{routes}}" wx:key="id" route="{{item}}" bind:open="open"/>
-<view class="empty" wx:if="{{!routes.length}}">暂无可用路线，待数据成员填充。</view>
-<button class="button" bindtap="routes">进入路线库</button><view class="muted">数据版本 {{version}}</view></view>
+<view class="home">
+  <view class="home__head">
+    <view class="searchbar">
+      <icon type="search" size="14" color="#8aa39a"/>
+      <input class="searchbar__input" value="{{keyword}}" placeholder="{{area==='全部'?'搜路线、美食、夜景…':'在「'+area+'」内搜索'}}" placeholder-class="searchbar__ph" confirm-type="search" bindinput="search" bindconfirm="search"/>
+      <view wx:if="{{keyword}}" class="searchbar__clear" catchtap="clearKeyword">✕</view>
+    </view>
+    <scroll-view class="areatabs" scroll-x enhanced show-scrollbar="{{false}}" scroll-with-animation scroll-into-view="{{activeTabId}}" enable-flex>
+      <view class="areatabs__track">
+        <view wx:for="{{areas}}" wx:key="key" id="{{item.id}}" class="areatab {{area===item.key?'areatab--on':''}}" data-value="{{item.key}}" bindtap="areaSelect">
+          <text class="areatab__label">{{item.label}}</text>
+          <text class="areatab__count">{{item.count}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="home__body">
+    <view class="kicker">GUIYANG CITYWALK</view>
+    <view class="title">把周末，交给一条小路。</view>
+    <view class="muted">{{city}} · 城市微旅 · 数据版本 {{version}}</view>
+    <view class="favorite-message" wx:if="{{favoriteMessage}}" aria-live="polite">{{favoriteMessage}}</view>
+    <view class="notice">草案点位未核验，请勿作为实际出行攻略。</view>
+    <button class="button secondary" bindtap="locate" loading="{{locating}}" disabled="{{locating}}">查看附近片区</button>
+    <view class="muted" aria-live="polite">{{locationMessage}}</view>
+
+    <!-- 搜索态：平铺结果 -->
+    <block wx:if="{{mode==='search'}}">
+      <view class="row result-head"><text>共 {{results.length}} 条</text><text class="muted" bindtap="routes">去路线库</text></view>
+      <route-card wx:for="{{results}}" wx:key="id" route="{{item}}" saved="{{item.saved}}" bind:open="open" bind:favorite="favorite"/>
+      <view class="empty" wx:if="{{!results.length}}">没找到相关路线，换个词或换片区试试。</view>
+    </block>
+
+    <!-- 浏览态：固定六片区入口与推荐流 -->
+    <block wx:else>
+      <block wx:if="{{area==='全部'}}">
+        <view class="section__head"><text class="section__title">从一个片区出发</text><text class="section__sub">六个方向，慢慢发现</text></view>
+        <view class="area-grid"><button wx:for="{{areaEntries}}" wx:key="key" class="area-entry" data-value="{{item.key}}" bindtap="areaSelect"><text class="area-entry__number">{{item.number}}</text><text class="area-entry__name">{{item.label}}</text><text class="area-entry__count">{{item.count ? item.count+' 条路线' : '路线待整理'}}</text></button></view>
+        <view class="section__head"><text class="section__title">今天想怎么逛</text></view>
+        <view class="theme-grid"><button class="theme-entry" wx:for="{{themes}}" wx:key="value" data-value="{{item.value}}" bindtap="themeSelect">{{item.value}}<text class="theme-entry__count">{{item.count}}</text></button></view>
+        <view class="section__head"><text class="section__title">周末精选</text><text class="section__sub">已核验 · 按总耗时排序</text></view>
+        <route-card wx:for="{{weekend}}" wx:key="id" route="{{item}}" saved="{{item.saved}}" bind:open="open" bind:favorite="favorite"/>
+        <view class="verified-empty" wx:if="{{!weekend.length}}">已核验路线正在整理。可以先浏览下方草案，出行前请再核实。</view>
+      </block>
+      <view class="section" wx:for="{{sections}}" wx:for-item="sec" wx:key="key">
+        <view class="section__head">
+          <text class="section__title">{{sec.title}}</text>
+          <text class="section__sub">{{sec.sub}}</text>
+        </view>
+        <scroll-view class="hscroll" scroll-x enhanced show-scrollbar="{{false}}">
+          <view class="hscroll__track">
+            <route-card class="gridcard" variant="grid" wx:for="{{sec.list}}" wx:key="id" route="{{item}}" saved="{{item.saved}}" bind:open="open" bind:favorite="favorite"/>
+          </view>
+        </scroll-view>
+      </view>
+      <view class="empty" wx:if="{{!sections.length}}">{{hasData?'该片区暂时没有路线':'暂无可用路线，待数据成员填充。'}}</view>
+    </block>
+
+    <button class="button" bindtap="routes">进入路线库</button>
+  </view>
+</view>

@@ -2,6 +2,9 @@
 const seed = require('../data/catalog');
 const { validate } = require('../contracts/validate-catalog');
 const { DIFFICULTIES } = require('../contracts/constants');
+const { parseAreas, matchArea, AREA_ORDER } = require('../contracts/areas');
+const { expandKeyword } = require('../contracts/keywords');
+const metros = require('../contracts/metros');
 const copy = value => JSON.parse(JSON.stringify(value));
 let state, pointById, routeById;
 function replace(data) {
@@ -15,13 +18,22 @@ function replace(data) {
 }
 const themes = r => r.profile && r.profile.themes.length ? r.profile.themes : r.tags;
 const businessDistrict = r => (r.profile && r.profile.businessDistrict) || r.district;
+// 检索文本一次拼好；点位名缺失时跳过，不让单条坏数据打断整次搜索。
+const haystack = r => [r.name,r.summary,r.district,r.metroStation,r.profile&&r.profile.area,businessDistrict(r),
+  ...r.tags,...themes(r),...r.stops.map(s => pointById[s.pointId] && pointById[s.pointId].name).filter(Boolean)].join(' ').toLowerCase();
+// 片区去重后按 AREA_ORDER 排序，未登记的片区排在后面原样保留。
+function areaKeys(routes) {
+  const used = [];
+  routes.forEach(r => parseAreas(r.profile && r.profile.area).forEach(a => { if (!used.includes(a)) used.push(a); }));
+  return [...AREA_ORDER.filter(a => used.includes(a)), ...used.filter(a => !AREA_ORDER.includes(a))];
+}
 function list({keyword='',district='全部',area='全部',businessDistrict:business='全部',metroStation='全部',theme='全部',maxMinutes=0,sortBy='',includeDrafts=false}={}) {
-  const q = String(keyword).trim().toLowerCase(), limit = Number(maxMinutes);
+  const kwGroup = expandKeyword(keyword), limit = Number(maxMinutes);
   const routes=state.routes.filter(r => (includeDrafts || r.status === 'verified') &&
-    (district === '全部' || r.district === district) && (metroStation === '全部' || r.metroStation === metroStation) &&
-    (area === '全部' || (r.profile && r.profile.area === area)) && (business === '全部' || businessDistrict(r) === business) &&
+    (district === '全部' || r.district === district) && metros.matches(r.metroStation,metroStation) &&
+    matchArea(r.profile && r.profile.area, area) && (business === '全部' || businessDistrict(r) === business) &&
     (theme === '全部' || themes(r).includes(theme)) && (!Number.isFinite(limit) || limit <= 0 || r.totalMinutes <= limit) &&
-    (!q || [r.name,r.summary,r.district,r.profile&&r.profile.area,businessDistrict(r),r.metroStation,...r.tags,...themes(r),...r.stops.map(s => pointById[s.pointId].name)].join(' ').toLowerCase().includes(q)));
+    (!kwGroup.length || kwGroup.some(word => haystack(r).includes(word))));
   const rank={distance:r=>r.distanceKm,duration:r=>r.totalMinutes,difficulty:r=>{
     const i=DIFFICULTIES.indexOf(r.profile&&r.profile.difficulty);return i<0?Infinity:i;
   }}[sortBy];
@@ -34,8 +46,8 @@ function detail(id) {
 }
 function facets({includeDrafts=false}={}) {
   const routes=list({includeDrafts});
-  return {districts:['全部',...new Set(routes.map(r=>r.district))],metros:['全部',...new Set(routes.map(r=>r.metroStation))],
-    areas:['全部',...new Set(routes.map(r=>r.profile&&r.profile.area).filter(Boolean))],
+  return {districts:['全部',...new Set(routes.map(r=>r.district))],metros:['全部',...new Set(routes.flatMap(r=>metros.names(r.metroStation)))],
+    areas:['全部',...areaKeys(routes)],
     businessDistricts:['全部',...new Set(routes.map(businessDistrict))],
     themes:['全部',...new Set(routes.reduce((tags,r)=>tags.concat(themes(r)),[]))]};
 }

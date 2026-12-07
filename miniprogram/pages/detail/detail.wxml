@@ -1,8 +1,14 @@
-<view class="page" wx:if="{{route}}"><view class="kicker">ROUTE DETAILS</view><view class="title">{{route.name}}</view>
-<view class="notice" wx:if="{{route.status==='draft'}}">草案数据 · 未核验，不构成出行建议。</view>
-<view class="muted">{{route.summary}}</view><view class="card"><view>距离：约 {{route.distanceKm}} km</view><view>步行 {{route.walkingMinutes}} 分钟 ＋ 停留 {{route.stayingMinutes}} 分钟</view><view>总耗时：约 {{route.totalMinutes}} 分钟</view><view class="muted">{{route.district}} · {{route.metroStation}}</view></view>
-<view class="heading">沿途点位</view><view class="step" wx:for="{{route.stops}}" wx:key="order"><view class="name">{{item.order}} · {{item.point.name}}</view><view class="muted">从前站步行 {{item.walkMinutesFromPrevious}} 分钟 · 停留 {{item.stayMinutes}} 分钟</view><view>{{item.point.description}}</view><view class="muted">{{item.point.notice}}</view></view>
-<view class="notice">{{route.notice}}</view><button class="button secondary" bindtap="map">查看路线地图</button>
-<button class="button" bindtap="favorite">{{saved?'已收藏 · 点击取消':'收藏路线'}}</button>
-<button class="button secondary" bindtap="checkin">路线打卡</button><view class="muted" aria-live="polite">{{message}}</view></view>
+<view class="page detail" wx:if="{{route}}">
+ <view class="detail-cover"><image wx:if="{{cover && !coverFailed}}" src="{{cover}}" mode="aspectFill" binderror="coverError"/><view wx:else class="detail-cover__empty"><text class="kicker">GUIYANG CITYWALK</text><text>用脚步，读一座城。</text><text class="detail-cover__caption">路线封面待补</text></view></view>
+ <view class="detail-intro"><view class="kicker">{{areaText}}</view><view class="title">{{route.name}}</view><view class="muted">{{route.summary}}</view></view>
+ <view class="notice" wx:if="{{route.status==='draft'}}">草案数据 · 未核验，不构成出行建议。</view>
+ <view class="metrics"><view><text class="metrics__value">{{route.distanceKm}}</text><text>公里 · 估算</text></view><view><text class="metrics__value">{{route.totalMinutes}}</text><text>分钟 · 含停留</text></view><view><text class="metrics__value">{{route.stops.length}}</text><text>沿途点位</text></view></view>
+ <view class="card"><view class="row"><text>路线难度</text><text class="tag">{{difficulty}}</text></view><view class="muted">步行约 {{route.walkingMinutes}} 分钟 ＋ 停留约 {{route.stayingMinutes}} 分钟</view><view class="muted">接驳：{{route.metroStation}}</view><view wx:if="{{route.profile && route.profile.bestTime}}">建议时段：{{route.profile.bestTime}}</view><view wx:if="{{route.profile && route.profile.audiences.length}}">适合人群：<text wx:for="{{route.profile.audiences}}" wx:key="*this">{{item}} </text></view></view>
+ <view class="row"><view class="heading">沿途，慢慢走</view><text class="muted">{{route.stops.length}} 个点位</text></view>
+ <view class="step" wx:for="{{route.stops}}" wx:key="order"><view class="name">{{item.order}} · {{item.point.name}}</view><view class="muted">{{item.point.category}} · {{item.point.status==='verified'?'已核验':'待核验'}}</view><view class="step__time">{{item.order===1?'起点':'从前站步行约 '+item.walkMinutesFromPrevious+' 分钟'}} · 停留约 {{item.stayMinutes}} 分钟</view><view>{{item.point.description}}</view><view class="muted" wx:if="{{item.point.notice}}">{{item.point.notice}}</view><text class="tag" wx:for="{{item.point.photoTags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text></view>
+ <view class="notice" wx:if="{{route.notice}}">{{route.notice}}</view>
+ <view class="card" wx:if="{{route.sources.length}}"><view class="name">路线数据来源</view><view class="source" wx:for="{{route.sources}}" wx:key="url"><view>{{item.title}}</view><view class="muted">核对日期：{{item.checkedAt}}</view><text class="muted" selectable>{{item.url}}</text></view></view>
+ <view class="detail-actions"><button class="button secondary" bindtap="map">查看路线地图</button><button class="button" bindtap="checkin">记录这次到访</button><button class="button secondary" bindtap="favorite">{{saved?'已收藏 · 点击取消':'收藏这条路线'}}</button><button class="button secondary" open-type="share">分享路线</button></view>
+ <view class="muted" aria-live="polite">{{message}}</view>
+</view>
 <view class="page empty" wx:else>路线不存在或已下架。<button class="button" bindtap="routes">返回路线库</button></view>

@@ -1,10 +1,2 @@
-/* D提供视觉规范，E统筹实现设计变量，业务页面优先复用。 */
-page {
-  --color-bg: #f5f7f4;
-  --color-surface: #ffffff;
-  --color-text: #203b32;
-  --color-muted: #71867b;
-  --color-primary: #176c5a;
-  --radius-card: 20rpx;
-  --space-page: 32rpx;
-}
+/* D的基础规范，E维护运行时变量；缺图使用占位，不伪造素材。 */
+page{--color-bg:#f5f7f4;--color-surface:#fff;--color-text:#203b32;--color-muted:#63786d;--color-primary:#176c5a;--color-primary-deep:#215d4e;--color-primary-soft:#e7f0e6;--color-line:#e0e8e0;--color-draft-bg:#fff0d9;--color-draft-text:#94662a;--color-warn-bg:#fff2db;--color-warn-text:#87602c;--color-danger-bg:#fbe9e4;--color-danger-text:#b4472f;--radius-card:20rpx;--space-page:32rpx}

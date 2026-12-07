@@ -1,0 +1,84 @@
+const {test,beforeEach,afterEach}=require('node:test');
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const {createRequire}=require('node:module');
+const repo=require('../miniprogram/services/catalog'),fixture=require('./fixtures/catalog.json');
+const favorites=require('../miniprogram/services/favorites'),http=require('../miniprogram/services/http');
+const photos=require('../miniprogram/features/photos'),checkins=require('../miniprogram/features/checkins');
+const KEY=require('../miniprogram/contracts/constants').STORAGE,{AREA_ORDER}=require('../miniprogram/contracts/areas');
+const copy=v=>JSON.parse(JSON.stringify(v)),initial=repo.snapshot();
+let values,app,links,writes;
+beforeEach(()=>{
+ repo.replace(fixture);values=new Map();app={globalData:{}};links=[];writes=0;
+ global.wx={getStorageSync:k=>values.has(k)?copy(values.get(k)):'',setStorageSync:(k,v)=>{writes++;values.set(k,copy(v));},switchTab:o=>links.push(o.url),navigateTo:o=>links.push(o.url),showToast(){}};
+});
+afterEach(()=>{repo.replace(initial);delete global.wx;});
+function page(name){
+ const file=path.join(__dirname,'../miniprogram/pages',name,name+'.js');let def;
+ vm.runInNewContext(fs.readFileSync(file,'utf8'),{require:createRequire(file),Page:d=>{def=d;},wx,getApp:()=>app},{filename:file});
+ const instance={data:copy(def.data),setData(p){Object.assign(this.data,p);}};
+ for(const[k,v]of Object.entries(def))if(typeof v==='function')instance[k]=v.bind(instance);
+ return instance;
+}
+const selected=value=>({currentTarget:{dataset:{value}}});
+const favorite=id=>({detail:{id}});
+test('首页固定六片区含空入口，未登记片区仍有Tab，精选不混入草案',()=>{
+ const next=copy(fixture);next.routes[0].profile={area:'测试新片区',themes:['夜景'],audiences:[]};assert.equal(repo.replace(next).ok,true);
+ const home=page('home');home.onShow();
+ assert.deepEqual(copy(home.data.areaEntries.map(x=>x.key)),AREA_ORDER);
+ assert.ok(home.data.areaEntries.some(x=>x.count===0));assert.ok(home.data.areas.some(x=>x.key==='测试新片区'));
+ assert.equal(home.data.weekend.length,0);
+ home.areaSelect(selected('测试新片区'));assert.equal(home.data.area,'测试新片区');assert.equal(home.data.sections[0].list.length,1);
+});
+test('精选只取已核验路线并按总耗时排序，不足两条不凑数',()=>{
+ const next=copy(fixture),source={title:'虚构测试来源，非真实核验',url:'https://example.com/test',checkedAt:'2026-12-02'};
+ next.points.forEach(p=>{p.status='verified';p.coordinates={system:'gcj02',latitude:26.5,longitude:106.7};p.sources=[source];});
+ next.routes.forEach(r=>{r.status='verified';r.sources=[source];});assert.equal(repo.replace(next).ok,true);
+ const home=page('home');home.onShow();assert.deepEqual(copy(home.data.weekend.map(r=>r.totalMinutes)),[70,85]);
+ next.routes[1].status='draft';repo.replace(next);home.onShow();assert.equal(home.data.weekend.length,1);assert.equal(home.data.weekend[0].id,'gyr_001');
+});
+test('主题入口清除旧筛选，路线库保留主题/商圈/地铁/关键词的交集与重置',()=>{
+ const home=page('home'),routes=page('routes');routes.setData({keyword:'旧词',area:'黔灵山',district:'旧分组',businessDistrict:'旧商圈',metroStation:'旧站',maxMinutes:1});
+ home.themeSelect(selected('夜景'));assert.equal(links.pop(),'/pages/routes/routes');routes.onShow();
+ assert.equal(routes.data.theme,'夜景');assert.equal(routes.data.keyword,'');assert.equal(routes.data.area,'全部');assert.equal(routes.data.businessDistrict,'全部');assert.equal(routes.data.maxMinutes,0);
+ app.globalData.pendingFilter={reset:true,theme:'全部',businessDistrict:fixture.routes[0].district,metroStation:fixture.routes[0].metroStation,keyword:fixture.routes[0].name,maxMinutes:120};routes.onShow();
+ assert.equal(routes.data.results.length,1);assert.equal(routes.data.results[0].id,fixture.routes[0].id);assert.equal(app.globalData.pendingFilter,undefined);
+ routes.reset();assert.equal(routes.data.businessDistrict,'全部');assert.equal(routes.data.results.length,fixture.routes.length);
+ assert.deepEqual(copy(routes.data.durations.map(x=>x.value)),[0,120,240,480]);
+});
+test('首页进路线库传当前片区和关键词，清除原有隐藏条件',()=>{
+ const home=page('home'),routes=page('routes');home.onShow();home.setData({area:'花果园',keyword:'公园'});home.routes();
+ routes.setData({theme:'夜景',businessDistrict:'旧商圈'});routes.onShow();
+ assert.equal(routes.data.area,'花果园');assert.equal(routes.data.keyword,'公园');assert.equal(routes.data.theme,'全部');assert.equal(routes.data.businessDistrict,'全部');
+});
+test('列表星标持久化后跨页刷新，下架收藏可见且只在主动移除后删除',()=>{
+ const routes=page('routes');routes.onShow();routes.favorite(favorite('gyr_001'));assert.equal(routes.data.results.find(r=>r.id==='gyr_001').saved,true);
+ const home=page('home');home.onShow();home.search({detail:{value:fixture.routes[0].name}});assert.equal(home.data.results.find(r=>r.id==='gyr_001').saved,true);
+ const next=copy(fixture);next.routes=next.routes.filter(r=>r.id!=='gyr_001');repo.replace(next);
+ const mine=page('mine');mine.onShow();assert.equal(mine.data.routes[0].unavailable,true);assert.deepEqual(favorites.list(),['gyr_001']);
+ mine.favorite(favorite('gyr_001'));assert.equal(mine.data.routes.length,0);assert.deepEqual(favorites.list(),[]);
+});
+test('收藏读异常和坏缓存阻止覆盖；写失败时页面星标和旧记录不变',()=>{
+ const routes=page('routes');routes.onShow();values.set(KEY.favorites,['gyr_002']);routes.refresh();
+ const write=wx.setStorageSync;wx.setStorageSync=()=>{throw Error('quota');};routes.favorite(favorite('gyr_001'));
+ assert.equal(routes.data.results.find(r=>r.id==='gyr_001').saved,false);assert.deepEqual(values.get(KEY.favorites),['gyr_002']);assert.match(routes.data.favoriteMessage,/保存失败/);
+ wx.setStorageSync=write;values.set(KEY.favorites,['gyr_002','bad']);const before=writes;
+ assert.throws(()=>favorites.toggle('gyr_001'),/异常/);assert.equal(writes,before);assert.deepEqual(values.get(KEY.favorites),['gyr_002','bad']);
+ wx.getStorageSync=()=>{throw Error('denied');};assert.throws(()=>favorites.toggle('gyr_001'),/读取失败/);assert.equal(writes,before);
+});
+test('封面缺失或加载失败使用占位，收藏事件不触发打开事件',()=>{
+ const file=path.join(__dirname,'../miniprogram/components/route-card/route-card.js');let def;
+ vm.runInNewContext(fs.readFileSync(file,'utf8'),{require:createRequire(file),Component:d=>{def=d;}});
+ const events=[],instance={data:{route:fixture.routes[0]},setData(p){Object.assign(this.data,p);},triggerEvent:(name,data)=>events.push({name,data})};
+ def.observers.route.call(instance,fixture.routes[0]);assert.equal(instance.data.cover,'');
+ def.observers.route.call(instance,{...fixture.routes[0],profile:{cover:'https://example.com/cover.jpg',difficulty:'easy'}});assert.equal(instance.data.cover,'https://example.com/cover.jpg');assert.equal(instance.data.difficulty,'轻松');
+ def.methods.coverError.call(instance);assert.equal(instance.data.coverFailed,true);def.methods.favorite.call(instance);assert.equal(events.length,1);assert.equal(events[0].name,'favorite');assert.equal(events[0].data.id,'gyr_001');
+ const {coverOf}=require('../miniprogram/services/route-presentation');assert.equal(coverOf({profile:{cover:'http://example.com/a.png'}}),'');assert.equal(coverOf({profile:{cover:'/assets/../a.png'}}),'');
+});
+test('域名拦截区别于超时和普通断网，不返回底层凭证',async()=>{
+ for(const [errMsg,code]of [['request:fail url not in domain list','DOMAIN_NOT_ALLOWED'],['request:fail timeout','TIMEOUT'],['request:fail offline','NETWORK_ERROR']]){
+  wx.request=o=>o.fail({errMsg});assert.equal((await http.request({url:'https://example.com/test'})).code,code);
+ }
+ values.set(KEY.photoToken,'a'.repeat(43));wx.chooseMedia=o=>o.success({tempFiles:[{tempFilePath:'/tmp/test.jpg',size:1}]});
+ wx.uploadFile=o=>o.fail({errMsg:'uploadFile:fail url not in domain list'});const upload=await photos.upload({routeId:'gyr_001',pointId:'gyp_001'});assert.equal(upload.code,'DOMAIN_NOT_ALLOWED');assert.equal(checkins.list().length,0);
+ wx.downloadFile=o=>o.fail({errMsg:'downloadFile:fail url not in domain list'});const download=await photos.download('photo_'+'1'.repeat(32));assert.equal(download.code,'DOMAIN_NOT_ALLOWED');assert.ok(!JSON.stringify(download).includes('a'.repeat(43)));
+});

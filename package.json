@@ -1,6 +1,6 @@
 {
   "name": "guiyang-citywalk",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "贵阳城市微旅：可供A～F六人按模块填充的微信小程序框架",
   "scripts": {

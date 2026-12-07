@@ -1,7 +1,7 @@
 {
   "description": "贵阳城市微旅",
   "projectname": "guiyang-citywalk",
-  "appid": "touristappid",
+  "appid": "wx768aee6d63f8f3f8",
   "compileType": "miniprogram",
   "miniprogramRoot": "miniprogram/",
   "setting": {
