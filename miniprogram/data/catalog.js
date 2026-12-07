@@ -121,12 +121,16 @@ module.exports = {
       "category": "文物古迹",
       "address": "云岩区文昌街8号",
       "description": "明万历年间九角三檐古阁，国内少见的三层三檐九角顶，旁有老城城墙遗存。",
-      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。",
-      "coordinates": null,
+      "notice": "待核验：坐标为公开地图引述（gcj02，非实测），部位：文昌街一带检索点；入口位置、步行连通性与开放信息待现场走查回填；升级 verified 前须补实测或引述坐标依据、具体来源页与核验人/日期。现有来源为市文保中心闭馆通告转载页；门牌记录文昌街8号，另有资料作文昌街29号，记载不一致待核。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.579353,
+        "longitude": 106.719666
+      },
       "sources": [
         {
-          "title": "高德地图POI与贵阳市政府公开资料",
-          "url": "http://english.guiyang.gov.cn/",
+          "title": "贵阳市文物保护中心文昌阁临时闭馆通告（贵阳网转载，2026-11-13）",
+          "url": "http://www.gywb.cn/pages/web/2026/11/13/f098e70aa8794720a45918c030a22665.html",
           "checkedAt": "2026-12-02"
         }
       ],
@@ -164,12 +168,16 @@ module.exports = {
       "category": "城市公园",
       "address": "南明区瑞金南路31号",
       "description": "临河城市公园，步道平缓，有老牌公园的年代感，可作为市集前的散步过渡。",
-      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。",
-      "coordinates": null,
+      "notice": "待核验：坐标为公开地图引述（gcj02，非实测），部位：公园入口；入口位置、步行连通性与开放信息待现场走查回填；升级 verified 前须补实测或引述坐标依据、具体来源页与核验人/日期。现有来源为广电媒体介绍页，非官方名录；开放时间待现场复核。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.568275,
+        "longitude": 106.70607
+      },
       "sources": [
         {
-          "title": "贵阳本地宝与公开地图站点信息",
-          "url": "http://gy.bendibao.com/",
+          "title": "贵州广播电视台·河滨公园（地址/营业时间/交通）",
+          "url": "https://www.gzstv.com/a/fe5f0f563e0c4442b81e2abd085d634f",
           "checkedAt": "2026-12-02"
         }
       ],
@@ -234,8 +242,12 @@ module.exports = {
       "category": "古桥/观景",
       "address": "南明河甲秀楼段",
       "description": "横跨南明河的石拱桥，与甲秀楼同框出片，可拍河面倒影。",
-      "notice": "待核验：桥位与步行连通待现场确认。",
-      "coordinates": null,
+      "notice": "待核验：桥位与步行连通待现场确认。坐标依据：公开地图引述（gcj02，非实测，部位：浮玉桥桥位）；入口位置与步行连通性待现场核验。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.571176,
+        "longitude": 106.719896
+      },
       "sources": [
         {
           "title": "公开地图站点信息",
@@ -256,8 +268,12 @@ module.exports = {
       "category": "滨河步道",
       "address": "南明区南明河甲秀楼—青云路段",
       "description": "沿南明河的亲水慢行步道，串联古建与市集，沿河吹风散步。",
-      "notice": "待核验：步道连通性与入口待现场确认。",
-      "coordinates": null,
+      "notice": "待核验：步道连通性与入口待现场确认。坐标依据：公开地图引述（gcj02，非实测，部位：青云路段亲水步道，入口待现场确认）；入口位置与步行连通性待现场核验。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.565367,
+        "longitude": 106.698685
+      },
       "sources": [
         {
           "title": "公开地图站点信息",
@@ -278,8 +294,12 @@ module.exports = {
       "category": "夜市/美食市集",
       "address": "南明区青云路",
       "description": "老字号与新潮店铺并肩，烙锅、烤串、豆腐圆子香气集中，赛博朋克风夜景与本地小吃。",
-      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。",
-      "coordinates": null,
+      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。坐标依据：公开地图引述（gcj02，非实测，部位：青云市集西门）；入口位置与步行连通性待现场核验。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.564058,
+        "longitude": 106.715362
+      },
       "sources": [
         {
           "title": "携程/抖音公开攻略",
@@ -414,8 +434,12 @@ module.exports = {
       "category": "宗教古建",
       "address": "黔灵山公园内",
       "description": "康熙年间古寺，红墙青瓦藏于山林，可祈福、吃素面素包。",
-      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。",
-      "coordinates": null,
+      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。坐标依据：公开地图引述（gcj02，非实测，部位：黔灵山公园内弘福寺）；入口位置与步行连通性待现场核验。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.593627,
+        "longitude": 106.691931
+      },
       "sources": [
         {
           "title": "携程公开攻略",
@@ -546,8 +570,12 @@ module.exports = {
       "category": "城市公园/观景机位",
       "address": "南明区花果园片区",
       "description": "环湖步道，正对白宫的经典倒影机位，傍晚到夜间灯光层次好。",
-      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。",
-      "coordinates": null,
+      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。坐标依据：公开地图引述（gcj02，非实测，部位：湿地公园东门）；入口位置与步行连通性待现场核验。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.566314,
+        "longitude": 106.687597
+      },
       "sources": [
         {
           "title": "公开地图站点信息与抖音攻略",
@@ -594,7 +622,7 @@ module.exports = {
       "category": "城市广场",
       "address": "南明区花果园大街",
       "description": "白宫与双子塔之间的开阔广场，商圈人流密集，夜间灯光连片。",
-      "notice": "待核验：广场点位与步行连通待现场确认。",
+      "notice": "待核验：地图检索名与花果园购物中心、兰花广场混同，未取到可靠点位坐标，待现场定位；不得凭估算填坐标。广场点位与步行连通性待现场确认。",
       "coordinates": null,
       "sources": [
         {
@@ -642,7 +670,7 @@ module.exports = {
       "category": "美食街巷",
       "address": "南明区花果园片区巷内",
       "description": "地摊火锅、烙锅聚集，人流密集，本地夜宵氛围浓。",
-      "notice": "待核验：巷内摊位与营业时间待现场确认。",
+      "notice": "待核验：检索命中单店而非巷口，巷内摊位、营业时间与巷位待现场确认；未取到可靠点位坐标，不得凭估算填坐标。",
       "coordinates": null,
       "sources": [
         {
@@ -664,8 +692,12 @@ module.exports = {
       "category": "商圈/休闲",
       "address": "南明区花果园大街",
       "description": "连片商业街区，橱窗与夜间灯光适合逛街歇脚，可补充饮品与休憩。",
-      "notice": "待核验：街区范围与店铺时间待现场确认。",
-      "coordinates": null,
+      "notice": "待核验：街区范围与店铺时间待现场确认。坐标依据：公开地图引述（gcj02，非实测，部位：购物中心东南门）；入口位置与步行连通性待现场核验。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.568396,
+        "longitude": 106.689863
+      },
       "sources": [
         {
           "title": "公开地图站点信息",
@@ -686,8 +718,12 @@ module.exports = {
       "category": "城市广场/夜景",
       "address": "南明区花果园兰花广场片区",
       "description": "片区开阔夜景广场，楼宇灯光环绕，作为环线收尾。",
-      "notice": "待核验：广场点位与夜景视角待现场确认。",
-      "coordinates": null,
+      "notice": "待核验：广场点位与夜景视角待现场确认。坐标依据：公开地图引述（gcj02，非实测，部位：兰花广场）；入口位置与步行连通性待现场核验。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.561092,
+        "longitude": 106.682795
+      },
       "sources": [
         {
           "title": "公开地图站点信息",
@@ -730,8 +766,12 @@ module.exports = {
       "category": "滨河绿道",
       "address": "观山湖公园内环湖",
       "description": "环湖绿道完善，白鹭成群，适合慢行与骑行，湖岸树影开阔。",
-      "notice": "待核验：绿道里程与骑行点待现场走查。",
-      "coordinates": null,
+      "notice": "待核验：绿道里程与骑行点待现场走查。坐标依据：公开地图引述（gcj02，非实测，观山湖公园慈竹门/北次入口）；绿道里程、骑行点与入口连通待现场走查。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.632972,
+        "longitude": 106.634065
+      },
       "sources": [
         {
           "title": "高德POI与抖音攻略",
@@ -774,8 +814,12 @@ module.exports = {
       "category": "公共文化场馆",
       "address": "观山湖区林城东路107号",
       "description": "一楼民族贵州、二楼古生物王国、三楼历史贵州，可系统了解贵州历史民族。",
-      "notice": "待核验：具体可核对来源与坐标依据仍按 #12 补齐；当前来源为省政府栏目索引页，不作为已核验依据；入馆需按官方渠道预约。",
-      "coordinates": null,
+      "notice": "待核验：具体可核对来源与坐标依据仍按 #12 补齐；当前来源为省政府栏目索引页，不作为已核验依据；入馆需按官方渠道预约。坐标依据：公开地图引述（gcj02，非实测，馆址部位）；入口接驳与实测坐标待现场核验。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.647606,
+        "longitude": 106.642464
+      },
       "sources": [
         {
           "title": "贵州省政府公开资料（栏目索引页，待补具体POI/公告）",
@@ -972,8 +1016,12 @@ module.exports = {
       "category": "老牌城市公园",
       "address": "花溪区花溪大道南段3108号",
       "description": "水杉环绕的老牌公园，水系曲折，坝上桥、百步桥出片，周边美食众多。",
-      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。",
-      "coordinates": null,
+      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。坐标依据：公开地图引述（gcj02，非实测，部位：花溪公园）；入口位置与步行连通性待现场核验。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.432852,
+        "longitude": 106.672211
+      },
       "sources": [
         {
           "title": "贵阳本地宝与省政府公开资料",
@@ -1082,12 +1130,16 @@ module.exports = {
       "category": "文物古迹/人文",
       "address": "云岩区扶风山麓（螺丝湾路）",
       "description": "王阳明讲学相关祠宇，古树参天、清幽雅致，黔中王学人文地标。",
-      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。",
-      "coordinates": null,
+      "notice": "待核验：坐标为公开地图引述（gcj02，非实测），部位：阳明祠西南门；入口位置、步行连通性与开放信息待现场走查回填；升级 verified 前须补实测或引述坐标依据、具体来源页与核验人/日期。现有来源为政务媒体介绍页，国保名录（阳明洞和阳明祠）官方页待补。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.583646,
+        "longitude": 106.725741
+      },
       "sources": [
         {
-          "title": "贵阳网公开开放时间",
-          "url": "http://www.gywb.cn/",
+          "title": "澎湃政务号·扶风山阳明祠（文保级别/开放时间，待补国保名录页）",
+          "url": "https://m.thepaper.cn/newsDetail_forward_3317595",
           "checkedAt": "2026-12-02"
         }
       ],
@@ -1126,8 +1178,12 @@ module.exports = {
       "category": "文物古迹/红色人文",
       "address": "南明区中华南路（近大十字）",
       "description": "近代著名学校旧址，保留校史陈列与人文院落，了解贵阳近代教育。",
-      "notice": "待核验：开放情况与院落入口待现场确认。",
-      "coordinates": null,
+      "notice": "待核验：开放情况与院落入口待现场确认。坐标依据：公开地图引述（gcj02，非实测，部位：达德学校旧址西门）；入口位置与步行连通性待现场核验。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.575916,
+        "longitude": 106.712861
+      },
       "sources": [
         {
           "title": "贵阳网公开开放时间",
