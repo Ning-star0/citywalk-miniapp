@@ -28,10 +28,19 @@ function allPointsView() {
   return {ok:true,code:'OK',data:{routeId:null,name:'全城已核验点位',markers,center:centerOf(markers),polyline:[],routePlanningImplemented:false}};
 }
 
+// marker详情：按pointId取业务数据，供标记点击与列表联动共用同一份来源。
+function pointDetail(pointId) {
+  const point=catalog.pointById[pointId];
+  if(!point)return {ok:false,code:'INVALID_POINT',message:'点位不存在或已下架'};
+  return {ok:true,code:'OK',data:{pointId:point.id,name:point.name,category:point.category,address:point.address,
+    description:point.description,notice:point.notice,status:point.status,
+    coordinates:mappable(point)?{latitude:point.coordinates.latitude,longitude:point.coordinates.longitude}:null}};
+}
+
 function openPoint(id) {
   const point=catalog.pointById[id];
   if(!mappable(point))return Promise.resolve({ok:false,code:'INVALID_POINT',message:'点位或坐标尚未核验，暂不导航'});
   // TEAM-TODO MAP-IMPL：接入wx.openLocation，只在成功回调后返回ok:true。
   return Promise.resolve({ok:false,code:'NOT_IMPLEMENTED',message:'地图导航待实现'});
 }
-module.exports={routeView,allPointsView,openPoint};
+module.exports={routeView,allPointsView,pointDetail,openPoint};
