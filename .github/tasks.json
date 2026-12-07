@@ -3,55 +3,55 @@
     "code": "A01",
     "role": "A",
     "title": "[A01][A] 需求与首版范围确认",
-    "body": "## 认领\n角色A已确认：@Chen-322。\n\n## 修改范围\ndocs/requirements.md\n\n## 交付物\n填写首版必做/可选功能、数据规模与七步流程；确认地图能力范围\n\n## 验收条件\n- [ ] 范围明确并获团队确认，不把计划规模写成已完成\n- [ ] npm run check通过（适用代码/数据变更）\n- [ ] PR注明实际验证和未完成项\n\n## 前置依赖\n无\n\n## 协作\nA组织分工，E审公共接口；不直接推main。不把架构负责人E写成组长。\n\n## 对照39项功能表\n范围依据feature-matrix.md的39项；原表30项概述不作为删减功能的依据。A确认优先级和2小时/半天/全天耗时阈值。\n详见docs/feature-matrix.md。"
+    "body": "## 认领\n角色A已确认：@Chen-322。\n\n## 修改范围\ndocs/requirements.md\n\n## 交付物\n填写首版必做/可选功能、数据规模与七步流程；确认地图能力范围\n\n## 验收条件\n- [ ] 范围明确并获团队确认，不把计划规模写成已完成\n- [ ] npm run check通过（适用代码/数据变更）\n- [ ] PR注明实际验证和未完成项\n\n## 前置依赖\n无\n\n## 协作\nA组织分工，E审公共接口；不直接推main。不把架构负责人E写成组长。\n\n## 对照39项功能表\n以requirements.md最新范围为准：无需实地走查，地图路线标记为最低交付；39项用于区分必做/选做。耗时先采用明确2/4/8小时，A记录实际验收。\n详见docs/feature-matrix.md。"
   },
   {
     "code": "A02",
     "role": "A",
     "title": "[A02][A] 认领、进度与协作组织",
-    "body": "## 认领\n角色A已确认：@Chen-322。\n\n## 修改范围\nGitHub任务、docs/evidence/\n\n## 交付物\n收集账号、分派实现任务、组织分路线走查；登记真实会议决定\n\n## 验收条件\n- [ ] 每项功能有实际执行人；不伪造纪要或签字\n- [ ] npm run check通过（适用代码/数据变更）\n- [ ] PR注明实际验证和未完成项\n\n## 前置依赖\nA01\n\n## 协作\nA组织分工，E审公共接口；不直接推main。不把架构负责人E写成组长。\n\n## 对照39项功能表\n组织至少7份真实会议纪要；每人至少3次有效commit、至少1个合并PR。核实main分支保护，不把文档要求写成已配置。\n详见docs/feature-matrix.md。"
+    "body": "## 认领\n角色A已确认：@Chen-322。\n\n## 修改范围\nGitHub任务、docs/evidence/\n\n## 交付物\n收集账号、分派实现任务、组织线上路线/标记复核；登记真实会议决定\n\n## 验收条件\n- [ ] 每项功能有实际执行人；不伪造纪要或签字\n- [ ] npm run check通过（适用代码/数据变更）\n- [ ] PR注明实际验证和未完成项\n\n## 前置依赖\nA01\n\n## 协作\nA组织分工，E审公共接口；不直接推main。不把架构负责人E写成组长。\n\n## 对照39项功能表\n组织至少7份真实会议纪要；每人至少3次有效commit、至少1个合并PR。核实main分支保护，不把文档要求写成已配置。\n详见docs/feature-matrix.md。"
   },
   {
     "code": "A03",
     "role": "A",
     "title": "[A03][A] 业务验收与提交组织",
-    "body": "## 认领\n角色A已确认：@Chen-322。\n\n## 修改范围\ndocs/acceptance.md、提交清单\n\n## 交付物\n按需求逐项验收并收集交付，不承担技术接口设计\n\n## 验收条件\n- [ ] 业务流程可复现；未完成项明确\n- [ ] npm run check通过（适用代码/数据变更）\n- [ ] PR注明实际验证和未完成项\n\n## 前置依赖\n各模块PR、F02\n\n## 协作\nA组织分工，E审公共接口；不直接推main。不把架构负责人E写成组长。\n\n## 对照39项功能表\n以F1.1～F6.4逐项验收；39项包括6大模块，页面入口或服务stub不算功能完成。\n详见docs/feature-matrix.md。"
+    "body": "## 认领\n角色A已确认：@Chen-322。\n\n## 修改范围\ndocs/acceptance.md、提交清单\n\n## 交付物\n按需求逐项验收并收集交付，不承担技术接口设计\n\n## 验收条件\n- [ ] 业务流程可复现；未完成项明确\n- [ ] npm run check通过（适用代码/数据变更）\n- [ ] PR注明实际验证和未完成项\n\n## 前置依赖\n各模块PR、F02\n\n## 协作\nA组织分工，E审公共接口；不直接推main。不把架构负责人E写成组长。\n\n## 对照39项功能表\n按requirements.md最低范围验收，并用F1.1～F6.4记录已实现/选做/未实现；未实现选做项不阻塞课堂地图演示，也不冒充完成。\n详见docs/feature-matrix.md。"
   },
   {
     "code": "B01",
     "role": "B",
     "title": "[B01][B] 点位与来源数据填充",
-    "body": "## 认领\n角色B待认领。请评论角色与GitHub用户名。\n\n## 修改范围\ndata/source/citywalk.xml、docs/data-review.md\n\n## 交付物\n填写真实点位、来源、核验日期、GCJ-02坐标与开放提示\n\n## 验收条件\n- [ ] draft/verified真实；坐标和来源可追溯\n- [ ] npm run check通过（适用代码/数据变更）\n- [ ] PR注明实际验证和未完成项\n\n## 前置依赖\nE01\n\n## 协作\nA组织分工，E审公共接口；不直接推main。不把架构负责人E写成组长。\n\n## 对照39项功能表\n目标59点位、至少12已核验；35条待核验为待核对计划清单，当前XML只有3条draft。补photoTags/真实来源，不推定其他记录已核验。\n详见docs/feature-matrix.md。"
+    "body": "## 认领\n角色B待认领。请评论角色与GitHub用户名。\n\n## 修改范围\ndata/source/citywalk.xml、docs/data-review.md\n\n## 交付物\n填写真实点位、来源、核验日期、GCJ-02坐标与开放提示\n\n## 验收条件\n- [ ] draft/verified真实；坐标和来源可追溯\n- [ ] npm run check通过（适用代码/数据变更）\n- [ ] PR注明实际验证和未完成项\n\n## 前置依赖\nE01\n\n## 协作\nA组织分工，E审公共接口；不直接推main。不把架构负责人E写成组长。\n\n## 对照39项功能表\n整理59点位计划，线上核对来源、日期与GCJ-02坐标，支撑路线标记；无需现场行走，不以12个verified作为课堂门槛。数量与状态以当前XML为准。\n详见docs/feature-matrix.md。"
   },
   {
     "code": "B02",
     "role": "B",
     "title": "[B02][B] 路线、路段与耗时填充",
-    "body": "## 认领\n角色B待认领。请评论角色与GitHub用户名。\n\n## 修改范围\ndata/source/citywalk.xml\n\n## 交付物\n按片区或地铁组织路线，用stop填写前段步行和停留时间\n\n## 验收条件\n- [ ] 序号连续；首段0；至少先形成完整已核验路线\n- [ ] npm run check通过（适用代码/数据变更）\n- [ ] PR注明实际验证和未完成项\n\n## 前置依赖\nB01\n\n## 协作\nA组织分工，E审公共接口；不直接推main。不把架构负责人E写成组长。\n\n## 对照39项功能表\n目标8路线/51路段；路段数按Σ(stops数-1)计算。补profile片区、商圈、难度、时段、人群、六主题和起点，详见data-profile.md。\n详见docs/feature-matrix.md。"
+    "body": "## 认领\n角色B待认领。请评论角色与GitHub用户名。\n\n## 修改范围\ndata/source/citywalk.xml\n\n## 交付物\n按片区或地铁组织路线，用stop填写前段步行和停留时间\n\n## 验收条件\n- [ ] 序号连续、首段0；路线与点位可在线核对并支撑地图顺序标记；距离/耗时注明估算，未实测\n- [ ] npm run check通过（适用代码/数据变更）\n- [ ] PR注明实际验证和未完成项\n\n## 前置依赖\nB01\n\n## 协作\nA组织分工，E审公共接口；不直接推main。不把架构负责人E写成组长。\n\n## 对照39项功能表\n目标8路线/51路段；路段数按Σ(stops数-1)计算。补profile片区、商圈、难度、时段、人群、六主题和起点，详见data-profile.md。\n详见docs/feature-matrix.md。"
   },
   {
     "code": "B03",
     "role": "B",
     "title": "[B03][B] 质量审校与生成物提交",
-    "body": "## 认领\n角色B待认领。请评论角色与GitHub用户名。\n\n## 修改范围\ndata/generated/、miniprogram/data/、核验表\n\n## 交付物\n组织交叉复核后构建JSON/JS，同XML一起提交\n\n## 验收条件\n- [ ] npm run data:check通过；不靠模型自评放行\n- [ ] npm run check通过（适用代码/数据变更）\n- [ ] PR注明实际验证和未完成项\n\n## 前置依赖\nB01、B02\n\n## 协作\nA组织分工，E审公共接口；不直接推main。不把架构负责人E写成组长。\n\n## 对照39项功能表\n提交XML、生成JSON和小程序JS三格式及路线分类/走查/数据说明；全draft发布门禁不因达12个点自动解除。\n详见docs/feature-matrix.md。"
+    "body": "## 认领\n角色B待认领。请评论角色与GitHub用户名。\n\n## 修改范围\ndata/generated/、miniprogram/data/、核验表\n\n## 交付物\n组织交叉复核后构建JSON/JS，同XML一起提交\n\n## 验收条件\n- [ ] npm run data:check通过；不靠模型自评放行\n- [ ] npm run check通过（适用代码/数据变更）\n- [ ] PR注明实际验证和未完成项\n\n## 前置依赖\nB01、B02\n\n## 协作\nA组织分工，E审公共接口；不直接推main。不把架构负责人E写成组长。\n\n## 对照39项功能表\n提交XML、生成JSON/小程序JS及路线分类/线上复核说明；无须现场表或实测照片。课堂草案演示与严格data:release检查分开。\n详见docs/feature-matrix.md。"
   },
   {
     "code": "C01",
     "role": "C",
     "title": "[C01][C] 地图页与点位落图",
-    "body": "## 认领\n角色C待认领。请评论角色与GitHub用户名。\n\n## 修改范围\npages/map/、services/map.js、地图专用素材\n\n## 交付物\n按E的接口和D的设计实现地图页、中心点与标记\n\n## 验收条件\n- [ ] 缺坐标不编造位置；marker.id与pointId区分；不改全局契约\n- [ ] 适用的自动检查通过，附实际验证\n\n## 前置依赖\nE02、B01、D01\n\n## 协作\nA组织，E审公共接口；C只地图、D只设计。不直接推main。\n\n## 对照39项功能表\n覆盖F4.1/F4.3/F4.4/F4.5/F4.10：底图、落点、顺序示意线、标记详情与列表联动。示意线明确标注，不代表实际步行路径。\n详见docs/feature-matrix.md。"
+    "body": "## 认领\n角色C待认领。请评论角色与GitHub用户名。\n\n## 修改范围\npages/map/、services/map.js、地图专用素材\n\n## 交付物\n按E接口和D设计实现地图页，展示线上坐标对应的路线点位、名称与起终点\n\n## 验收条件\n- [ ] 缺坐标不编造位置；marker.id与pointId区分；不改全局契约\n- [ ] 适用的自动检查通过，附实际验证\n\n## 前置依赖\nE02、B01、D01\n\n## 协作\nA组织，E审公共接口；C只地图、D只设计。不直接推main。\n\n## 对照39项功能表\n最低覆盖底图、点位落图与路线顺序标记；示意线可选且明确不是实际步行路径。点击详情/列表联动可后续增强。\n详见docs/feature-matrix.md。"
   },
   {
     "code": "C02",
     "role": "C",
-    "title": "[C02][C] 点位导航与地图接口接入",
-    "body": "## 认领\n角色C待认领。请评论角色与GitHub用户名。\n\n## 修改范围\nservices/map.js、pages/map/\n\n## 交付物\n仅对已核验GCJ-02点位接入实际导航，处理失败和平台声明\n\n## 验收条件\n- [ ] draft/越界坐标不导航；真实成功回调后才返回OK\n- [ ] 适用的自动检查通过，附实际验证\n\n## 前置依赖\nC01、B01\n\n## 协作\nA组织，E审公共接口；C只地图、D只设计。不直接推main。\n\n## 对照39项功能表\n覆盖F4.2/F4.6/F4.8/F4.9及F3.4/F3.5地图能力：定位、真实步行规划、附近POI、导航、预览DTO/起点。E负责业务页嵌入和服务端公共框架，地图密钥不进小程序。\n详见docs/feature-matrix.md。"
+    "title": "[C02][C] 路线顺序标记与说明",
+    "body": "## 认领\n角色C待认领，仅负责地图。\n\n## 修改范围\nservices/map.js、pages/map/\n\n## 交付物\n展示路线名称、起终点、沿途点位顺序和估算说明。若绘制连线，标为顺序示意，不代表真实步行路径。\n\n## 验收条件\n- [ ] 标记与XML业务ID及站序一致；坐标有线上来源，缺失时提示\n- [ ] 不要求实地行走、现场照片或GPS轨迹；导航/真实规划/附近POI选做\n- [ ] 附实际微信工具/设备展示证据；未实现项如实记录\n\n## 前置依赖\nC01、B02\n\n## 协作\nE审核接口、D提供设计，C不承担全局架构。不直接推main。\n"
   },
   {
     "code": "C03",
     "role": "C",
     "title": "[C03][C] 地图联调与异常验证",
-    "body": "## 认领\n角色C待认领。请评论角色与GitHub用户名。\n\n## 修改范围\n地图模块、地图测试及说明\n\n## 交付物\n补齐地图错误/空状态和真机证据；向E提交稳定接口结果\n\n## 验收条件\n- [ ] 地图模块单独可测试，不承担全项目架构和集成\n- [ ] 适用的自动检查通过，附实际验证\n\n## 前置依赖\nC02\n\n## 协作\nA组织，E审公共接口；C只地图、D只设计。不直接推main。\n\n## 对照39项功能表\n覆盖F4.7及地图十项的联调、异常和证据；点地铁站复用catalog.list({metroStation})。只写地图适配说明，全局架构归E。\n详见docs/feature-matrix.md。"
+    "body": "## 认领\n角色C待认领。请评论角色与GitHub用户名。\n\n## 修改范围\n地图模块、地图测试及说明\n\n## 交付物\n补齐地图错误/空状态和真机证据；向E提交稳定接口结果\n\n## 验收条件\n- [ ] 地图模块单独可测试，不承担全项目架构和集成\n- [ ] 适用的自动检查通过，附实际验证\n\n## 前置依赖\nC01\n\n## 协作\nA组织，E审公共接口；C只地图、D只设计。不直接推main。\n\n## 对照39项功能表\n验证选路线后标记与XML点位顺序一致、缺坐标/空结果有提示；无需现场走或GPS轨迹。高级地图能力选做。全局架构归E。\n详见docs/feature-matrix.md。"
   },
   {
     "code": "D01",
