@@ -17,7 +17,7 @@
 |F2.1|路线卡片|E / D、B|components/route-card/|名称/距离/总耗时/点位数/片区/主题/中文难度/收藏已有；profile.cover可用则展示，缺图或失败显示占位；D需提供真实授权封面素材|
 |F2.2|片区筛选|E / B|pages/routes/；contracts/areas.js|基础页面：路线库片区Tab与商圈/地铁/主题/耗时独立取交集，跨片区路线同时命中两个Tab，Tab计数只随关键词变化；未经真机验收|
 |F2.3|主题筛选|E / B|pages/routes/；services/catalog.js|基础页面；优先使用profile.themes，旧数据兼容tags；六类主题数据待B填充|
-|F2.4|地铁站筛选|E / B、C|pages/routes/；services/catalog.js|本地筛选支持单站名，并兼容旧接驳整段描述；C地图点站入口待接，同一站名须由B/C/E确认|
+|F2.4|地铁站筛选|E / B、C|pages/routes/；services/catalog.js|本地筛选支持单站名，并兼容旧接驳整段描述；C已接地图页站名文本反查与结果打开；不创建地铁站marker，实际交互待F验收|
 |F2.5|商圈筛选|E / B|pages/routes/；services/catalog.js|businessDistrict商圈独立控件已接，与片区/数据分组/地铁/主题/关键词取交集；缺省回退旧district，支持reset|
 |F2.6|耗时筛选|E / B、A|pages/routes/|总耗时2/4/8小时内控件已接（120/240/480分钟）；半天/全天业务名称和阈值仍待A确认|
 |F2.7|排序|E|pages/routes/；services/catalog.js|服务与页面升序控件已接入distance/duration/difficulty；缺难度放末尾，平台视觉待验收|
@@ -35,7 +35,7 @@
 |F4.4|按序连线|C / B|services/map.js；pages/map/|地图编号保留原stop.order，已标起终点；首末点缺坐标时不拿中间点代替。C最新顺序虚线已接，明确非真实步行规划；少于两个可落图点不连线，全城视图不跨路线连线。|
 |F4.5|标记查看详情|C / E、B|pages/map/|标记点击详情与列表同入口已整合，非法marker/点位ID有结果；服务与页面行为测试通过，平台待复测。|
 |F4.6|步行路线规划|C / E|services/map.js；拟建服务端地图适配|本轮选做，不阻塞最低路线标记验收。待实现。真实规划返回路径及耗时，超时/无路线可回退；地图密钥放服务端|
-|F4.7|地铁站反查|C地图交互 / E索引、B关联|pages/map/；services/catalog.js|本轮选做，不阻塞最低路线标记验收。本地metroStation筛选已有，地图点站入口待实现；不存在的站返回空列表|
+|F4.7|地铁站反查|C地图交互 / E索引、B关联|pages/map/；services/catalog.js|本轮选做能力已接：复用catalog.list的站名文本反查、草案提示与结果打开；未知站空列表，不生成站点坐标。实际交互待F验收|
 |F4.8|附近POI检索|C / E|services/map.js；拟建服务端地图适配|本轮选做，不阻塞最低路线标记验收。待实现。与XML静态点位搜索区分；外部检索结果不自动标为已核验或写回XML|
 |F4.9|导航跳转|C / E入口|services/map.js|本轮选做，不阻塞最低路线标记验收。仅已核验合法坐标可通过校验，实际导航stub；完成真实平台操作才返回OK|
 |F4.10|地图列表联动|C / E|pages/map/|选做能力的状态联动已接：选列表或标记同步详情与中心，并清理初始边界。已补行为回归，实际地图聚焦仍待F验证。|

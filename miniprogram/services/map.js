@@ -40,9 +40,17 @@ function pointDetail(pointId) {
     description: point.description, notice: point.notice, status: point.status,
     coordinates: mappable(point) ? { latitude: point.coordinates.latitude, longitude: point.coordinates.longitude } : null } };
 }
+function routesByMetro(station, {includeDrafts=false}={}) {
+  const name=String(station||'').trim();
+  if(!name||name==='全部')return {ok:false,code:'INVALID_DATA',message:'请选择要反查的地铁站'};
+  const routes=catalog.list({metroStation:name,includeDrafts}).map(r=>({routeId:r.id,name:r.name,status:r.status,
+    metroStation:r.metroStation,totalMinutes:r.totalMinutes,distanceKm:r.distanceKm}));
+  return {ok:true,code:'OK',data:{station:name,routes,includeDrafts}};
+}
+
 function openPoint(id) {
   const point = catalog.pointById[id];
   if (!mappable(point)) return Promise.resolve({ ok: false, code: 'INVALID_POINT', message: '点位或坐标尚未核验，暂不导航' });
   return Promise.resolve({ ok: false, code: 'NOT_IMPLEMENTED', message: '地图导航待实现' });
 }
-module.exports = { routeView, allPointsView, pointDetail, openPoint };
+module.exports = { routeView, allPointsView, pointDetail, routesByMetro, openPoint };

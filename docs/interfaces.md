@@ -119,3 +119,5 @@ services/http.networkFailure(error)统一处理wx.request/uploadFile/downloadFil
 - 地图路线切换、标记和详情均不调用定位；导航仍为选做。微信实际缩放/气泡/点击效果需F实测。
 
 C后续提交的orderHint已集成：路线至少2个可落图点时返回{kind:"sequence-only",isWalkingRoute:false,points}，否则null；全城视图始终null。polyline仍只为真实步行规划保留且为空。页面单独把orderHint渲染为带说明的虚线，底图失败保留列表并可重试，不调用定位。
+
+C02 routesByMetro(station,{includeDrafts=false})→Result，成功data={station,routes,includeDrafts}；路线条目只含routeId/name/status/metroStation/totalMinutes/distanceKm，不含站点坐标。空站名或全部返回INVALID_DATA，未知站返回空列表。地图页遵循config.includeDrafts显式传参并展示草案状态，结果可选中对应路线；不请求定位。

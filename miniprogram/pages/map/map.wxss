@@ -2,3 +2,4 @@
 .map-canvas{width:100%;height:620rpx;margin:24rpx 0;border-radius:18rpx;overflow:hidden}
 .endpoints{padding:18rpx 24rpx;margin:20rpx 0;border-radius:16rpx;background:var(--color-primary-soft,#e7f0e6);font-size:25rpx}
 .endpoints text{color:var(--color-muted,#63786d)}.map-stop--selected{border-color:var(--color-primary,#176c5a);background:#edf5ef}.selected-point{border-left:6rpx solid var(--color-primary,#176c5a)}
+.metro-result{padding:20rpx 0;border-top:1rpx solid var(--color-line,#e0e8e0);font-size:26rpx}

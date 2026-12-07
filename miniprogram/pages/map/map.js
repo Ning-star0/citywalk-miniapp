@@ -1,12 +1,13 @@
 const { noticeOf } = require('../../services/route-presentation');
 const maps = require('../../services/map'), repo = require('../../services/catalog'), config = require('../../config');
 Page({
-  data: { view: null, stops: [], selected: null, message: '', routes: [], routeIndex: 0, start: null, end: null, scale: 14, mapFailed: false, orderLine: [] },
+  data: { view: null, stops: [], selected: null, message: '', routes: [], routeIndex: 0, start: null, end: null, scale: 14, mapFailed: false, orderLine: [], metros: [], station: '', metroRoutes: null, includeDrafts: config.includeDrafts },
   onLoad(options = {}) {
     const routes = [{ id: '', name: '全城线上资料点位' }, ...repo.list({ includeDrafts: config.includeDrafts }).map(({ id, name }) => ({ id, name }))];
     const direct = options.id && repo.detail(options.id);
     if (direct && !routes.some(r => r.id === direct.id)) routes.push({ id: direct.id, name: direct.name });
-    this.setData({ routes });
+    const metros = repo.facets({ includeDrafts: config.includeDrafts }).metros.filter(m => m !== '全部');
+    this.setData({ routes, metros });
     this.loadRoute(options.id || '');
   },
   loadRoute(id) {
@@ -19,6 +20,13 @@ Page({
     this.setData({ view: result.data, stops, selected: null, message: '', scale: 14, mapFailed: false, orderLine,
       routeIndex: Math.max(0, this.data.routes.findIndex(r => r.id === id)), start: endpoint(stops[0]), end: endpoint(stops[stops.length - 1]) });
   },
+  onMetroTap(e) {
+    const station = e.currentTarget.dataset.station;
+    const result = maps.routesByMetro(station, { includeDrafts: config.includeDrafts });
+    if (!result.ok) { this.setData({ station: '', metroRoutes: null, message: result.message }); return; }
+    this.setData({ station: result.data.station, metroRoutes: result.data.routes, message: '' });
+  },
+  openMetroRoute(e) { this.loadRoute(e.currentTarget.dataset.id); },
   onMapError() { this.setData({ mapFailed: true, message: '地图底图加载失败，可继续浏览路线点位资料' }); },
   retryMap() {
     if (this.data.view) this.loadRoute(this.data.view.routeId || '');

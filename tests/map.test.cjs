@@ -144,6 +144,44 @@ test('全量点视图不给顺序示意线，跨路线无先后关系',()=>{
   assert.equal(maps.allPointsView().data.orderHint,null);
 });
 
+test('routesByMetro默认只列已核验路线，不存在的站返回空列表',()=>{
+  // fixture路线均为draft，默认口径下应返回空列表而非报错。
+  const draftOnly=maps.routesByMetro('测试站');
+  assert.equal(draftOnly.ok,true);
+  assert.deepEqual(draftOnly.data.routes,[]);
+  assert.equal(draftOnly.data.includeDrafts,false);
+  // 不存在的站同样返回空列表，不编造结果。
+  const missing=maps.routesByMetro('不存在的站');
+  assert.equal(missing.ok,true);
+  assert.deepEqual(missing.data.routes,[]);
+});
+
+test('routesByMetro显式includeDrafts才带上草案路线',()=>{
+  const result=maps.routesByMetro('测试站',{includeDrafts:true});
+  assert.equal(result.ok,true);
+  assert.equal(result.data.routes.length,1);
+  assert.equal(result.data.routes[0].routeId,'gyr_001');
+  assert.equal(result.data.routes[0].status,'draft');
+  assert.equal(result.data.includeDrafts,true);
+});
+
+test('routesByMetro拒绝空站名与全部，不当作有效反查',()=>{
+  for(const station of ['','   ','全部',null,undefined]){
+    const result=maps.routesByMetro(station);
+    assert.equal(result.ok,false);
+    assert.equal(result.code,'INVALID_DATA');
+  }
+});
+
+test('routesByMetro不生成站点坐标，地铁站不是地图点位',()=>{
+  const result=maps.routesByMetro('测试站',{includeDrafts:true});
+  result.data.routes.forEach(route=>{
+    assert.equal('latitude' in route,false);
+    assert.equal('longitude' in route,false);
+    assert.equal('coordinates' in route,false);
+  });
+});
+
 test('地图页WXML事件均有对应处理函数',()=>{
   const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
   const {createRequire}=require('node:module');
@@ -238,4 +276,20 @@ test('底图失败保留列表资料，重试或换路线清理失败状态与�
  page.retryMap();assert.equal(page.data.mapFailed,false);assert.equal(page.data.selected,null);assert.equal(page.data.view.includePoints.length,2);
  page.onMapError();page.changeRoute({detail:{value:'0'}});assert.equal(page.data.mapFailed,false);assert.equal(page.data.orderLine.length,0);
  page.loadRoute('missing');assert.equal(page.data.mapFailed,false);assert.equal(page.data.orderLine.length,0);
+});
+
+
+test('地铁入口使用当前草案显示配置且可打开路线，非法输入不残留结果',()=>{
+ const config=require('../miniprogram/config');
+ const page=mapPage();page.onLoad({});
+ page.onMetroTap({currentTarget:{dataset:{station:'测试站'}}});
+ assert.equal(page.data.station,'测试站');
+ assert.equal(page.data.metroRoutes.length,config.includeDrafts?1:0);
+ if(config.includeDrafts){
+  assert.equal(page.data.metroRoutes[0].status,'draft');
+  page.openMetroRoute({currentTarget:{dataset:{id:page.data.metroRoutes[0].routeId}}});
+  assert.equal(page.data.view.routeId,'gyr_001');
+ }
+ page.onMetroTap({currentTarget:{dataset:{station:'不存在的站'}}});assert.equal(page.data.metroRoutes.length,0);
+ page.onMetroTap({currentTarget:{dataset:{station:'全部'}}});assert.equal(page.data.station,'');assert.equal(page.data.metroRoutes,null);assert.match(page.data.message,/请选择/);
 });
