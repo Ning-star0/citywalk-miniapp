@@ -22,3 +22,5 @@
 .filter-label{font-size:23rpx;color:var(--color-muted,#71867b);margin:18rpx 0 6rpx}
 .chips{display:flex;flex-wrap:wrap}
 .result-head{margin-top:22rpx}
+
+.favorite-message{font-size:24rpx;color:var(--color-danger-text);margin:16rpx 0}

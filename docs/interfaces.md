@@ -3,7 +3,7 @@
 ## 统一结果
 操作返回 `{ok:boolean,code:string,message:string,data?:object}`。
 成功必须等真实操作完成后返回OK；未实现返回NOT_IMPLEMENTED。
-常见失败：INVALID_DATA、INVALID_POINT、INVALID_ROUTE、NOT_CONFIGURED、NETWORK_ERROR、STORAGE_ERROR。
+常见失败：INVALID_DATA、INVALID_POINT、INVALID_ROUTE、NOT_CONFIGURED、NETWORK_ERROR、TIMEOUT、DOMAIN_NOT_ALLOWED、STORAGE_ERROR。
 页面展示message，不能仅因为Promise resolve就弹出“成功”。
 
 ## 数据服务 services/catalog.js（E维护）
@@ -16,7 +16,7 @@
 - 兼容旧catalog和pointById只读访问，返回副本。页面不得写入共享数据。
 - list所有条件取交集，maxMinutes<=0表示不限，耗时指步行+停留。
 - replace只管内存；更新模块负责先持久化、再调用replace，保证失败回退。
-- 收藏ID不随数据替换而删除；下架收藏的展示策略由E补充，不应静默删除本机ID。
+- 收藏ID不随数据替换而删除；我的收藏显示下架占位及原ID，用户可主动移除。
 
 ## 片区与搜索词契约（E维护）
 - `contracts/areas.js`：`AREA_ORDER` 是六个规范片区名，六片区使用这些规范值，未登记片区也保留独立Tab。`parseAreas` 兼容别名（如「老城核心」「喷水池」）、全/半角括号、半角破折号，以及「老城核心（喷水池）/甲秀楼—青云市集」这类跨片区写法，返回规范名数组；未登记名称原样保留，不静默归并。`matchArea` 被 `list(area)` 与 `facets().areas` 共用，禁止再写 `r.profile.area === area` 直接比较。
@@ -43,8 +43,9 @@ schemaVersion是结构主版本；datasetVersion是内容版本，不是可直�
 - 未来按地铁站反查应复用catalog.list({metroStation})，不要另写一份筛选逻辑。
 
 ## 收藏 services/favorites.js（已有）
-list() → routeId[]；toggle(routeId) → boolean（收藏后的状态）。
-写入异常抛出，调用页面必须catch；这条旧接口为兼容保留，不强行改成Result。
+list({strict=false}={}) → routeId[]；toggle(routeId) → boolean（收藏后的状态）。
+list()保留旧兼容读取行为；页面使用list({strict:true})识别读取异常/坏缓存，抛STORAGE_ERROR而非伪装空收藏。toggle先严格读取再写入，失败不覆盖旧记录、不返回成功；不要求下架ID仍在catalog中，允许用户移除旧收藏。
+读写异常由调用页面catch；旧boolean接口为兼容保留，不强行改成Result。
 
 ## 打卡 features/checkins/index.js（本机持久化已接入）
 - list() → Checkin[]。
@@ -70,9 +71,16 @@ refresh() → Promise<Result>；成功data={datasetVersion,routeCount,pointCount
 restore() → Result；App.onLaunch恢复经校验的离线缓存。日期较旧的在线数据不替换当前数据；datasetVersion是不可排序的内容标识。同日不同版本允许更新；完整性使用ETag判断，不擅自比较版本号大小。
 
 ## 组件 components/route-card（D交设计，E统筹编码）
-输入：route:Route|null。输出：open事件，detail={id:routeId}。
-组件只展示并发事件，不调用navigateTo、不收藏、不解析数据。
-页面通过bind:open绑定处理函数，用e.detail.id取业务ID。
+输入：route:Route|null、variant:string（grid为横向推荐卡）、saved:boolean（默认false）。
+输出：open与favorite事件，detail均为{id:routeId}；原open接口兼容。
+组件只展示并发事件，不调用navigateTo、不写收藏；收藏按钮catchtap避免冒泡打开详情。页面通过bind:open / bind:favorite绑定处理函数，持久化成功后再刷新saved。
+封面仅展示HTTPS或/assets下图片；缺图、非法路径或加载失败显示“封面待补”，不伪造照片；难度按easy/medium/hard显示中文，缺失明确待补。
+
+## 首页到路线库的筛选传递
+getApp().globalData.pendingFilter可带keyword、area、district、businessDistrict、metroStation、theme、maxMinutes、sortBy和reset:boolean。路线库onShow消费后删除；reset=true先清空旧筛选，再应用有类型匹配的字段，避免隐藏条件遗留。
+原district/area/keyword入口仍兼容；businessDistrict与旧district独立取交集。
+耗时控件明确为2/4/8小时内（120/240/480分钟），包括步行与停留。“半天/全天”业务定义仍待A确认。
+首页六宫格使用AREA_ORDER的六个值，空片区仍有入口；额外片区保留独立Tab。主题快捷入口使用THEMES。周末精选仅用catalog.list({sortBy:'duration'})的已核验路线，最多两条，不以草案补足。
 
 ## 变更规则
 任何人不得自行改导出名、缓存键、字段含义；先提契约Issue，由E审核。
@@ -84,7 +92,7 @@ profile={area,businessDistrict,cover,difficulty,bestTime,audiences:[],themes:[],
 area不回退到旧district；businessDistrict缺省时回退旧district。theme优先profile.themes，空数组才兼容tags。
 sortBy支持distance/duration/difficulty升序；缺难度置末，平局按ID，未指定保持源顺序。数据替换仍先完整校验。
 
-## 后续能力边界（当前未导出，勿直接调用）
+## 地图待补与已有在线能力
 C补地图接口：locate()、allPointsView()、planWalking({routeId})、searchNearby({keyword,location})，异步能力均返回Promise<Result>。
 照片和更新已有真实HTTP实现，见../server/README.md；地图转接仍待C交付。照片文件和用户记录不写入catalog/XML。
 features/photos：upload({routeId,pointId})、download(photoId)、remove(photoId)、drainGarbage()均返回Promise<Result>。upload负责选图→设备授权→multipart→保存打卡引用，失败尝试回收服务器文件；download返回临时filePath。删除队列失败保留任务，返回打卡页后继续重试。
@@ -97,3 +105,6 @@ features/share-card：model(routeId)→Result，generate(routeId,page)→Promise
 - contracts/metros.js提取接驳描述中的单站名；facets().metros返回单站，list({metroStation})兼容单站名和旧整段描述，不改变XML原文。
 - services/history.js：list()→{routeId,viewedAt}[]；record(routeId)→Result，验证真实路线后按最近浏览去重，最多50条。键为citywalk:history:v1，失败保留原缓存。
 - 收藏/打卡/历史在当前设备持久化，不跨设备同步。详情提供onShareAppMessage路径与原routeId；平台转发仍需微信工具/真机验证。
+
+## 网络失败诊断
+services/http.networkFailure(error)统一处理wx.request/uploadFile/downloadFile回调：url not in domain list为DOMAIN_NOT_ALLOWED、timeout为TIMEOUT，其他为NETWORK_ERROR。页面仅显示安全message，不回传设备凭证或底层请求对象。新增提示不能代替AppID管理员配置合法域名或F真机复测。
