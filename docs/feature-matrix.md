@@ -29,16 +29,16 @@
 |F3.5|导航到起点|C地图能力 / E入口|services/map.js；pages/detail/|本轮选做，不阻塞最低路线标记验收。待实现。优先profile.startPointId，明确地铁出口点；缺失不伪称已导航至出口|
 |F3.6|打卡引导|E / B|pages/detail/、pages/checkins/|详情进入打卡页，按沿途点位展示任务、记录与取消、进度；可接真实照片上传，域名与平台能力仍待真机验收|
 |F3.7|分享路线|E / F|pages/detail/|已接onShareAppMessage和分享按钮，路径保留routeId；未进行平台转发验证|
-|F4.1|地图底图|C / E|pages/map/|基础地图容器已有；当前部分点位有核验坐标，C仍需提交地图底图及加载失败处理，未完成平台验收|
+|F4.1|地图底图|C / E|pages/map/|C地图组件、失败提示/重试及数据空态已接；失败时保留列表。初始includePoints覆盖可落图点，实际底图与binderror回调仍需微信工具或设备验证。|
 |F4.2|当前定位|C|services/map.js；pages/map/|本轮选做，不阻塞最低路线标记验收。待实现。定位只在用户操作后触发，成功返回GCJ-02；取消/失败明确返回结果|
-|F4.3|点位落图|C / B|services/map.js；pages/map/|routeView可生成路线内已核验点marker，缺坐标不伪造；全量点视图及地图交互仍待C；数据数量以当前目录为准|
-|F4.4|按序连线|C / B|services/map.js；pages/map/|顺序编号满足最低要求；连线可选，若画线须标注顺序示意，不代表真实步行路径。|
-|F4.5|标记查看详情|C / E、B|pages/map/|本轮选做，不阻塞最低路线标记验收。待实现。marker数字ID映射回pointId，展示正确介绍，避免跨路线误选|
+|F4.3|点位落图|C / B|services/map.js；pages/map/|C路线/全城点位DTO已整合；当前21条可落图记录，31条有坐标中10条草案候选保持不落图；缺失信息清楚计数，平台待复测。|
+|F4.4|按序连线|C / B|services/map.js；pages/map/|地图编号保留原stop.order，已标起终点；首末点缺坐标时不拿中间点代替。C最新顺序虚线已接，明确非真实步行规划；少于两个可落图点不连线，全城视图不跨路线连线。|
+|F4.5|标记查看详情|C / E、B|pages/map/|标记点击详情与列表同入口已整合，非法marker/点位ID有结果；服务与页面行为测试通过，平台待复测。|
 |F4.6|步行路线规划|C / E|services/map.js；拟建服务端地图适配|本轮选做，不阻塞最低路线标记验收。待实现。真实规划返回路径及耗时，超时/无路线可回退；地图密钥放服务端|
 |F4.7|地铁站反查|C地图交互 / E索引、B关联|pages/map/；services/catalog.js|本轮选做，不阻塞最低路线标记验收。本地metroStation筛选已有，地图点站入口待实现；不存在的站返回空列表|
 |F4.8|附近POI检索|C / E|services/map.js；拟建服务端地图适配|本轮选做，不阻塞最低路线标记验收。待实现。与XML静态点位搜索区分；外部检索结果不自动标为已核验或写回XML|
 |F4.9|导航跳转|C / E入口|services/map.js|本轮选做，不阻塞最低路线标记验收。仅已核验合法坐标可通过校验，实际导航stub；完成真实平台操作才返回OK|
-|F4.10|地图列表联动|C / E|pages/map/|本轮选做，不阻塞最低路线标记验收。待实现。列表选择聚焦对应marker，点marker选中同一点，缺坐标点有提示|
+|F4.10|地图列表联动|C / E|pages/map/|选做能力的状态联动已接：选列表或标记同步详情与中心，并清理初始边界。已补行为回归，实际地图聚焦仍待F验证。|
 |F5.1|打卡任务列表|E / D、B|pages/checkins/|已展示点位、photoTags和完成状态，缺标签不编造任务；平台待验证|
 |F5.2|拍照上传|E|features/photos/；server/|照片选择→设备凭证→真实multipart上传→打卡photoId保存已接；服务端HTTP已验证，AppID域名配置后仍需真机上传/预览/删除复测|
 |F5.3|打卡记录|E|features/checkins/|本机保存routeId/pointId/createdAt及可选photoIds；读写/坏缓存失败不覆盖，删除照片有持久化重试队列；平台待验收|

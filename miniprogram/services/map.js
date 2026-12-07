@@ -1,17 +1,48 @@
-// C只负责地图实现，公共接口由E审核。当前仅生成DTO，不采集用户位置。
-const catalog=require('./catalog');
-const {validCoordinates}=require('../contracts/validate-catalog');
+// C提供地图基础，E负责集成；仅展示有合法坐标的线上核对点，不采集用户位置。
+const catalog = require('./catalog');
+const { validCoordinates } = require('../contracts/validate-catalog');
+const mappable = point => !!point && point.status === 'verified' && validCoordinates(point.coordinates);
+const centerOf = markers => markers.length ? { latitude: markers[0].latitude, longitude: markers[0].longitude } : null;
+const positions = markers => markers.map(({ latitude, longitude }) => ({ latitude, longitude }));
+const orderHintOf = markers => markers.length > 1 ? { kind: 'sequence-only', isWalkingRoute: false, points: positions(markers) } : null;
+function toMarker(point, index, stop, total) {
+  const marker = { id: index, pointId: point.id, latitude: point.coordinates.latitude,
+    longitude: point.coordinates.longitude, title: point.name, iconPath: '/assets/map-marker.png', width: 26, height: 34 };
+  if (stop) {
+    marker.order = stop.order;
+    marker.isStart = stop.order === 1;
+    marker.isEnd = stop.order === total;
+    const role = marker.isStart ? '起点' : marker.isEnd ? '终点' : '';
+    marker.title = stop.order + ' · ' + (role ? role + ' · ' : '') + point.name;
+    marker.callout = { content: stop.order + (role ? ' · ' + role : ''), color: '#ffffff', bgColor: '#176c5a',
+      fontSize: 11, borderRadius: 5, padding: 5, display: 'ALWAYS' };
+  }
+  return marker;
+}
 function routeView(id) {
-  const route=catalog.detail(id);
-  if(!route)return {ok:false,code:'INVALID_ROUTE',message:'路线不存在'};
-  const stops=route.stops.filter(s=>s.point.status==='verified'&&validCoordinates(s.point.coordinates));
-  const markers=stops.map((s,index)=>({id:index,pointId:s.point.id,latitude:s.point.coordinates.latitude,longitude:s.point.coordinates.longitude,title:s.point.name,iconPath:'/assets/map-marker.png',width:26,height:34}));
-  return {ok:true,code:'OK',data:{routeId:id,name:route.name,markers,center:markers.length?{latitude:markers[0].latitude,longitude:markers[0].longitude}:null,polyline:[],routePlanningImplemented:false}};
+  const route = catalog.detail(id);
+  if (!route) return { ok: false, code: 'INVALID_ROUTE', message: '路线不存在' };
+  const markers = route.stops.filter(s => mappable(s.point)).map((s, index) => toMarker(s.point, index, s, route.stops.length));
+  return { ok: true, code: 'OK', data: { routeId: id, name: route.name, markers, center: centerOf(markers),
+    includePoints: positions(markers), totalCount: route.stops.length, mappedCount: markers.length,
+    unmappedCount: route.stops.length - markers.length, orderHint: orderHintOf(markers), polyline: [], routePlanningImplemented: false } };
+}
+function allPointsView() {
+  const points = catalog.snapshot().points, markers = points.filter(mappable).map((point, index) => toMarker(point, index));
+  return { ok: true, code: 'OK', data: { routeId: null, name: '全城线上资料点位', markers, center: centerOf(markers),
+    includePoints: positions(markers), totalCount: points.length, mappedCount: markers.length,
+    unmappedCount: points.length - markers.length, orderHint: null, polyline: [], routePlanningImplemented: false } };
+}
+function pointDetail(pointId) {
+  const point = catalog.pointById[pointId];
+  if (!point) return { ok: false, code: 'INVALID_POINT', message: '点位不存在或已下架' };
+  return { ok: true, code: 'OK', data: { pointId: point.id, name: point.name, category: point.category, address: point.address,
+    description: point.description, notice: point.notice, status: point.status,
+    coordinates: mappable(point) ? { latitude: point.coordinates.latitude, longitude: point.coordinates.longitude } : null } };
 }
 function openPoint(id) {
-  const point=catalog.pointById[id];
-  if(!point||point.status!=='verified'||!validCoordinates(point.coordinates))return Promise.resolve({ok:false,code:'INVALID_POINT',message:'点位或坐标尚未核验，暂不导航'});
-  // TEAM-TODO MAP-IMPL：接入wx.openLocation，只在成功回调后返回ok:true。
-  return Promise.resolve({ok:false,code:'NOT_IMPLEMENTED',message:'地图导航待实现'});
+  const point = catalog.pointById[id];
+  if (!mappable(point)) return Promise.resolve({ ok: false, code: 'INVALID_POINT', message: '点位或坐标尚未核验，暂不导航' });
+  return Promise.resolve({ ok: false, code: 'NOT_IMPLEMENTED', message: '地图导航待实现' });
 }
-module.exports={routeView,openPoint};
+module.exports = { routeView, allPointsView, pointDetail, openPoint };

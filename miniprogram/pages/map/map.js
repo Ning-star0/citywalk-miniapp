@@ -1,8 +1,52 @@
-const maps=require('../../services/map'), repo=require('../../services/catalog');
+const { noticeOf } = require('../../services/route-presentation');
+const maps = require('../../services/map'), repo = require('../../services/catalog'), config = require('../../config');
 Page({
-  data:{view:null,stops:[],message:''},
-  onLoad(options){const result=maps.routeView(options.id);if(!result.ok){this.setData({message:result.message});return;}
-    this.setData({view:result.data,stops:repo.detail(options.id).stops});},
-  async navigate(e){try{const result=await maps.openPoint(e.currentTarget.dataset.id);this.setData({message:result.message});}
-    catch(_){this.setData({message:'导航失败，请稍后重试'});}}
+  data: { view: null, stops: [], selected: null, message: '', routes: [], routeIndex: 0, start: null, end: null, scale: 14, mapFailed: false, orderLine: [] },
+  onLoad(options = {}) {
+    const routes = [{ id: '', name: '全城线上资料点位' }, ...repo.list({ includeDrafts: config.includeDrafts }).map(({ id, name }) => ({ id, name }))];
+    const direct = options.id && repo.detail(options.id);
+    if (direct && !routes.some(r => r.id === direct.id)) routes.push({ id: direct.id, name: direct.name });
+    this.setData({ routes });
+    this.loadRoute(options.id || '');
+  },
+  loadRoute(id) {
+    const result = id ? maps.routeView(id) : maps.allPointsView();
+    if (!result.ok) { this.setData({ view: null, stops: [], selected: null, start: null, end: null, mapFailed: false, orderLine: [], message: result.message }); return; }
+    const route = id ? repo.detail(id) : null, stops = route ? route.stops : [];
+    const endpoint = stop => stop ? { name: stop.point.name, mapped: result.data.markers.some(m => m.pointId === stop.pointId) } : null;
+    const hint = result.data.orderHint;
+    const orderLine = hint ? [{ points: hint.points, color: '#9bc4abAA', width: 3, dottedLine: true }] : [];
+    this.setData({ view: result.data, stops, selected: null, message: '', scale: 14, mapFailed: false, orderLine,
+      routeIndex: Math.max(0, this.data.routes.findIndex(r => r.id === id)), start: endpoint(stops[0]), end: endpoint(stops[stops.length - 1]) });
+  },
+  onMapError() { this.setData({ mapFailed: true, message: '地图底图加载失败，可继续浏览路线点位资料' }); },
+  retryMap() {
+    if (this.data.view) this.loadRoute(this.data.view.routeId || '');
+  },
+  changeRoute(e) {
+    const index = Number(e.detail.value);
+    if (!Number.isInteger(index) || index < 0 || index >= this.data.routes.length) return;
+    this.loadRoute(this.data.routes[index].id);
+  },
+  onMarkerTap(e) {
+    const marker = this.data.view && this.data.view.markers.find(m => m.id === e.detail.markerId);
+    if (!marker) { this.setData({ selected: null, message: '未找到对应点位' }); return; }
+    this.select(marker.pointId);
+  },
+  onStopTap(e) { this.select(e.currentTarget.dataset.id); },
+  select(pointId) {
+    const result = maps.pointDetail(pointId);
+    if (!result.ok) { this.setData({ selected: null, message: result.message }); return; }
+    const data = { ...result.data, noticeDisplay: noticeOf(result.data.notice) }, view = this.data.view;
+    if (!view || !view.markers.some(m => m.pointId === pointId)) {
+      this.setData({ selected: data, message: '该点位暂缺可展示的线上坐标' }); return;
+    }
+    // 清空初始全路线边界，让中心切换到选中点；未落图点不改变地图位置。
+    this.setData({ selected: data, view: { ...view, center: { ...data.coordinates }, includePoints: [] }, scale: 16, message: '' });
+  },
+  // 保留旧事件兼容，当前最低地图界面不展示未实现的导航按钮。
+  async navigate(e) {
+    try { const result = await maps.openPoint(e.currentTarget.dataset.id); this.setData({ message: result.message }); }
+    catch (_) { this.setData({ message: '导航失败，请稍后重试' }); }
+  }
 });

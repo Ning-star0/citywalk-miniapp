@@ -25,7 +25,7 @@ def read_csv(name):
 
 def write_csv(name, fieldnames, rows):
     with open(os.path.join(DATA, name), "w", encoding="utf-8-sig", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=fieldnames, lineterminator="\n")
+        w = csv.DictWriter(f, fieldnames=fieldnames)
         w.writeheader(); w.writerows(rows)
 
 

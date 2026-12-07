@@ -1,8 +1,19 @@
-<view class="page"><view class="title">{{view?view.name:'路线地图'}}</view>
-  <map wx:if="{{view.center}}" style="width:100%;height:620rpx" latitude="{{view.center.latitude}}" longitude="{{view.center.longitude}}" markers="{{view.markers}}" polyline="{{view.polyline}}" scale="14"/>
-  <view class="card empty" wx:else>暂无已核验坐标，地图模块已预留。</view>
-  <view class="notice">步行路径规划待实现，不将点位直线当作实际步行路线。</view>
-  <view class="card" wx:for="{{stops}}" wx:key="order"><view class="name">{{item.order}} · {{item.point.name}}</view><view class="muted">{{item.point.address}}</view>
-    <button class="button secondary" data-id="{{item.point.id}}" bindtap="navigate" disabled="{{item.point.status!=='verified'||!item.point.coordinates}}">导航到此点位</button></view>
-  <view class="muted" aria-live="polite">{{message}}</view>
+<view class="page route-map">
+ <view class="kicker">CITYWALK MAP</view>
+ <view class="title">{{view ? view.name : '路线地图'}}</view>
+ <picker wx:if="{{routes.length}}" range="{{routes}}" range-key="name" value="{{routeIndex}}" bindchange="changeRoute"><view class="route-picker">切换路线：{{routes[routeIndex].name}} ▾</view></picker>
+ <block wx:if="{{view}}">
+  <view class="muted">已标记 {{view.mappedCount}} / {{view.totalCount}} 个点位 · 线上资料整理，未实测</view>
+  <view class="endpoints" wx:if="{{start}}"><view>起点 · {{start.name}}<text wx:if="{{!start.mapped}}">（坐标待补）</text></view><view>终点 · {{end.name}}<text wx:if="{{!end.mapped}}">（坐标待补）</text></view></view>
+  <map wx:if="{{view.center && !mapFailed}}" id="route-map" class="map-canvas" latitude="{{view.center.latitude}}" longitude="{{view.center.longitude}}" include-points="{{view.includePoints}}" markers="{{view.markers}}" polyline="{{orderLine}}" scale="{{scale}}" bindmarkertap="onMarkerTap" bindcallouttap="onMarkerTap" binderror="onMapError"/>
+  <view class="card empty" wx:elif="{{mapFailed}}">地图底图加载失败。可继续浏览下方点位；全城视图可切换具体路线查看列表。<button size="mini" bindtap="retryMap">重试地图</button></view>
+  <view class="card empty" wx:else>这条路线暂缺可展示的线上坐标。可查看下方点位顺序，或切换其他路线。</view>
+  <view class="notice" wx:if="{{orderLine.length}}">虚线仅表示点位先后顺序，不是实际步行路线；数字为原站序，距离和耗时为估算。</view>
+  <view class="notice" wx:else>此处展示点位标记，不表示真实步行规划；距离和耗时为估算。</view>
+  <view class="muted" wx:if="{{view.unmappedCount}}">{{view.unmappedCount}} 个点位待补资料或坐标，已保留名称与顺序。</view>
+ </block>
+ <view class="card selected-point" wx:if="{{selected}}"><view class="name">{{selected.name}}</view><view class="muted">{{selected.category}} · {{selected.status === 'verified' ? '线上资料已核对' : '待资料复核'}}</view><view class="muted">{{selected.address}}</view><view>{{selected.description}}</view><view class="muted" wx:if="{{selected.noticeDisplay}}">{{selected.noticeDisplay}}</view><view class="notice" wx:if="{{!selected.coordinates}}">该点位暂缺可展示坐标。</view></view>
+ <view class="heading" wx:if="{{stops.length}}">沿途点位</view>
+ <view class="card map-stop {{selected && selected.pointId === item.point.id ? 'map-stop--selected' : ''}}" wx:for="{{stops}}" wx:key="order" data-id="{{item.point.id}}" bindtap="onStopTap"><view class="name">{{item.order}} · {{item.point.name}}</view><view class="muted">{{item.point.address}}</view><view class="muted">从前站步行约 {{item.walkMinutesFromPrevious}} 分钟 · 停留约 {{item.stayMinutes}} 分钟</view><view class="muted" wx:if="{{item.point.status !== 'verified' || !item.point.coordinates}}">资料或坐标待补，暂不落图</view></view>
+ <view class="muted" aria-live="polite">{{message}}</view>
 </view>

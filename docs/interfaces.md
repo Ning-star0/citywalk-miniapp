@@ -35,7 +35,7 @@ sources为{title,url,checkedAt}数组。verified的来源/坐标/引用必须满
 schemaVersion是结构主版本；datasetVersion是内容版本，不是可直接用大小号比较的数字。
 
 ## 地图 services/map.js（C）
-- routeView(routeId) → Result，data={routeId,name,markers,center,polyline,routePlanningImplemented}。
+- routeView(routeId) → Result，data={routeId,name,markers,center,includePoints,totalCount,mappedCount,unmappedCount,polyline,routePlanningImplemented}。
 - center为{latitude,longitude}|null，缺坐标时页面显示占位说明，不编造位置。
 - marker.id为本次视图数字ID，pointId才是业务ID；不得将两者混用。
 - openPoint(pointId) → Promise<Result>，仅verified+合法GCJ-02坐标可调用实际导航。
@@ -93,8 +93,8 @@ area不回退到旧district；businessDistrict缺省时回退旧district。theme
 sortBy支持distance/duration/difficulty升序；缺难度置末，平局按ID，未指定保持源顺序。数据替换仍先完整校验。
 
 ## 地图待补与已有在线能力
-C的最低交付为routeView对应的路线点位与顺序标记。locate()、allPointsView()、planWalking({routeId})、searchNearby({keyword,location})列为后续选做，异步能力仍应返回Promise<Result>。
-照片和更新已有真实HTTP实现，见../server/README.md；地图转接仍待C交付。照片文件和用户记录不写入catalog/XML。
+C的最低交付为routeView对应的路线点位与顺序标记。allPointsView()已接；locate()、planWalking({routeId})、searchNearby({keyword,location})列为后续选做，异步能力仍应返回Promise<Result>。
+照片和更新已有真实HTTP实现，见../server/README.md；地图最低能力已整合，原生平台待验收。照片文件和用户记录不写入catalog/XML。
 features/photos：upload({routeId,pointId})、download(photoId)、remove(photoId)、drainGarbage()均返回Promise<Result>。upload负责选图→设备授权→multipart→保存打卡引用，失败尝试回收服务器文件；download返回临时filePath。删除队列失败保留任务，返回打卡页后继续重试。
 features/share-card：model(routeId)→Result，generate(routeId,page)→Promise<Result>（data.filePath为PNG），save(filePath)→Promise<Result>。必须至少有一个有效单点打卡；只显示实际进度，草案标识保留；微信转发路线路径与PNG图片分享分别处理。
 现有toggle只代表本机记录持久化，不代表跨设备云端同步。
@@ -110,3 +110,12 @@ features/share-card：model(routeId)→Result，generate(routeId,page)→Promise
 services/http.networkFailure(error)统一处理wx.request/uploadFile/downloadFile回调：url not in domain list为DOMAIN_NOT_ALLOWED、timeout为TIMEOUT，其他为NETWORK_ERROR。页面仅显示安全message，不回传设备凭证或底层请求对象。新增提示不能代替AppID管理员配置合法域名或F真机复测。
 
 本轮地图/数据验收不要求实地考察；具体线上资料复核口径见requirements.md。此范围调整不擅改既有DTO、status或缓存契约。
+
+## B/C本轮集成补充
+- routeView(id)保留原返回字段，新增includePoints（初始缩放范围）及总数/落图数/未落图数。路线marker附原stop.order、isStart、isEnd、编号callout；数字marker.id仍仅在当前视图使用。
+- allPointsView()→Result，返回同形状数据，routeId=null；点位详情pointDetail(pointId)→Result保留C原字段。仅verified且坐标合法者落图，候选坐标不批量升级状态。
+- 列表/marker选点后对当前已落图点更新view.center、清除初始includePoints边界；缺坐标点仍可看资料，中心不改变。切路线清理选中态；起终点缺坐标明确标示，不能拿中间点代替。
+- 页面展示兼容旧“待现场复核”任务文案为“待线上资料复核”，保持源XML/JSON原内容；“以现场公告为准”等实际开放提示保留。
+- 地图路线切换、标记和详情均不调用定位；导航仍为选做。微信实际缩放/气泡/点击效果需F实测。
+
+C后续提交的orderHint已集成：路线至少2个可落图点时返回{kind:"sequence-only",isWalkingRoute:false,points}，否则null；全城视图始终null。polyline仍只为真实步行规划保留且为空。页面单独把orderHint渲染为带说明的虚线，底图失败保留列表并可重试，不调用定位。
