@@ -144,6 +144,44 @@ test('全量点视图不给顺序示意线，跨路线无先后关系',()=>{
   assert.equal(maps.allPointsView().data.orderHint,null);
 });
 
+test('routesByMetro默认只列已核验路线，不存在的站返回空列表',()=>{
+  // fixture路线均为draft，默认口径下应返回空列表而非报错。
+  const draftOnly=maps.routesByMetro('测试站');
+  assert.equal(draftOnly.ok,true);
+  assert.deepEqual(draftOnly.data.routes,[]);
+  assert.equal(draftOnly.data.includeDrafts,false);
+  // 不存在的站同样返回空列表，不编造结果。
+  const missing=maps.routesByMetro('不存在的站');
+  assert.equal(missing.ok,true);
+  assert.deepEqual(missing.data.routes,[]);
+});
+
+test('routesByMetro显式includeDrafts才带上草案路线',()=>{
+  const result=maps.routesByMetro('测试站',{includeDrafts:true});
+  assert.equal(result.ok,true);
+  assert.equal(result.data.routes.length,1);
+  assert.equal(result.data.routes[0].routeId,'gyr_001');
+  assert.equal(result.data.routes[0].status,'draft');
+  assert.equal(result.data.includeDrafts,true);
+});
+
+test('routesByMetro拒绝空站名与全部，不当作有效反查',()=>{
+  for(const station of ['','   ','全部',null,undefined]){
+    const result=maps.routesByMetro(station);
+    assert.equal(result.ok,false);
+    assert.equal(result.code,'INVALID_DATA');
+  }
+});
+
+test('routesByMetro不生成站点坐标，地铁站不是地图点位',()=>{
+  const result=maps.routesByMetro('测试站',{includeDrafts:true});
+  result.data.routes.forEach(route=>{
+    assert.equal('latitude' in route,false);
+    assert.equal('longitude' in route,false);
+    assert.equal('coordinates' in route,false);
+  });
+});
+
 test('地图页WXML事件均有对应处理函数',()=>{
   const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
   const {createRequire}=require('node:module');
