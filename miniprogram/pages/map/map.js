@@ -11,7 +11,9 @@ Page({
     const hint=result.data.orderHint;
     const orderLine=hint?[{points:hint.points,color:'#9bc4abAA',width:3,dottedLine:true}]:[];
     // 站名取自接驳描述文本，契约禁止把出口当坐标，故只列站名不做站点marker。
-    const metros=repo.facets({includeDrafts:true}).metros.filter(m=>m!=='全部');
+    // 站名读取失败不应阻断地图渲染，降级为空列表。
+    let metros=[];
+    try{metros=repo.facets({includeDrafts:true}).metros.filter(m=>m!=='全部');}catch(_){metros=[];}
     this.setData({view:result.data,stops:detail?detail.stops:[],orderLine,metros});
   },
   // 地铁站反查：默认只列已核验路线；当前数据全为draft时如实返回空列表。
