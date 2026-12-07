@@ -113,6 +113,37 @@ test('openPoint拒绝draft点位，且未实现时不返回成功',async()=>{
   assert.equal(verified.code,'NOT_IMPLEMENTED');
 });
 
+test('顺序示意线不写入polyline，且明确标注非步行路线',()=>{
+  const result=maps.routeView('gyr_001');
+  assert.deepEqual(result.data.polyline,[]);
+  assert.equal(result.data.routePlanningImplemented,false);
+  const hint=result.data.orderHint;
+  assert.equal(hint.kind,'sequence-only');
+  assert.equal(hint.isWalkingRoute,false);
+  assert.equal(hint.points.length,result.data.markers.length);
+  hint.points.forEach((p,index)=>{
+    assert.equal(p.latitude,result.data.markers[index].latitude);
+    assert.equal(p.longitude,result.data.markers[index].longitude);
+  });
+});
+
+test('可落图点位不足两个时不给顺序示意线',()=>{
+  const single=JSON.parse(JSON.stringify(fixture));
+  single.routes[0].stops=[
+    {order:1,pointId:'gyp_001',stayMinutes:20,walkMinutesFromPrevious:0},
+    {order:2,pointId:'gyp_004',stayMinutes:30,walkMinutesFromPrevious:35}
+  ];
+  single.routes[0].walkingMinutes=35;single.routes[0].stayingMinutes=50;single.routes[0].totalMinutes=85;
+  assert.equal(repo.replace(single).ok,true);
+  const result=maps.routeView('gyr_001');
+  assert.equal(result.data.markers.length,1);
+  assert.equal(result.data.orderHint,null);
+});
+
+test('全量点视图不给顺序示意线，跨路线无先后关系',()=>{
+  assert.equal(maps.allPointsView().data.orderHint,null);
+});
+
 test('地图页WXML事件均有对应处理函数',()=>{
   const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
   const {createRequire}=require('node:module');
