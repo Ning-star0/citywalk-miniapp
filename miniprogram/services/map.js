@@ -9,13 +9,17 @@ const mappable=point=>!!point&&point.status==='verified'&&validCoordinates(point
 const toMarker=(point,index)=>({id:index,pointId:point.id,latitude:point.coordinates.latitude,
   longitude:point.coordinates.longitude,title:point.name,iconPath:'/assets/map-marker.png',width:26,height:34});
 const centerOf=markers=>markers.length?{latitude:markers[0].latitude,longitude:markers[0].longitude}:null;
+// 顺序示意线：仅表达点位先后顺序，不是步行路径。单独放在orderHint，
+// 不写入polyline——polyline在契约里专指真实步行规划线路。
+const orderHintOf=markers=>markers.length>1?{kind:'sequence-only',isWalkingRoute:false,
+  points:markers.map(m=>({latitude:m.latitude,longitude:m.longitude}))}:null;
 
 function routeView(id) {
   const route=catalog.detail(id);
   if(!route)return {ok:false,code:'INVALID_ROUTE',message:'路线不存在'};
   const stops=route.stops.filter(s=>mappable(s.point));
   const markers=stops.map((s,index)=>toMarker(s.point,index));
-  return {ok:true,code:'OK',data:{routeId:id,name:route.name,markers,center:centerOf(markers),polyline:[],routePlanningImplemented:false}};
+  return {ok:true,code:'OK',data:{routeId:id,name:route.name,markers,center:centerOf(markers),polyline:[],routePlanningImplemented:false,orderHint:orderHintOf(markers)}};
 }
 
 // 全量点视图：跨路线去重后落图，供地图页在无routeId时展示全城已核验点位。
@@ -25,7 +29,7 @@ function allPointsView() {
     if(!mappable(point)||seen.has(point.id))return;
     seen.add(point.id);markers.push(toMarker(point,markers.length));
   });
-  return {ok:true,code:'OK',data:{routeId:null,name:'全城已核验点位',markers,center:centerOf(markers),polyline:[],routePlanningImplemented:false}};
+  return {ok:true,code:'OK',data:{routeId:null,name:'全城已核验点位',markers,center:centerOf(markers),polyline:[],routePlanningImplemented:false,orderHint:null}};
 }
 
 // marker详情：按pointId取业务数据，供标记点击与列表联动共用同一份来源。
