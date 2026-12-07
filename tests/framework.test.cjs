@@ -126,7 +126,7 @@ test('我的页面展示更新失败提示，并恢复按钮状态',async()=>{
  assert.match(mine.data.message,/无法发起网络请求/);
  assert.equal(mine.data.routes.length,0);
 });
-test('路线卡片只发open事件，页面依赖均已声明',()=>{
+test('路线卡片保留open事件，页面依赖均已声明',()=>{
  const root=path.join(__dirname,'../miniprogram');
  const cardFile=path.join(root,'components/route-card/route-card.js');
  let component;vm.runInNewContext(fs.readFileSync(cardFile,'utf8'),{Component:d=>{component=d;},require:createRequire(cardFile)},{filename:cardFile});

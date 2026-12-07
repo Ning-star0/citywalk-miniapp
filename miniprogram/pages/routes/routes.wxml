@@ -16,10 +16,12 @@
   </view>
 
   <view class="routes__body">
-    <view class="filter-label">商圈</view>
+    <view class="filter-label">数据分组</view>
     <view class="chips">
       <text class="chip {{district===item?'active':''}}" wx:for="{{districts}}" wx:key="*this" data-key="district" data-value="{{item}}" bindtap="filter">{{item}}</text>
     </view>
+    <view class="filter-label">商圈</view>
+    <view class="chips"><text class="chip {{businessDistrict===item?'active':''}}" wx:for="{{businessDistricts}}" wx:key="*this" data-key="businessDistrict" data-value="{{item}}" bindtap="filter">{{item}}</text></view>
     <view class="filter-label">地铁站</view>
     <view class="chips">
       <text class="chip {{metroStation===item?'active':''}}" wx:for="{{metros}}" wx:key="*this" data-key="metroStation" data-value="{{item}}" bindtap="filter">{{item}}</text>
@@ -39,7 +41,8 @@
       <text>共 {{results.length}} 条</text>
       <text class="muted" bindtap="reset">重置筛选</text>
     </view>
-    <route-card wx:for="{{results}}" wx:key="id" route="{{item}}" bind:open="open"/>
+    <view class="favorite-message" wx:if="{{favoriteMessage}}" aria-live="polite">{{favoriteMessage}}</view>
+    <route-card wx:for="{{results}}" wx:key="id" route="{{item}}" saved="{{item.saved}}" bind:open="open" bind:favorite="favorite"/>
     <view class="empty" wx:if="{{!results.length}}">没有匹配路线，请更换条件。</view>
   </view>
 </view>

@@ -87,7 +87,7 @@ async function upload({routeId,pointId}={}){
    success:r=>{
     const result=http.body(r);
     resolve(r.statusCode===201&&result.ok&&checkins.photoId(result.data&&result.data.photoId)?result:fail(result.code==='OK'?'INVALID_RESPONSE':result.code,result.message||'照片上传失败'));
-   },fail:()=>resolve(fail('NETWORK_ERROR','照片上传失败，请检查网络后重试'))});
+   },fail:error=>resolve(http.networkFailure(error,'照片上传失败，请检查网络后重试'))});
   }catch(_){resolve(fail('NETWORK_ERROR','当前环境无法上传照片'));}
  });
  if(!uploaded.ok)return uploaded;
@@ -106,7 +106,7 @@ async function download(pid){
  return new Promise(resolve=>{
   try{wx.downloadFile({url:config.apiBaseUrl+'/photos/'+pid,header:{Authorization:'Bearer '+auth.data.token},timeout:20000,
    success:r=>resolve(r.statusCode===200&&r.tempFilePath?{ok:true,code:'OK',data:{filePath:r.tempFilePath}}:fail('HTTP_ERROR','照片暂时无法读取')),
-   fail:()=>resolve(fail('NETWORK_ERROR','照片下载失败，请检查连接'))});}
+   fail:error=>resolve(http.networkFailure(error,'照片下载失败，请检查连接'))});}
   catch(_){resolve(fail('NETWORK_ERROR','当前环境无法下载照片'));}
  });
 }
