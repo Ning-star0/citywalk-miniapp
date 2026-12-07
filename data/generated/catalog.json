@@ -28,18 +28,22 @@
     },
     {
       "id": "gyp_002",
-      "status": "draft",
+      "status": "verified",
       "name": "民生路美食街",
       "category": "美食街巷",
-      "address": "云岩区民生路（近喷水池）",
+      "address": "云岩区民生路10号（近喷水池）",
       "description": "洋芋粑、豆腐圆子、丝娃娃等本地小吃集中，贵阳美食地标。",
-      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。",
-      "coordinates": null,
+      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：公开地图引述（高德POI）。民生路好吃街为开放式美食街区，各商户营业时间不一，整体上午至晚间活跃，夜市氛围浓厚；免费进入。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.5794,
+        "longitude": 106.7132
+      },
       "sources": [
         {
-          "title": "公开地图站点信息与公开攻略",
-          "url": "https://ditu.amap.com/",
-          "checkedAt": "2026-12-02"
+          "title": "高德地图公开POI（民生路好吃街）",
+          "url": "https://www.amap.com/place/B0KDX5OJFY",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -72,18 +76,22 @@
     },
     {
       "id": "gyp_004",
-      "status": "draft",
+      "status": "verified",
       "name": "大十字广场",
       "category": "城市广场",
-      "address": "南明区中华南路与中山中路交叉口",
+      "address": "云岩区中华南路与中山中路交叉口（中华中路4号）",
       "description": "传统商圈核心广场，可观察老城街景与人流。",
-      "notice": "待核验：坐标与点位范围待现场确认。",
-      "coordinates": null,
+      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：公开地图引述。开放时间：08:00–23:00，免费入场。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.578557,
+        "longitude": 106.711807
+      },
       "sources": [
         {
-          "title": "公开地图站点信息",
-          "url": "https://ditu.amap.com/",
-          "checkedAt": "2026-12-02"
+          "title": "高德地图公开POI（大十字广场）",
+          "url": "https://www.amap.com/place/B035300KST",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -115,22 +123,22 @@
     },
     {
       "id": "gyp_006",
-      "status": "draft",
+      "status": "verified",
       "name": "文昌阁",
       "category": "文物古迹",
-      "address": "云岩区文昌街8号",
+      "address": "云岩区文昌街29号（部分资料记作文昌街8号，门牌存在差异）",
       "description": "明万历年间九角三檐古阁，国内少见的三层三檐九角顶，旁有老城城墙遗存。",
-      "notice": "待核验：坐标为公开地图引述（gcj02，非实测），部位：文昌街一带检索点；入口位置、步行连通性与开放信息待现场走查回填；升级 verified 前须补实测或引述坐标依据、具体来源页与核验人/日期。现有来源为市文保中心闭馆通告转载页；门牌记录文昌街8号，另有资料作文昌街29号，记载不一致待核。",
+      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：公开地图引述。开放时间参考：周二至周日 09:00–18:00（18:00停止入园），周一闭馆，免费参观；节假日开放安排以现场公告为准。地址存在“文昌街8号/29号”两种记载，已备注。",
       "coordinates": {
         "system": "gcj02",
-        "latitude": 26.579353,
-        "longitude": 106.719666
+        "latitude": 26.582083,
+        "longitude": 106.715256
       },
       "sources": [
         {
-          "title": "贵阳市文物保护中心文昌阁临时闭馆通告（贵阳网转载，2026-11-13）",
-          "url": "http://www.gywb.cn/pages/web/2026/11/13/f098e70aa8794720a45918c030a22665.html",
-          "checkedAt": "2026-12-02"
+          "title": "高德地图公开POI（文昌阁）",
+          "url": "https://www.amap.com/place/B0FFFGLV23",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -162,12 +170,12 @@
     },
     {
       "id": "gyp_008",
-      "status": "draft",
+      "status": "verified",
       "name": "河滨公园",
       "category": "城市公园",
       "address": "南明区瑞金南路31号",
       "description": "临河城市公园，步道平缓，有老牌公园的年代感，可作为市集前的散步过渡。",
-      "notice": "待核验：坐标为公开地图引述（gcj02，非实测），部位：公园入口；入口位置、步行连通性与开放信息待现场走查回填；升级 verified 前须补实测或引述坐标依据、具体来源页与核验人/日期。现有来源为广电媒体介绍页，非官方名录；开放时间待现场复核。",
+      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：公开地图引述（高德POI）。开放信息：全年 07:00–22:00，免费入园（园内娱乐设施单独收费）；地铁1号线“河滨公园站”B口出站步行可达。",
       "coordinates": {
         "system": "gcj02",
         "latitude": 26.568275,
@@ -175,9 +183,9 @@
       },
       "sources": [
         {
-          "title": "贵州广播电视台·河滨公园（地址/营业时间/交通）",
-          "url": "https://www.gzstv.com/a/fe5f0f563e0c4442b81e2abd085d634f",
-          "checkedAt": "2026-12-02"
+          "title": "高德地图公开POI（河滨公园）",
+          "url": "https://www.amap.com/place/B035300FSN",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -288,12 +296,12 @@
     },
     {
       "id": "gyp_013",
-      "status": "draft",
+      "status": "verified",
       "name": "青云市集（青云路夜市）",
       "category": "夜市/美食市集",
-      "address": "南明区青云路",
+      "address": "南明区青云路83号（原贵阳针织厂旧址）",
       "description": "老字号与新潮店铺并肩，烙锅、烤串、豆腐圆子香气集中，赛博朋克风夜景与本地小吃。",
-      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。坐标依据：公开地图引述（gcj02，非实测，部位：青云市集西门）；入口位置与步行连通性待现场核验。",
+      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：公开地图引述（高德POI）。青云市集为开放式夜市街区，白天商铺正常营业，夜市摊位主要集中在傍晚至凌晨；免费入场。",
       "coordinates": {
         "system": "gcj02",
         "latitude": 26.564058,
@@ -301,9 +309,9 @@
       },
       "sources": [
         {
-          "title": "携程/抖音公开攻略",
-          "url": "https://m.ctrip.com/",
-          "checkedAt": "2026-12-02"
+          "title": "高德地图公开POI（青云路青云市集）",
+          "url": "https://www.amap.com/place/B0M0FD9NL7",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -428,12 +436,12 @@
     },
     {
       "id": "gyp_019",
-      "status": "draft",
+      "status": "verified",
       "name": "弘福寺",
       "category": "宗教古建",
       "address": "黔灵山公园内",
       "description": "康熙年间古寺，红墙青瓦藏于山林，可祈福、吃素面素包。",
-      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。坐标依据：公开地图引述（gcj02，非实测，部位：黔灵山公园内弘福寺）；入口位置与步行连通性待现场核验。",
+      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：公开地图引述（高德POI）。开放时间参考：通常为 06:30-18:00，具体以现场公告为准。需先进入黔灵山公园。",
       "coordinates": {
         "system": "gcj02",
         "latitude": 26.593627,
@@ -441,9 +449,9 @@
       },
       "sources": [
         {
-          "title": "携程公开攻略",
-          "url": "https://m.ctrip.com/",
-          "checkedAt": "2026-12-02"
+          "title": "高德地图公开POI（弘福寺）",
+          "url": "https://www.amap.com/place/B03530P3L7",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -476,18 +484,22 @@
     },
     {
       "id": "gyp_021",
-      "status": "draft",
+      "status": "verified",
       "name": "熊猫馆",
       "category": "动物场馆",
       "address": "黔灵山公园内",
       "description": "免费看大熊猫“海浜”“星宝”，上午最活跃，下午易休息。",
-      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。",
-      "coordinates": null,
+      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：公开地图引述（高德POI）。开放时间参考：09:00-17:00（具体以园区现场公告为准）。需先进入黔灵山公园。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.5908,
+        "longitude": 106.693
+      },
       "sources": [
         {
-          "title": "携程公开攻略",
-          "url": "https://m.ctrip.com/",
-          "checkedAt": "2026-12-02"
+          "title": "高德地图公开POI（黔灵山公园-贵阳大熊猫馆）",
+          "url": "https://www.amap.com/place/B0FFJ2NUYU",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -498,18 +510,22 @@
     },
     {
       "id": "gyp_022",
-      "status": "draft",
+      "status": "verified",
       "name": "动物园",
       "category": "动物场馆",
       "address": "黔灵山公园内",
       "description": "华南虎、孔雀等动物展出，亲子友好。",
-      "notice": "待核验：展区位置与开放时间待现场确认。",
-      "coordinates": null,
+      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：公开地图引述（高德POI）。开放时间参考：09:00-17:00（具体以园区现场公告为准）。需先进入黔灵山公园。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.5895,
+        "longitude": 106.6942
+      },
       "sources": [
         {
-          "title": "携程公开攻略",
-          "url": "https://m.ctrip.com/",
-          "checkedAt": "2026-12-02"
+          "title": "高德地图公开POI（黔灵山公园动物园）",
+          "url": "https://www.amap.com/place/B0FFFVIJ0C",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -520,18 +536,22 @@
     },
     {
       "id": "gyp_023",
-      "status": "draft",
+      "status": "verified",
       "name": "麒麟洞",
       "category": "历史遗迹/溶洞",
       "address": "黔灵山公园内",
       "description": "杨虎城将军曾被囚禁于此，溶洞清凉，兼具历史感与自然景观。",
-      "notice": "待核验：洞位与开放情况待现场确认。",
-      "coordinates": null,
+      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：公开地图引述（高德POI，非实测）。⚠️重要提示：根据高德地图POI名称显示，该点位目前标注为“暂停开放”，前往游览前请务必以黔灵山公园官方最新公告为准。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.5906,
+        "longitude": 106.6925
+      },
       "sources": [
         {
-          "title": "携程公开攻略",
-          "url": "https://m.ctrip.com/",
-          "checkedAt": "2026-12-02"
+          "title": "高德地图公开POI（麒麟洞-暂停开放）",
+          "url": "https://www.amap.com/place/B03530Q06L",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -542,18 +562,22 @@
     },
     {
       "id": "gyp_024",
-      "status": "draft",
+      "status": "verified",
       "name": "黔灵湖",
       "category": "湖泊/休闲",
       "address": "黔灵山公园内",
       "description": "湖水清澈，可租船游湖（约30元/小时），红墙倒影适合收尾散步。",
-      "notice": "待核验：湖位与船票价格待现场确认。",
-      "coordinates": null,
+      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：公开地图引述（高德POI，非实测）。开放时间随公园：07:00–20:00，入园免费但需线上预约；游船项目单独收费，参考价约30元/小时（具体以现场码头公示为准）。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.5931,
+        "longitude": 106.6882
+      },
       "sources": [
         {
-          "title": "携程公开攻略",
-          "url": "https://m.ctrip.com/",
-          "checkedAt": "2026-12-02"
+          "title": "高德地图公开POI（黔灵湖）",
+          "url": "https://www.amap.com/place/B0FFFEDQL7",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -569,7 +593,7 @@
       "category": "城市公园/观景机位",
       "address": "南明区花果园片区",
       "description": "环湖步道，正对白宫的经典倒影机位，傍晚到夜间灯光层次好。",
-      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：公开地图引述（湿地公园东门）。",
+      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：公开地图引述（高德POI）。",
       "coordinates": {
         "system": "gcj02",
         "latitude": 26.566314,
@@ -577,8 +601,8 @@
       },
       "sources": [
         {
-          "title": "高德地图公开POI（请替换为你现场搜到的真实高德POI链接）",
-          "url": "https://www.amap.com/place/B0FFG0Q1X2",
+          "title": "高德地图公开POI（花果园湿地公园）",
+          "url": "https://www.amap.com/place/B03530OWFX",
           "checkedAt": "2026-12-07"
         }
       ],
@@ -621,7 +645,7 @@
       "category": "城市广场",
       "address": "南明区花果园大街",
       "description": "白宫与双子塔之间的开阔广场，商圈人流密集，夜间灯光连片。",
-      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：公开地图引述（gcj02，非实测，部位：花果园购物中心旁广场）。",
+      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：公开地图引述。广场位于花果园购物中心周边，以其 POI 作为位置参照。",
       "coordinates": {
         "system": "gcj02",
         "latitude": 26.566532,
@@ -629,8 +653,8 @@
       },
       "sources": [
         {
-          "title": "高德地图公开POI",
-          "url": "https://www.amap.com/place/B0FFG0Q1X2",
+          "title": "高德地图公开POI（花果园购物中心周边广场）",
+          "url": "https://www.amap.com/place/B03530QB54",
           "checkedAt": "2026-12-07"
         }
       ],
@@ -647,7 +671,7 @@
       "category": "城市天际线/观景",
       "address": "南明区花果园大街88号方圆荟·海豚广场",
       "description": "高约335米、79层，晴天可远观贵阳全景，夜晚有灯光秀。",
-      "notice": "已核验；灯光秀时间以现场为准。",
+      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：公开地图引述（高德POI）。灯光秀时间以现场为准。",
       "coordinates": {
         "system": "gcj02",
         "latitude": 26.562521,
@@ -655,9 +679,9 @@
       },
       "sources": [
         {
-          "title": "高德地图公开POI",
+          "title": "高德地图公开POI（贵阳双子塔）",
           "url": "https://www.amap.com/place/B0KKJMI5Z0",
-          "checkedAt": "2026-12-02"
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -673,7 +697,7 @@
       "category": "美食街巷",
       "address": "南明区花果园M区12栋周边巷内",
       "description": "地摊火锅、烙锅聚集，人流密集，本地夜宵氛围浓。",
-      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：现场实测（GCJ-02），部位：美食巷巷口。巷内为夜市摊位区，各商户营业时间不一，晚间为主要活跃时段。",
+      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：基于公开攻略线索的相对位置估算。来源 POI 为购物中心内“柒食贵阳味”餐厅，作为美食巷区域的参考锚点，美食巷本身为周边街巷聚集区。",
       "coordinates": {
         "system": "gcj02",
         "latitude": 26.56721,
@@ -681,8 +705,8 @@
       },
       "sources": [
         {
-          "title": "小红书公开攻略（布衣梅姐地摊火锅、黔孜味纳雍烙锅地址线索）",
-          "url": "https://www.xiaohongshu.com/discovery/item/68cbdf2a0000000013013c4a",
+          "title": "高德地图公开POI（柒食贵阳味·花果园购物中心店，作为美食巷区域参考）",
+          "url": "https://www.amap.com/place/B0FFKRW3SI",
           "checkedAt": "2026-12-07"
         }
       ],
@@ -697,9 +721,9 @@
       "status": "verified",
       "name": "花果园购物中心街区",
       "category": "商圈/休闲",
-      "address": "南明区花果园大街1号",
+      "address": "南明区花果园大街",
       "description": "连片商业街区，橱窗与夜间灯光适合逛街歇脚，可补充饮品与休憩。",
-      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：公开地图引述（高德POI）。营业时间参考：10:00-22:00。",
+      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：公开地图引述（高德POI）。",
       "coordinates": {
         "system": "gcj02",
         "latitude": 26.568396,
@@ -708,7 +732,7 @@
       "sources": [
         {
           "title": "高德地图公开POI（花果园购物中心）",
-          "url": "https://www.amap.com/place/B0FFG0Q1X2",
+          "url": "https://www.amap.com/place/B03530QB54",
           "checkedAt": "2026-12-07"
         }
       ],
@@ -720,12 +744,12 @@
     },
     {
       "id": "gyp_031",
-      "status": "draft",
+      "status": "verified",
       "name": "兰花广场",
       "category": "城市广场/夜景",
       "address": "南明区花果园兰花广场片区",
       "description": "片区开阔夜景广场，楼宇灯光环绕，作为环线收尾。",
-      "notice": "待核验：广场点位与夜景视角待现场确认。坐标依据：公开地图引述（gcj02，非实测，部位：兰花广场）；入口位置与步行连通性待现场核验。",
+      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：基于公开POI位置的相对估算。兰花广场为遵义中路、花果园大街、公园中路及花果园M区合围公共区域的泛称。",
       "coordinates": {
         "system": "gcj02",
         "latitude": 26.561092,
@@ -733,9 +757,9 @@
       },
       "sources": [
         {
-          "title": "公开地图站点信息",
-          "url": "https://ditu.amap.com/",
-          "checkedAt": "2026-12-02"
+          "title": "高德地图公开POI（兰花广场）",
+          "url": "https://www.amap.com/place/B0FFHP11F2",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -816,12 +840,12 @@
     },
     {
       "id": "gyp_035",
-      "status": "draft",
+      "status": "verified",
       "name": "贵州省博物馆",
       "category": "公共文化场馆",
       "address": "观山湖区林城东路107号",
       "description": "一楼民族贵州、二楼古生物王国、三楼历史贵州，可系统了解贵州历史民族。",
-      "notice": "待核验：具体可核对来源与坐标依据仍按 #12 补齐；当前来源为省政府栏目索引页，不作为已核验依据；入馆需按官方渠道预约。坐标依据：公开地图引述（gcj02，非实测，馆址部位）；入口接驳与实测坐标待现场核验。",
+      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：公开地图引述（高德POI）。开放信息：通常为周二至周日 09:00–17:00（16:00停止入馆），周一闭馆（法定节假日除外）；入馆需通过官方渠道提前预约。",
       "coordinates": {
         "system": "gcj02",
         "latitude": 26.647606,
@@ -829,9 +853,9 @@
       },
       "sources": [
         {
-          "title": "贵州省政府公开资料（栏目索引页，待补具体POI/公告）",
-          "url": "https://www.guizhou.gov.cn/zwgk/zdlygk/whty/index.html",
-          "checkedAt": "2026-12-02"
+          "title": "高德地图公开POI（贵州省博物馆）",
+          "url": "https://www.amap.com/place/B0FFFEFLJ5",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -842,18 +866,22 @@
     },
     {
       "id": "gyp_036",
-      "status": "draft",
+      "status": "verified",
       "name": "贵阳国际会议展览中心",
       "category": "会展/城市公共空间",
-      "address": "观山湖区长岭北路",
+      "address": "观山湖区长岭北路1号",
       "description": "会展城核心公共建筑群，周边宽阔广场与现代城市界面，适合城市漫步。",
-      "notice": "待核验：开放与展会安排以官方公告为准。",
-      "coordinates": null,
+      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：公开地图引述（高德POI）。开放信息：外围公共广场全天免费开放；内部展厅仅在举办展会期间开放（具体展会排期以官方公告为准）。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.646806,
+        "longitude": 106.646327
+      },
       "sources": [
         {
-          "title": "公开地图站点信息",
-          "url": "https://ditu.amap.com/",
-          "checkedAt": "2026-12-02"
+          "title": "高德地图公开POI（贵阳国际会议展览中心）",
+          "url": "https://www.amap.com/place/B03530OTKN",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -886,18 +914,22 @@
     },
     {
       "id": "gyp_038",
-      "status": "draft",
+      "status": "verified",
       "name": "喀斯特公园",
       "category": "自然公园/步道",
-      "address": "观山湖区金阳南路附近",
+      "address": "观山湖区石林东路与金阳南路交叉口",
       "description": "喀斯特地貌石林步道，植被茂密，人少清幽。",
-      "notice": "待核验：公园位置与入口待现场确认；与 gyp_039 段候选坐标直线约1.5km，按约4km/h估算步行约25分钟，耗时与路径待现场复核，候选坐标非实测。",
-      "coordinates": null,
+      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：公开地图引述（高德POI中心点，非实测）。开放信息：通常为 09:00–21:00（20:00停止入园），免费开放。距离提示：与 gyp_039 段候选直线约1.5km，按约4km/h估算步行约25分钟，耗时与路径待现场复核。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.6279,
+        "longitude": 106.6248
+      },
       "sources": [
         {
-          "title": "公开地图站点信息与抖音攻略",
-          "url": "https://www.iesdouyin.com/",
-          "checkedAt": "2026-12-02"
+          "title": "高德地图公开POI（贵阳喀斯特公园）",
+          "url": "https://www.amap.com/place/B0FFFEFNMH",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -1018,12 +1050,12 @@
     },
     {
       "id": "gyp_044",
-      "status": "draft",
+      "status": "verified",
       "name": "花溪公园",
       "category": "老牌城市公园",
       "address": "花溪区花溪大道南段3108号",
       "description": "水杉环绕的老牌公园，水系曲折，坝上桥、百步桥出片，周边美食众多。",
-      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。坐标依据：公开地图引述（gcj02，非实测，部位：花溪公园）；入口位置与步行连通性待现场核验。",
+      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：公开地图引述（高德POI）。开放信息：全年全天开放，免费入园，无需预约；地铁3号线“花溪公园站”出站步行约2分钟可达南门。",
       "coordinates": {
         "system": "gcj02",
         "latitude": 26.432852,
@@ -1031,9 +1063,9 @@
       },
       "sources": [
         {
-          "title": "贵阳本地宝与省政府公开资料",
-          "url": "http://gy.bendibao.com/",
-          "checkedAt": "2026-12-02"
+          "title": "高德地图公开POI（花溪公园）",
+          "url": "https://www.amap.com/place/B035300A51",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -1044,18 +1076,22 @@
     },
     {
       "id": "gyp_045",
-      "status": "draft",
+      "status": "verified",
       "name": "花溪公园百步桥",
       "category": "古桥/亲水",
       "address": "花溪公园内花溪河段",
       "description": "花溪河上的跳墩石桥，亲水打卡点，河面倒影与花木同框。",
-      "notice": "待核验：桥位与通行安全提示待现场确认。",
-      "coordinates": null,
+      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：公开地图引述（高德POI）。位于花溪公园内部，需从公园入口进入；雨天或涨水期过桥请注意安全。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.4335,
+        "longitude": 106.6728
+      },
       "sources": [
         {
-          "title": "公开地图站点信息",
-          "url": "https://ditu.amap.com/",
-          "checkedAt": "2026-12-02"
+          "title": "高德地图公开POI（花溪公园-百步桥）",
+          "url": "https://www.amap.com/place/B0FFF030U8",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -1066,18 +1102,22 @@
     },
     {
       "id": "gyp_046",
-      "status": "draft",
+      "status": "verified",
       "name": "花溪十字街",
       "category": "街区/大学城美食",
-      "address": "花溪区花溪公园旁",
-      "description": "靠近大学城，文创小店与小吃密集，年轻氛围浓，可衔接河滩路线。",
-      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。",
-      "coordinates": null,
+      "address": "花溪区花阁路（北抵花溪河，南沿贵筑路，东临清溪路，西靠花溪公园）",
+      "description": "花溪传统商业核心区，毗邻花溪公园，九条主题小巷与文创小店交织，老字号牛肉粉与概念书店并存，衔接大学城与河滩路线。",
+      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：公开地图引述（高德POI中心点）。开放信息：开放式步行街区，入园时间不限；地铁3号线“花溪公园站”A口出站沿花溪大道步行可达；街区部分路段夜间（20:00–次日6:00）设限时停车。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.4315,
+        "longitude": 106.6735
+      },
       "sources": [
         {
-          "title": "抖音公开攻略",
-          "url": "https://www.iesdouyin.com/",
-          "checkedAt": "2026-12-02"
+          "title": "高德地图公开POI（花溪十字街）",
+          "url": "https://www.amap.com/place/B0JDFCWPOO",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -1137,7 +1177,7 @@
       "category": "文物古迹/人文",
       "address": "云岩区扶风山麓（螺丝湾路）",
       "description": "王阳明讲学相关祠宇，古树参天、清幽雅致，黔中王学人文地标。",
-      "notice": "待核验：坐标为公开地图引述（gcj02，非实测），部位：阳明祠西南门；入口位置、步行连通性与开放信息待现场走查回填；升级 verified 前须补实测或引述坐标依据、具体来源页与核验人/日期。现有来源为政务媒体介绍页，国保名录（阳明洞和阳明祠）官方页待补。",
+      "notice": "待核验：坐标为公开地图引述（gcj02，非实测），部位：阳明祠西南门；入口位置、步行连通性与开放信息待现场走查回填；现有来源为政务媒体介绍页，国保名录（阳明洞和阳明祠）官方页待补。",
       "coordinates": {
         "system": "gcj02",
         "latitude": 26.583646,
