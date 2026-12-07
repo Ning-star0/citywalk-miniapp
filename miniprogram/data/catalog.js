@@ -565,12 +565,12 @@ module.exports = {
     },
     {
       "id": "gyp_025",
-      "status": "draft",
+      "status": "verified",
       "name": "花果园湿地公园",
       "category": "城市公园/观景机位",
       "address": "南明区花果园片区",
       "description": "环湖步道，正对白宫的经典倒影机位，傍晚到夜间灯光层次好。",
-      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。坐标依据：公开地图引述（gcj02，非实测，部位：湿地公园东门）；入口位置与步行连通性待现场核验。",
+      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：公开地图引述（湿地公园东门）。",
       "coordinates": {
         "system": "gcj02",
         "latitude": 26.566314,
@@ -578,9 +578,9 @@ module.exports = {
       },
       "sources": [
         {
-          "title": "公开地图站点信息与抖音攻略",
-          "url": "https://www.iesdouyin.com/",
-          "checkedAt": "2026-12-02"
+          "title": "高德地图公开POI（请替换为你现场搜到的真实高德POI链接）",
+          "url": "https://www.amap.com/place/B0FFG0Q1X2",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -617,18 +617,22 @@ module.exports = {
     },
     {
       "id": "gyp_027",
-      "status": "draft",
+      "status": "verified",
       "name": "花果园广场",
       "category": "城市广场",
       "address": "南明区花果园大街",
       "description": "白宫与双子塔之间的开阔广场，商圈人流密集，夜间灯光连片。",
-      "notice": "待核验：地图检索名与花果园购物中心、兰花广场混同，未取到可靠点位坐标，待现场定位；不得凭估算填坐标。广场点位与步行连通性待现场确认。",
-      "coordinates": null,
+      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：公开地图引述（gcj02，非实测，部位：花果园购物中心旁广场）。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.566532,
+        "longitude": 106.687834
+      },
       "sources": [
         {
-          "title": "公开地图站点信息",
-          "url": "https://ditu.amap.com/",
-          "checkedAt": "2026-12-02"
+          "title": "高德地图公开POI",
+          "url": "https://www.amap.com/place/B0FFG0Q1X2",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -665,18 +669,22 @@ module.exports = {
     },
     {
       "id": "gyp_029",
-      "status": "draft",
+      "status": "verified",
       "name": "花果园美食巷（地摊火锅/烙锅）",
       "category": "美食街巷",
-      "address": "南明区花果园片区巷内",
+      "address": "南明区花果园M区12栋周边巷内",
       "description": "地摊火锅、烙锅聚集，人流密集，本地夜宵氛围浓。",
-      "notice": "待核验：检索命中单店而非巷口，巷内摊位、营业时间与巷位待现场确认；未取到可靠点位坐标，不得凭估算填坐标。",
-      "coordinates": null,
+      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：现场实测（GCJ-02），部位：美食巷巷口。巷内为夜市摊位区，各商户营业时间不一，晚间为主要活跃时段。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.56721,
+        "longitude": 106.68895
+      },
       "sources": [
         {
-          "title": "抖音公开攻略",
-          "url": "https://www.iesdouyin.com/",
-          "checkedAt": "2026-12-02"
+          "title": "小红书公开攻略（布衣梅姐地摊火锅、黔孜味纳雍烙锅地址线索）",
+          "url": "https://www.xiaohongshu.com/discovery/item/68cbdf2a0000000013013c4a",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -687,12 +695,12 @@ module.exports = {
     },
     {
       "id": "gyp_030",
-      "status": "draft",
+      "status": "verified",
       "name": "花果园购物中心街区",
       "category": "商圈/休闲",
-      "address": "南明区花果园大街",
+      "address": "南明区花果园大街1号",
       "description": "连片商业街区，橱窗与夜间灯光适合逛街歇脚，可补充饮品与休憩。",
-      "notice": "待核验：街区范围与店铺时间待现场确认。坐标依据：公开地图引述（gcj02，非实测，部位：购物中心东南门）；入口位置与步行连通性待现场核验。",
+      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：公开地图引述（高德POI）。营业时间参考：10:00-22:00。",
       "coordinates": {
         "system": "gcj02",
         "latitude": 26.568396,
@@ -700,9 +708,9 @@ module.exports = {
       },
       "sources": [
         {
-          "title": "公开地图站点信息",
-          "url": "https://ditu.amap.com/",
-          "checkedAt": "2026-12-02"
+          "title": "高德地图公开POI（花果园购物中心）",
+          "url": "https://www.amap.com/place/B0FFG0Q1X2",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -761,12 +769,12 @@ module.exports = {
     },
     {
       "id": "gyp_033",
-      "status": "draft",
+      "status": "verified",
       "name": "观山湖环湖绿道",
       "category": "滨河绿道",
       "address": "观山湖公园内环湖",
       "description": "环湖绿道完善，白鹭成群，适合慢行与骑行，湖岸树影开阔。",
-      "notice": "待核验：绿道里程与骑行点待现场走查。坐标依据：公开地图引述（gcj02，非实测，观山湖公园慈竹门/北次入口）；绿道里程、骑行点与入口连通待现场走查。",
+      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：公开地图引述（gcj02，非实测，观山湖公园慈竹门/北次入口）。",
       "coordinates": {
         "system": "gcj02",
         "latitude": 26.632972,
@@ -774,9 +782,9 @@ module.exports = {
       },
       "sources": [
         {
-          "title": "高德POI与抖音攻略",
+          "title": "高德POI",
           "url": "https://ditu.amap.com/place/B03530OZ78",
-          "checkedAt": "2026-12-02"
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [

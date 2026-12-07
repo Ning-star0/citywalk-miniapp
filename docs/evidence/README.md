@@ -7,7 +7,9 @@
 |任务|提交/PR|验证环境|操作步骤|截图或录屏|结果|审核人|
 |---|---|---|---|---|---|---|
 |F01 自动化检查（本机）|本地分支，未提 PR|Windows，Node 20 系 / Python3|`node --test tests/*.test.cjs`；`python3 scripts/validate_order.py`；`python3 scripts/validate_contract.py`；`python3 -m unittest discover -s tests -p "test_*.py"`|命令行输出（无截图）|Node 20/20 通过；顺序与契约自检通过；Python 18/18 通过（xmllint 缺失时已回退 lxml 按同一份 XSD 校验）|待 A/F 复核|
-|B 数据集交付|PR #7（接 issue #12）|Windows，Node 20 系 / Python3|重生成 XML/catalog.json/catalog.js 与 5 份 CSV、汇总 XLSX；跑两个 validate 脚本与 Node 测试|命令行输出（无截图）|8 路线 / 59 点位 / 51 路段；verified 5 / draft 54；@Chen-322 以 A 角色批准数据集交付；gyp_035、gyp_059 来源与坐标依据按 #12 待补齐，未验证项不视为完成|待 A/F 复核|
-|首页/筛选/推荐分块流|PR #9（F1.1/F1.2/F1.4/F2.1/F2.2）|—|owner 评审 3 条线程；@Chen-322 A 角色业务验收|GitHub 评审记录（邮件转述 + 评论 7457631745）|A 批准页面与逻辑层交付；三条线程已在 commit `8203317` 修复并 resolve：① 定位改按钮手动触发；② 检索索引补点位名并补一致性回归；③ 未定位改「片区探索」。PR9 工作树 Node 30/30 通过；地图实现与真机验证不在该 PR 范围|待 owner 复核|
+|B 数据集交付|PR #7（接 #12；数据分支 099266c 已于 2026-12-07 强推，PR 头已更新）|Windows，Node 20 系 / Python3|重生成 XML/catalog.json/catalog.js 与 5 份 CSV、汇总 XLSX；跑两个 validate 脚本与 Node 测试|命令行输出（无截图）|8 路线 / 59 点位 / 51 路段；verified 5 / draft 54（PR 正文已于 2026-12-07 同步为 5/54）；099266c 数据修正获 owner 确认，`npm run check` 41 项通过、CI #58 成功；@Chen-322 21:27 重新批准数据方向，但 owner 21:39 对混入的 9736063 业务提交提出两条 P1 并 CHANGES_REQUESTED，业务提交已拆至 `draft/checkins-update-b`，数据分支 099266c 已强推、PR #7 头由 9736063 更新为 099266c|待 owner 复审新 head / 待 A/F 平台验证|
+|首页/筛选/推荐分块流|PR #9（F1.1/F1.2/F1.4/F2.1/F2.2，头提交 `78d85216`）|独立工作区 + CI #63|owner 评审 5 条线程（首轮 3 + 复审 2）后 APPROVED；@Chen-322 A 角色业务验收|GitHub 评审记录（评论 7457631745、review 6211062674 + CI #63）|A 21:36 重新批准；owner 21:55 复审通过本 PR 代码交付：首轮三条在 `8203317` 修复 resolve，复审两条 P2 在 `465d29e` 修复，`78d8521` 补 xmllint→lxml 回退；20 Python + 33 Node = 53 项通过，92 个查询与 `catalog.list` 差异 0；批准范围不含地图/真机验收，合并须保留 E 联调增量|owner 已复审通过 / 待 A/F 平台验证|
+
+|微信账号与域名配置|Issue #10 评论 7471493891；E #17 `b273a34`；联调 #18 `f0c796b`|微信公众平台后台 + 联调分支 `preview/e-pr7-pr9`|管理员扫码核对 request / uploadFile / downloadFile 三项域名；导入联调分支|后台配置截图/记录（由 F 归档）|AppID `wx768aee6d63f8f3f8`，三类合法域名均保存 `https://me.aurorastar.cn`；配置完成不等于真机通过|待 F 确认成员权限/功能隐私声明并真机复测|
 
 不要为了满足“7份纪要”“15页PPT”而虚构过程或成果。

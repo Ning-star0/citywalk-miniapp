@@ -8,7 +8,7 @@ XML驱动的轻量级Citywalk微信小程序，v0.3团队填充框架。先读[S
 - 统一数据服务、运行时校验、ID索引、返回副本及替换接口。
 - 可复用路线卡片、样式变量。
 - 参照表格的39项功能映射、可选XML扩展、独立片区/商圈筛选和排序服务；部分页面尚未接入。
-- 照片与地图后续服务的边界见server/README.md；未部署该后端。
+- 照片与地图后续服务的边界见server/README.md；E 联调版已接入 `https://me.aurorastar.cn/citywalk/api/v1`，本数据分支未包含该业务实现。
 - 地图、打卡、更新的稳定接口与诚实stub。
 - A～F六角色任务卡、18项待认领任务、PR模板和CI。
 
@@ -25,7 +25,7 @@ npm run data:release
 ```
 最后一个命令在当前draft数据下应失败，这是发布门禁，不是故障。
 Node.js 20+、Python 3.9+（xmllint 可选，缺失时回退 lxml 校验；无第三方npm依赖）。
-默认随包数据，服务器数据地址为空，未部署新服务或改动已有诗词项目。
+本数据分支默认随包数据；E 联调版已配置公开 AppID `wx768aee6d63f8f3f8` 与三类合法域名，服务器地址 `https://me.aurorastar.cn/citywalk/api/v1`。配置完成不等于平台/真机验收通过。
 
 ## 文档
 - [架构与模块边界](docs/architecture.md)
