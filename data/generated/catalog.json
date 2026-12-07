@@ -588,12 +588,12 @@
     },
     {
       "id": "gyp_025",
-      "status": "verified",
+      "status": "draft",
       "name": "花果园湿地公园",
       "category": "城市公园/观景机位",
       "address": "南明区花果园片区",
       "description": "环湖步道，正对白宫的经典倒影机位，傍晚到夜间灯光层次好。",
-      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：公开地图引述（高德POI）。",
+      "notice": "待核验：已补充高德具体 POI 来源与引述坐标，但缺现场人工核验记录（GPS/照片），暂保持 draft。",
       "coordinates": {
         "system": "gcj02",
         "latitude": 26.566314,
@@ -640,12 +640,12 @@
     },
     {
       "id": "gyp_027",
-      "status": "verified",
+      "status": "draft",
       "name": "花果园广场",
       "category": "城市广场",
       "address": "南明区花果园大街",
       "description": "白宫与双子塔之间的开阔广场，商圈人流密集，夜间灯光连片。",
-      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：公开地图引述。广场位于花果园购物中心周边，以其 POI 作为位置参照。",
+      "notice": "待核验：广场无独立 POI，仅以购物中心 POI 作为锚点，缺现场实测与确认，保持 draft。",
       "coordinates": {
         "system": "gcj02",
         "latitude": 26.566532,
@@ -653,7 +653,7 @@
       },
       "sources": [
         {
-          "title": "高德地图公开POI（花果园购物中心周边广场）",
+          "title": "高德地图公开POI（花果园购物中心周边）",
           "url": "https://www.amap.com/place/B03530QB54",
           "checkedAt": "2026-12-07"
         }
@@ -692,12 +692,12 @@
     },
     {
       "id": "gyp_029",
-      "status": "verified",
+      "status": "draft",
       "name": "花果园美食巷（地摊火锅/烙锅）",
       "category": "美食街巷",
       "address": "南明区花果园M区12栋周边巷内",
       "description": "地摊火锅、烙锅聚集，人流密集，本地夜宵氛围浓。",
-      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：基于公开攻略线索的相对位置估算。来源 POI 为购物中心内“柒食贵阳味”餐厅，作为美食巷区域的参考锚点，美食巷本身为周边街巷聚集区。",
+      "notice": "待核验：坐标为基于公开攻略的相对位置估算，缺现场核验，按规则必须保持 draft。",
       "coordinates": {
         "system": "gcj02",
         "latitude": 26.56721,
@@ -705,7 +705,7 @@
       },
       "sources": [
         {
-          "title": "高德地图公开POI（柒食贵阳味·花果园购物中心店，作为美食巷区域参考）",
+          "title": "高德地图公开POI（柒食贵阳味，作为区域参考）",
           "url": "https://www.amap.com/place/B0FFKRW3SI",
           "checkedAt": "2026-12-07"
         }
@@ -718,12 +718,12 @@
     },
     {
       "id": "gyp_030",
-      "status": "verified",
+      "status": "draft",
       "name": "花果园购物中心街区",
       "category": "商圈/休闲",
       "address": "南明区花果园大街",
       "description": "连片商业街区，橱窗与夜间灯光适合逛街歇脚，可补充饮品与休憩。",
-      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：公开地图引述（高德POI）。",
+      "notice": "待核验：仅有公开地图 POI 引述，无现场人工核验记录，保持 draft。",
       "coordinates": {
         "system": "gcj02",
         "latitude": 26.568396,
@@ -792,12 +792,12 @@
     },
     {
       "id": "gyp_033",
-      "status": "verified",
+      "status": "draft",
       "name": "观山湖环湖绿道",
       "category": "滨河绿道",
       "address": "观山湖公园内环湖",
       "description": "环湖绿道完善，白鹭成群，适合慢行与骑行，湖岸树影开阔。",
-      "notice": "已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：公开地图引述（gcj02，非实测，观山湖公园慈竹门/北次入口）。",
+      "notice": "待核验：坐标为公开地图引述，缺现场人工实测与步道连通性确认，保持 draft。",
       "coordinates": {
         "system": "gcj02",
         "latitude": 26.632972,
@@ -806,7 +806,7 @@
       "sources": [
         {
           "title": "高德POI",
-          "url": "https://ditu.amap.com/place/B03530OZ78",
+          "url": "https://www.amap.com/place/B03530OZ78",
           "checkedAt": "2026-12-07"
         }
       ],
