@@ -93,7 +93,7 @@ area不回退到旧district；businessDistrict缺省时回退旧district。theme
 sortBy支持distance/duration/difficulty升序；缺难度置末，平局按ID，未指定保持源顺序。数据替换仍先完整校验。
 
 ## 地图待补与已有在线能力
-C补地图接口：locate()、allPointsView()、planWalking({routeId})、searchNearby({keyword,location})，异步能力均返回Promise<Result>。
+C的最低交付为routeView对应的路线点位与顺序标记。locate()、allPointsView()、planWalking({routeId})、searchNearby({keyword,location})列为后续选做，异步能力仍应返回Promise<Result>。
 照片和更新已有真实HTTP实现，见../server/README.md；地图转接仍待C交付。照片文件和用户记录不写入catalog/XML。
 features/photos：upload({routeId,pointId})、download(photoId)、remove(photoId)、drainGarbage()均返回Promise<Result>。upload负责选图→设备授权→multipart→保存打卡引用，失败尝试回收服务器文件；download返回临时filePath。删除队列失败保留任务，返回打卡页后继续重试。
 features/share-card：model(routeId)→Result，generate(routeId,page)→Promise<Result>（data.filePath为PNG），save(filePath)→Promise<Result>。必须至少有一个有效单点打卡；只显示实际进度，草案标识保留；微信转发路线路径与PNG图片分享分别处理。
@@ -108,3 +108,5 @@ features/share-card：model(routeId)→Result，generate(routeId,page)→Promise
 
 ## 网络失败诊断
 services/http.networkFailure(error)统一处理wx.request/uploadFile/downloadFile回调：url not in domain list为DOMAIN_NOT_ALLOWED、timeout为TIMEOUT，其他为NETWORK_ERROR。页面仅显示安全message，不回传设备凭证或底层请求对象。新增提示不能代替AppID管理员配置合法域名或F真机复测。
+
+本轮地图/数据验收不要求实地考察；具体线上资料复核口径见requirements.md。此范围调整不擅改既有DTO、status或缓存契约。
