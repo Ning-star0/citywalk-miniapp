@@ -292,13 +292,13 @@
       <sources><source url="https://www.amap.com/place/B03530QB54" checkedAt="2026-12-07">高德地图公开POI（花果园购物中心）</source></sources>
       <photoTags><tag>商业街区橱窗</tag><tag>夜间街景</tag><tag>茶饮歇脚点</tag></photoTags>
     </point>
-      <point id="gyp_031" status="verified">
+          <point id="gyp_031" status="draft">
       <name>兰花广场</name>
       <category>城市广场/夜景</category>
       <address>南明区花果园兰花广场片区</address>
       <description>片区开阔夜景广场，楼宇灯光环绕，作为环线收尾。</description>
       <coordinates system="gcj02"><latitude>26.561092</latitude><longitude>106.682795</longitude></coordinates>
-      <notice>已核验（核验人：dist-hex，日期：2026-12-07）；坐标依据：基于公开POI位置的相对估算。兰花广场为遵义中路、花果园大街、公园中路及花果园M区合围公共区域的泛称。</notice>
+      <notice>待核验：坐标为基于公开 POI 位置的相对估算，且兰花广场为多条道路合围公共区域的泛称、无独立 POI，缺现场人工核验记录，与 gyp_027/029 同类，保持 draft。</notice>
       <sources><source url="https://www.amap.com/place/B0FFHP11F2" checkedAt="2026-12-07">高德地图公开POI（兰花广场）</source></sources>
       <photoTags><tag>夜景广场</tag><tag>楼宇灯光</tag><tag>环线收尾视角</tag></photoTags>
     </point>
