@@ -182,6 +182,20 @@ test('routesByMetro不生成站点坐标，地铁站不是地图点位',()=>{
   });
 });
 
+test('路线不存在时页面不访问view.center，WXML有空状态分支',()=>{
+  const fs=require('node:fs'),path=require('node:path');
+  const wxml=fs.readFileSync(path.join(__dirname,'../miniprogram/pages/map/map.wxml'),'utf8');
+  // view为null时直接取view.center会抛错，条件里必须先判view。
+  assert.ok(!/wx:if="\{\{view\.center/.test(wxml),'wx:if必须先判view再取center');
+  assert.ok(/wx:elif="\{\{!view\}\}"/.test(wxml),'缺少路线不存在的空状态分支');
+});
+
+test('路线有点位但全部不可落图时，页面说明点位数量而非只显示占位',()=>{
+  const fs=require('node:fs'),path=require('node:path');
+  const wxml=fs.readFileSync(path.join(__dirname,'../miniprogram/pages/map/map.wxml'),'utf8');
+  assert.ok(/wx:elif="\{\{stops\.length\}\}"/.test(wxml),'缺少有点位但不可落图的说明分支');
+});
+
 test('地图页WXML事件均有对应处理函数',()=>{
   const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
   const {createRequire}=require('node:module');
