@@ -1,3 +1,4 @@
+const {withMotion}=require('../../services/motion');
 // E统筹业务、组件与公共服务；D只交设计；C只负责地图。
 // 首页 = 片区 Tab 入口 + 推荐分块流（离我最近 / 老城必逛 / 夜景美食）。
 const repo = require('../../services/catalog'), config = require('../../config'), discover = require('../../services/discover');
@@ -10,7 +11,7 @@ const favorites = require('../../services/favorites'), { cards } = require('../.
 const cancel = id => { if (id && typeof clearTimeout === 'function') clearTimeout(id); };
 const delay = (fn, ms) => (typeof setTimeout === 'function' ? setTimeout(fn, ms) : (fn(), 0));
 
-Page({
+Page(withMotion({
   data: {
     city: '', version: '', routeCount: 0, pointCount: 0,
     keyword: '', area: ALL, areas: [], activeTabId: 'tab-0',
@@ -124,4 +125,4 @@ Page({
     getApp().globalData.pendingFilter = { reset: true, area: this.data.area, keyword: this.data.keyword };
     wx.switchTab({ url: '/pages/routes/routes' });
   }
-});
+}));

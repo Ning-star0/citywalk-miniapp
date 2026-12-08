@@ -1,7 +1,8 @@
+const {withMotion}=require('../../services/motion');
 const {viewportPoints}=require('../../services/map-viewport');
 const { noticeOf } = require('../../services/route-presentation');
 const maps = require('../../services/map'), repo = require('../../services/catalog'), config = require('../../config');
-Page({
+Page(withMotion({
   data: { mapIncludePoints: [], view: null, stops: [], selected: null, message: '', routes: [], routeIndex: 0, start: null, end: null, scale: 14, navBusy: false, guideOpen: false, mapFailed: false, orderLine: [], metros: [], station: '', metroRoutes: null, includeDrafts: config.includeDrafts },
   onLoad(options = {}) {
     const routes = [{ id: '', name: '全部城市点位' }, ...repo.list({ includeDrafts: config.includeDrafts }).map(({ id, name }) => ({ id, name }))];
@@ -63,4 +64,4 @@ Page({
     finally { this.setData({navBusy:false}); }
 
   }
-});
+}));

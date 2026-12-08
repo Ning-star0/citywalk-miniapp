@@ -1,4 +1,4 @@
-<view class="detail" wx:if="{{route}}">
+<view class="{{motionClass}} detail" wx:if="{{route}}">
  <view class="detail-cover" wx:if="{{cover && !coverFailed}}"><image src="{{cover}}" mode="aspectFill" binderror="coverError"/><view class="detail-cover__shade"></view></view>
  <view class="detail-body">
  <view class="detail-intro"><view class="row"><view class="kicker">{{areaText}}</view><text class="tag {{route.status==='draft'?'draft':''}}">{{route.status==='draft'?'资料整理中':'线上资料已核对'}}</text></view><view class="title">{{route.name}}</view><view class="muted">{{route.summary}}</view><view class="metrics"><view><text class="metrics__value">{{route.distanceKm}}</text><text>公里 · 估算</text></view><view><text class="metrics__value">{{route.totalMinutes}}</text><text>分钟 · 含停留</text></view><view><text class="metrics__value">{{route.stops.length}}</text><text>沿途点位</text></view></view></view>
@@ -10,6 +10,6 @@
  <view class="sources" wx:if="{{route.sources.length}}"><view class="source-heading">路线资料来源</view><view class="source" wx:for="{{route.sources}}" wx:key="url"><view>{{item.title}} · {{item.checkedAt}}</view><text selectable>{{item.url}}</text></view></view>
  <view class="muted message" aria-live="polite">{{message}}</view>
  </view>
- <view class="detail-dock"><button class="dock-icon" bindtap="favorite" aria-label="{{saved?'取消收藏':'收藏路线'}}"><image src="/assets/icons/bookmark{{saved?'-active':''}}.png"/><text>{{saved?'已收藏':'收藏'}}</text></button><button class="dock-icon" open-type="share"><image src="/assets/icons/arrow-active.png"/><text>分享</text></button><button class="button secondary" bindtap="checkin">记录旅程</button><button class="button" bindtap="map">打开地图 ↗</button></view>
-</view><view class="page empty" wx:else><view class="empty-title">这条路线暂不可用</view>可能已经下架，其他风景也值得一看。<button class="button" bindtap="routes">返回路线库</button></view>
+ <view class="detail-dock"><button hover-class="motion-press" hover-stay-time="80" class="dock-icon" bindtap="favorite" aria-label="{{saved?'取消收藏':'收藏路线'}}"><image src="/assets/icons/bookmark{{saved?'-active':''}}.png"/><text>{{saved?'已收藏':'收藏'}}</text></button><button hover-class="motion-press" hover-stay-time="80" class="dock-icon" open-type="share"><image src="/assets/icons/arrow-active.png"/><text>分享</text></button><button hover-class="motion-press" hover-stay-time="80" class="button secondary" bindtap="checkin">记录旅程</button><button hover-class="motion-press" hover-stay-time="80" class="button" bindtap="map">打开地图 ↗</button></view>
+</view><view class="page empty" wx:else><view class="empty-title">这条路线暂不可用</view>可能已经下架，其他风景也值得一看。<button hover-class="motion-press" hover-stay-time="80" class="button" bindtap="routes">返回路线库</button></view>
 <city-guide id="city-guide" route-id="{{route ? route.id : ''}}" raised="{{true}}"/>

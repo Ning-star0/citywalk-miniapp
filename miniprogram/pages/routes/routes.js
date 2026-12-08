@@ -1,3 +1,4 @@
+const {withMotion}=require('../../services/motion');
 // E统筹业务、组件与公共服务；D只交设计；C只负责地图。
 // 片区 Tab 与关键词是两个独立条件：先按片区剪枝，再在所选片区内做二次搜索。
 const repo = require('../../services/catalog'), config = require('../../config'), discover = require('../../services/discover');
@@ -9,7 +10,7 @@ const defaults = () => ({ keyword: '', area: ALL, district: '全部', businessDi
 const cancel = id => { if (id && typeof clearTimeout === 'function') clearTimeout(id); };
 const delay = (fn, ms) => (typeof setTimeout === 'function' ? setTimeout(fn, ms) : (fn(), 0));
 
-Page({
+Page(withMotion({
   data: {
     ...defaults(), filtersOpen: false, filterIndices: {theme:0,metroStation:0,maxMinutes:0,sortBy:0},
     includeDrafts: config.includeDrafts,
@@ -99,4 +100,4 @@ Page({
     catch (error) { this.setData({ favoriteMessage: error.message || '收藏保存失败，请稍后重试' }); }
   },
   open(e) { wx.navigateTo({ url: '/pages/detail/detail?id=' + e.detail.id }); }
-});
+}));

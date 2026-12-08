@@ -1,6 +1,7 @@
+const {withMotion}=require('../../services/motion');
 const {media}=require('../../services/visuals');
 const repo=require('../../services/catalog'),favorites=require('../../services/favorites'),checkins=require('../../features/checkins/index.js'),update=require('../../features/update/index.js'),history=require('../../services/history');
-Page({
+Page(withMotion({
  data:{mineTab:'saved',creditsOpen:false,aboutOpen:false,media,routes:[],checkins:[],history:[],metadata:null,message:'',busy:false,favoritesUnavailable:false},
  onShow(){this.refresh();},
  refresh(){
@@ -20,4 +21,4 @@ Page({
  toggleCredits(){this.setData({creditsOpen:!this.data.creditsOpen});},
  copyCredit(e){const {id,kind}=e.currentTarget.dataset;const item=media.find(m=>m.id===id);if(item&&['source','licenseUrl'].includes(kind))wx.setClipboardData({data:item[kind]});},
  async update(){if(this.data.busy)return;this.setData({busy:true});try{const result=await update.refresh();if(result.ok)this.refresh();this.setData({message:result.message});}catch(_){this.setData({message:'更新失败，已保留原数据'});}finally{this.setData({busy:false});}}
-});
+}));

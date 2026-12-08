@@ -1,8 +1,9 @@
+const {withMotion}=require('../../services/motion');
 const {coverOf,difficultyOf,noticeOf}=require('../../services/route-presentation');
 const {routePhoto,pointPhoto}=require('../../services/visuals');
 const {primaryArea}=require('../../contracts/areas');
 const repo=require('../../services/catalog'),favorites=require('../../services/favorites'),history=require('../../services/history');
-Page({
+Page(withMotion({
  data:{route:null,saved:false,message:'',cover:'',coverFailed:false,areaText:'',difficulty:'',photoLabel:''},
  onLoad(options){this.id=options.id;this.refresh();if(this.data.route){const result=history.record(this.id);if(!result.ok)this.setData({message:result.message});}},
  onShow(){if(this.id)this.refresh();},
@@ -13,4 +14,4 @@ Page({
  checkin(){if(this.data.route)wx.navigateTo({url:'/pages/checkins/checkins?id='+encodeURIComponent(this.id)});},
  onShareAppMessage(){return this.data.route?{title:this.data.route.name,path:'/pages/detail/detail?id='+encodeURIComponent(this.id)}:{title:'贵阳城市微旅',path:'/pages/home/home'};},
  routes(){wx.switchTab({url:'/pages/routes/routes'});}
-});
+}));
