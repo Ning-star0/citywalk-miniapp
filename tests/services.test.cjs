@@ -34,8 +34,12 @@ test('收藏写入失败不会返回成功',()=>{
  assert.equal(store.toggle('gyr_001'),false);
  values.set('citywalk:favorites:v1','corrupt');
  assert.deepEqual(store.list(),[]);
+ assert.throws(()=>store.toggle('gyr_001'),/收藏数据异常/);
+ assert.equal(values.get('citywalk:favorites:v1'),'corrupt');
+ values.set('citywalk:favorites:v1',['gyr_002']);
  wx.setStorageSync=()=>{throw Error('quota');};
- assert.throws(()=>store.toggle('gyr_001'),/quota/);
+ assert.throws(()=>store.toggle('gyr_001'),/收藏保存失败/);
+ assert.deepEqual(values.get('citywalk:favorites:v1'),['gyr_002']);
 });
 test('已注册页面存在，WXML事件均有处理函数',()=>{
  const base=path.join(__dirname,'../miniprogram');

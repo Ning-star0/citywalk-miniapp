@@ -1,0 +1,17 @@
+
+/* Fade page content without moving fixed docks or the native map. */
+@keyframes motion-page-a{from{opacity:.4}to{opacity:1}}
+@keyframes motion-page-b{from{opacity:.4}to{opacity:1}}
+.motion-page-a{animation:motion-page-a 180ms ease-out}
+.motion-page-b{animation:motion-page-b 180ms ease-out}
+@keyframes motion-reveal{from{opacity:0;transform:translateY(10rpx)}to{opacity:1;transform:translateY(0)}}
+button,.button,.text-button,.theme-entry,.area-entry,.areatab,.chip,.dock-icon,.journal-tabs button,.account-menu__row,.map-stop,.record-card{transition:transform 120ms ease-out,background-color 180ms ease-out,color 180ms ease-out,box-shadow 180ms ease-out,opacity 160ms ease-out}
+.motion-press{transform:scale(.975);opacity:.8}
+button[disabled]{transform:none}
+.motion-collapse{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;pointer-events:none;transition:grid-template-rows 240ms cubic-bezier(.2,.7,.2,1),opacity 160ms ease,visibility 0s 240ms}
+.motion-collapse--open{grid-template-rows:1fr;opacity:1;visibility:visible;pointer-events:auto;transition:grid-template-rows 240ms cubic-bezier(.2,.7,.2,1),opacity 180ms ease,visibility 0s}
+.motion-collapse__inner{min-height:0;overflow:hidden}
+.progress-track>view{transition:width 360ms cubic-bezier(.2,.7,.2,1)}
+.checkin-card{transition:background-color 220ms ease,border-color 220ms ease,box-shadow 220ms ease}
+.selected-point,.poster-preview,.journal-empty,.record-card,.empty{animation:motion-reveal 220ms ease-out}
+@media (prefers-reduced-motion:reduce){.motion-page-a,.motion-page-b,.selected-point,.poster-preview,.journal-empty,.record-card,.empty{animation:none}.motion-collapse,.motion-collapse--open,.progress-track>view,.checkin-card,button,.button,.text-button,.theme-entry,.area-entry,.areatab,.chip,.dock-icon,.journal-tabs button,.account-menu__row,.map-stop{transition:none}.motion-press{transform:none}}

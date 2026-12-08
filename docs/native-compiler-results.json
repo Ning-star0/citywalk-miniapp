@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-08",
+  "sourceCommit": "053958f47c38f64436496af3b34c78c54ab37d44",
+  "devtoolsVersion": "2.02.2609250",
+  "checks": [
+    {
+      "compiler": "wcc",
+      "fileCount": 8,
+      "exitCode": 0
+    },
+    {
+      "compiler": "wcsc",
+      "fileCount": 10,
+      "options": [
+        "-lc"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "scope": "Native syntax compilation passed; native simulator checks recorded in native-evidence/results.json; physical-device acceptance pending."
+}

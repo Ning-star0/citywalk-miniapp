@@ -1,6 +1,8 @@
+const {withMotion}=require('../../services/motion');
+const {coverOf}=require('../../services/route-presentation');
 const repo=require('../../services/catalog'),checkins=require('../../features/checkins/index.js'),photos=require('../../features/photos/index.js'),cards=require('../../features/share-card/index.js');
-Page({
- data:{route:null,tasks:[],progress:null,message:'',busy:false,posterVisible:false,posterPath:''},
+Page(withMotion({
+ data:{route:null,tasks:[],progress:null,message:'',busy:false,posterVisible:false,posterPath:'',cover:'',progressPercent:0},
  onLoad(options){this.alive=true;this.id=options.id;this.refresh();},
  onShow(){if(this.id){this.refresh();this.cleanup();}},
  onUnload(){this.alive=false;},
@@ -9,8 +11,8 @@ Page({
   const result=route?checkins.progress(this.id):null;
   const done=new Set(result&&result.ok?result.data.pointIds:[]);
   let records=[];try{records=checkins.list();}catch(_){}
-  this.setData({route,progress:result&&result.ok?result.data:null,
-   tasks:route?route.stops.map(s=>{const record=records.find(r=>r.routeId===route.id&&r.pointId===s.pointId);return {pointId:s.pointId,name:s.point.name,photoTags:s.point.photoTags||[],photoIds:record&&record.photoIds||[],completed:done.has(s.pointId)};}):[]});
+  this.setData({route,cover:coverOf(route),progressPercent:result&&result.ok&&result.data.total?Math.round(result.data.completed/result.data.total*100):0,progress:result&&result.ok?result.data:null,
+   tasks:route?route.stops.map(s=>{const record=records.find(r=>r.routeId===route.id&&r.pointId===s.pointId);return {order:s.order,pointId:s.pointId,name:s.point.name,photoTags:s.point.photoTags||[],photoIds:record&&record.photoIds||[],completed:done.has(s.pointId)};}):[]});
   if(result&&!result.ok)this.setData({message:result.message});
  },
  record(e){
@@ -62,4 +64,4 @@ Page({
  async saveCard(){if(this.data.busy)return;this.setData({busy:true});try{const result=await cards.save(this.data.posterPath);if(this.alive)this.setData({message:result.message});}finally{if(this.alive)this.setData({busy:false});}},
  onShareAppMessage(){return this.data.route?{title:this.data.route.name,path:'/pages/detail/detail?id='+encodeURIComponent(this.id)}:{title:'贵阳城市微旅',path:'/pages/home/home'};},
  routes(){wx.switchTab({url:'/pages/routes/routes'});}
-});
+}));

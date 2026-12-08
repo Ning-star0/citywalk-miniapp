@@ -1,26 +1,14 @@
-// D提供视觉设计，E统筹组件编码并订阅open事件。组件不进行页面跳转。
-const { primaryArea } = require('../../contracts/areas');
-const themesOf = route => route && route.profile && Array.isArray(route.profile.themes) && route.profile.themes.length
-  ? route.profile.themes
-  : (route && route.tags) || [];
-
+const {primaryArea}=require('../../contracts/areas');
+const {coverOf,difficultyOf}=require('../../services/route-presentation');
+const {routePhoto,duration}=require('../../services/visuals');
+const themesOf=r=>r&&r.profile&&Array.isArray(r.profile.themes)&&r.profile.themes.length?r.profile.themes:(r&&r.tags)||[];
 Component({
-  properties: {
-    route: { type: Object, value: null },
-    // '' 竖版整宽（路线库）；'grid' 固定宽度（首页横向推荐流）
-    variant: { type: String, value: '' }
-  },
-  data: { areaText: '', themeText: '', draft: false },
-  observers: {
-    route(route) {
-      this.setData({
-        areaText: route ? primaryArea(route.profile && route.profile.area) : '',
-        themeText: route ? themesOf(route).slice(0, 3).join(' · ') : '',
-        draft: !!(route && route.status === 'draft')
-      });
-    }
-  },
-  methods: {
-    open() { if (this.data.route) this.triggerEvent('open', { id: this.data.route.id }); }
-  }
+ properties:{route:{type:Object,value:null},variant:{type:String,value:''},saved:{type:Boolean,value:false}},
+ data:{areaText:'',themeText:'',draft:false,cover:'',coverFailed:false,difficulty:'难度待补',durationText:'',photoLabel:''},
+ observers:{route(route){const photo=routePhoto(route);this.setData({areaText:route?primaryArea(route.profile&&route.profile.area):'',themeText:themesOf(route).slice(0,2).join(' / '),draft:!!route&&route.status==='draft',cover:coverOf(route),coverFailed:false,difficulty:difficultyOf(route),durationText:duration(route&&route.totalMinutes),photoLabel:photo?photo.label:''});}},
+ methods:{
+  open(){if(this.data.route)this.triggerEvent('open',{id:this.data.route.id});},
+  favorite(){if(this.data.route)this.triggerEvent('favorite',{id:this.data.route.id});},
+  coverError(){this.setData({coverFailed:true});}
+ }
 });

@@ -1,0 +1,23 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const {withMotion}=require('../miniprogram/services/motion');
+test('页面返回重复播放淡入，同时保留业务生命周期、参数和数据',()=>{
+ let calls=0;const d=withMotion({data:{value:4},onShow(v){calls++;this.setData({value:v});return 'shown';}});
+ const p={...d,data:{...d.data},setData(v){Object.assign(this.data,v);}};
+ assert.equal(p.onShow(5),'shown');assert.equal(p.data.value,5);const first=p.data.motionClass;
+ p.onShow(6);assert.notEqual(p.data.motionClass,first);assert.equal(calls,2);
+});
+function component(){let d,n=0;const timers=new Map(),events=[],navigations=[];
+ vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../miniprogram/components/city-guide/city-guide.js'),'utf8'),{
+ Component:v=>{d=v;},require:()=>({answer:()=>({text:'test'})}),setTimeout:fn=>{timers.set(++n,fn);return n;},clearTimeout:id=>timers.delete(id),wx:{navigateTo:o=>navigations.push(o)}});
+ const p={data:{...d.data},setData(v){Object.assign(this.data,v);},triggerEvent(name,v){events.push(v.open);}};
+ Object.entries(d.methods).forEach(([k,v])=>{p[k]=v.bind(p);});return {p,d,timers,events,navigations,tick(){for(const [k,fn]of [...timers]){timers.delete(k);fn();}}};}
+test('助手退场保留遮罩和地图隐藏到动画结束，重复关闭只执行一次跳转',()=>{
+ const c=component();c.p.open();c.p.openRoute({currentTarget:{dataset:{id:'gyr_002'}}});c.p.close();
+ assert.equal(c.p.data.visible,true);assert.equal(c.p.data.closing,true);assert.deepEqual(c.events,[true]);assert.equal(c.navigations.length,0);
+ c.tick();assert.equal(c.p.data.visible,false);assert.deepEqual(c.events,[true,false]);assert.equal(c.navigations.length,1);
+});
+test('关闭中重新打开、页面隐藏和组件销毁均取消过期回调',()=>{
+ const c=component();c.p.open();c.p.close();c.p.open();c.tick();assert.equal(c.p.data.visible,true);
+ c.p.openRoute({currentTarget:{dataset:{id:'gyr_002'}}});c.d.pageLifetimes.hide.call(c.p);c.tick();assert.equal(c.p.data.visible,false);assert.equal(c.navigations.length,0);
+ c.p.open();c.p.close();c.d.lifetimes.detached.call(c.p);assert.equal(c.timers.size,0);
+});

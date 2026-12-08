@@ -9,26 +9,32 @@
   ],
   "window": {
     "navigationBarTitleText": "贵阳城市微旅",
-    "navigationBarBackgroundColor": "#f5f7f4",
+    "navigationBarBackgroundColor": "#f5f5ef",
     "navigationBarTextStyle": "black",
-    "backgroundColor": "#f5f7f4"
+    "backgroundColor": "#f5f5ef"
   },
   "tabBar": {
     "color": "#86928e",
-    "selectedColor": "#176c5a",
+    "selectedColor": "#15584b",
     "backgroundColor": "#ffffff",
     "list": [
       {
         "pagePath": "pages/home/home",
-        "text": "发现"
+        "text": "发现",
+        "iconPath": "assets/icons/compass.png",
+        "selectedIconPath": "assets/icons/compass-active.png"
       },
       {
         "pagePath": "pages/routes/routes",
-        "text": "路线"
+        "text": "路线",
+        "iconPath": "assets/icons/route.png",
+        "selectedIconPath": "assets/icons/route-active.png"
       },
       {
         "pagePath": "pages/mine/mine",
-        "text": "我的"
+        "text": "我的",
+        "iconPath": "assets/icons/user.png",
+        "selectedIconPath": "assets/icons/user-active.png"
       }
     ]
   },
@@ -40,5 +46,8 @@
   "requiredPrivateInfos": [
     "getLocation"
   ],
-  "sitemapLocation": "sitemap.json"
+  "sitemapLocation": "sitemap.json",
+  "usingComponents": {
+    "city-guide": "/components/city-guide/city-guide"
+  }
 }
