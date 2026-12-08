@@ -11,7 +11,7 @@ const delay = (fn, ms) => (typeof setTimeout === 'function' ? setTimeout(fn, ms)
 
 Page({
   data: {
-    ...defaults(),
+    ...defaults(), filtersOpen: false, filterIndices: {theme:0,metroStation:0,maxMinutes:0,sortBy:0},
     includeDrafts: config.includeDrafts,
     areas: [], activeTabId: 'tab-0',
     districts: [], businessDistricts: [], metros: [], themes: [], favoriteMessage: '',
@@ -44,6 +44,7 @@ Page({
     const current = areas.find(tab => tab.key === this.data.area) || areas[0];
     this.setData({
       favoriteMessage,
+      filterIndices: {theme:Math.max(0,facets.themes.indexOf(this.data.theme)),metroStation:Math.max(0,facets.metros.indexOf(this.data.metroStation)),maxMinutes:Math.max(0,this.data.durations.findIndex(row=>row.value===Number(this.data.maxMinutes))),sortBy:Math.max(0,this.data.sorts.findIndex(row=>row.value===this.data.sortBy))},
       districts: facets.districts,
       businessDistricts: facets.businessDistricts,
       metros: facets.metros,
@@ -86,6 +87,8 @@ Page({
     this.setData({ [key]: value });
     this.refresh();
   },
+  toggleFilters(){this.setData({filtersOpen:!this.data.filtersOpen});},
+  selectFilter(e){const {key,options}=e.currentTarget.dataset;const allowed={theme:'themes',metroStation:'metros',maxMinutes:'durations',sortBy:'sorts'};if(allowed[key]!==options)return;const i=Number(e.detail.value),rows=this.data[options];if(!Number.isInteger(i)||i<0||i>=rows.length)return;const row=rows[i];this.filter({currentTarget:{dataset:{key,value:typeof row==='object'?row.value:row}}});},
   reset() {
     cancel(this.timer);
     this.setData(defaults());

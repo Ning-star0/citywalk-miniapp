@@ -48,7 +48,7 @@ test('草案地图不伪造坐标和步行线路',async()=>{
  assert.equal((await maps.openPoint('gyp_001')).code,'INVALID_POINT');
  assert.equal(maps.routeView('bad').code,'INVALID_ROUTE');
 });
-test('导航尚未实现时，即使坐标有效也不假报成功',async()=>{
+test('缺少微信地图接口时不伪报地点打开成功',async()=>{
  const next=copy(original),point=next.points[0];
  point.status='verified';point.coordinates={system:'gcj02',latitude:26.5,longitude:106.7};
  point.sources=[{title:'单元测试虚构来源，不是真实核验',url:'https://example.com/test',checkedAt:'2026-12-02'}];
@@ -56,7 +56,7 @@ test('导航尚未实现时，即使坐标有效也不假报成功',async()=>{
  const map=maps.routeView('gyr_001');
  assert.equal(map.data.markers[0].pointId,'gyp_001');
  assert.ok(fs.existsSync(path.join(__dirname,'../miniprogram'+map.data.markers[0].iconPath)));
- assert.equal((await maps.openPoint('gyp_001')).code,'NOT_IMPLEMENTED');
+ assert.equal((await maps.openPoint('gyp_001')).code,'NOT_SUPPORTED');
 });
 test('更新无法读取缓存时不写数据、不假报成功',async()=>{
  const update=require('../miniprogram/features/update');

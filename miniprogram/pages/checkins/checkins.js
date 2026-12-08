@@ -1,6 +1,7 @@
+const {coverOf}=require('../../services/route-presentation');
 const repo=require('../../services/catalog'),checkins=require('../../features/checkins/index.js'),photos=require('../../features/photos/index.js'),cards=require('../../features/share-card/index.js');
 Page({
- data:{route:null,tasks:[],progress:null,message:'',busy:false,posterVisible:false,posterPath:''},
+ data:{route:null,tasks:[],progress:null,message:'',busy:false,posterVisible:false,posterPath:'',cover:'',progressPercent:0},
  onLoad(options){this.alive=true;this.id=options.id;this.refresh();},
  onShow(){if(this.id){this.refresh();this.cleanup();}},
  onUnload(){this.alive=false;},
@@ -9,8 +10,8 @@ Page({
   const result=route?checkins.progress(this.id):null;
   const done=new Set(result&&result.ok?result.data.pointIds:[]);
   let records=[];try{records=checkins.list();}catch(_){}
-  this.setData({route,progress:result&&result.ok?result.data:null,
-   tasks:route?route.stops.map(s=>{const record=records.find(r=>r.routeId===route.id&&r.pointId===s.pointId);return {pointId:s.pointId,name:s.point.name,photoTags:s.point.photoTags||[],photoIds:record&&record.photoIds||[],completed:done.has(s.pointId)};}):[]});
+  this.setData({route,cover:coverOf(route),progressPercent:result&&result.ok&&result.data.total?Math.round(result.data.completed/result.data.total*100):0,progress:result&&result.ok?result.data:null,
+   tasks:route?route.stops.map(s=>{const record=records.find(r=>r.routeId===route.id&&r.pointId===s.pointId);return {order:s.order,pointId:s.pointId,name:s.point.name,photoTags:s.point.photoTags||[],photoIds:record&&record.photoIds||[],completed:done.has(s.pointId)};}):[]});
   if(result&&!result.ok)this.setData({message:result.message});
  },
  record(e){

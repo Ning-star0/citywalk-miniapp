@@ -49,8 +49,15 @@ function routesByMetro(station, {includeDrafts=false}={}) {
 }
 
 function openPoint(id) {
-  const point = catalog.pointById[id];
-  if (!mappable(point)) return Promise.resolve({ ok: false, code: 'INVALID_POINT', message: '点位或坐标尚未核验，暂不导航' });
-  return Promise.resolve({ ok: false, code: 'NOT_IMPLEMENTED', message: '地图导航待实现' });
+ const point = catalog.pointById[id];
+ if (!mappable(point)) return Promise.resolve({ok:false,code:'INVALID_POINT',message:'点位或坐标尚未核对，暂不能打开导航'});
+ if (typeof wx === 'undefined' || typeof wx.openLocation !== 'function') return Promise.resolve({ok:false,code:'NOT_SUPPORTED',message:'请在微信中打开地点与路线规划'});
+ return new Promise(resolve=>{
+  try {
+   wx.openLocation({latitude:point.coordinates.latitude,longitude:point.coordinates.longitude,name:point.name,address:point.address,scale:18,
+    success:()=>resolve({ok:true,code:'OK',message:'已打开微信地图，可选择路线与步行方式',data:{pointId:point.id,opened:true}}),
+    fail:()=>resolve({ok:false,code:'MAP_OPEN_FAILED',message:'地图未能打开，请稍后重试'})});
+  } catch (_) { resolve({ok:false,code:'MAP_OPEN_FAILED',message:'当前环境无法打开微信地图'}); }
+ });
 }
 module.exports = { routeView, allPointsView, pointDetail, routesByMetro, openPoint };

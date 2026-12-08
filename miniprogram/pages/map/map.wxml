@@ -1,29 +1,17 @@
 <view class="page route-map">
- <view class="kicker">CITYWALK MAP</view>
- <view class="title">{{view ? view.name : '路线地图'}}</view>
- <picker wx:if="{{routes.length}}" range="{{routes}}" range-key="name" value="{{routeIndex}}" bindchange="changeRoute"><view class="route-picker">切换路线：{{routes[routeIndex].name}} ▾</view></picker>
+ <view class="map-head"><view><view class="title">城市地图</view></view></view>
+ <picker wx:if="{{routes.length}}" range="{{routes}}" range-key="name" value="{{routeIndex}}" bindchange="changeRoute"><view class="route-picker"><image src="/assets/icons/route-active.png"/><text>{{routes[routeIndex].name}}</text><text>切换 ▾</text></view></picker>
  <block wx:if="{{view}}">
-  <view class="muted">已标记 {{view.mappedCount}} / {{view.totalCount}} 个点位 · 线上资料整理，未实测</view>
-  <view class="endpoints" wx:if="{{start}}"><view>起点 · {{start.name}}<text wx:if="{{!start.mapped}}">（坐标待补）</text></view><view>终点 · {{end.name}}<text wx:if="{{!end.mapped}}">（坐标待补）</text></view></view>
-  <map wx:if="{{view.center && !mapFailed}}" id="route-map" class="map-canvas" latitude="{{view.center.latitude}}" longitude="{{view.center.longitude}}" include-points="{{view.includePoints}}" markers="{{view.markers}}" polyline="{{orderLine}}" scale="{{scale}}" bindmarkertap="onMarkerTap" bindcallouttap="onMarkerTap" binderror="onMapError"/>
-  <view class="card empty" wx:elif="{{mapFailed}}">地图底图加载失败。可继续浏览下方点位；全城视图可切换具体路线查看列表。<button size="mini" bindtap="retryMap">重试地图</button></view>
-  <view class="card empty" wx:else>这条路线暂缺可展示的线上坐标。可查看下方点位顺序，或切换其他路线。</view>
-  <view class="notice" wx:if="{{orderLine.length}}">虚线仅表示点位先后顺序，不是实际步行路线；数字为原站序，距离和耗时为估算。</view>
-  <view class="notice" wx:else>此处展示点位标记，不表示真实步行规划；距离和耗时为估算。</view>
-  <view class="muted" wx:if="{{view.unmappedCount}}">{{view.unmappedCount}} 个点位待补资料或坐标，已保留名称与顺序。</view>
- </block>
- <view class="card selected-point" wx:if="{{selected}}"><view class="name">{{selected.name}}</view><view class="muted">{{selected.category}} · {{selected.status === 'verified' ? '线上资料已核对' : '待资料复核'}}</view><view class="muted">{{selected.address}}</view><view>{{selected.description}}</view><view class="muted" wx:if="{{selected.noticeDisplay}}">{{selected.noticeDisplay}}</view><view class="notice" wx:if="{{!selected.coordinates}}">该点位暂缺可展示坐标。</view></view>
- <view class="heading" wx:if="{{stops.length}}">沿途点位</view>
- <view class="card map-stop {{selected && selected.pointId === item.point.id ? 'map-stop--selected' : ''}}" wx:for="{{stops}}" wx:key="order" data-id="{{item.point.id}}" bindtap="onStopTap"><view class="name">{{item.order}} · {{item.point.name}}</view><view class="muted">{{item.point.address}}</view><view class="muted">从前站步行约 {{item.walkMinutesFromPrevious}} 分钟 · 停留约 {{item.stayMinutes}} 分钟</view><view class="muted" wx:if="{{item.point.status !== 'verified' || !item.point.coordinates}}">资料或坐标待补，暂不落图</view></view>
- <view class="card" wx:if="{{metros.length}}">
-  <view class="name">按地铁站查路线</view>
-  <view class="muted">按接驳站名筛选，不代表站点位置。{{includeDrafts ? '课堂模式含草案路线。' : '仅显示已核对路线。'}}</view>
-  <text class="chip {{station === item ? 'active' : ''}}" wx:for="{{metros}}" wx:key="*this" data-station="{{item}}" bindtap="onMetroTap">{{item}}</text>
-  <view wx:if="{{station}}">
-   <view class="muted" wx:if="{{metroRoutes.length}}">{{station}} · {{metroRoutes.length}} 条路线</view>
-   <view class="notice" wx:else>{{station}} 暂无符合当前状态筛选的路线。</view>
-   <view class="metro-result" wx:for="{{metroRoutes}}" wx:key="routeId" data-id="{{item.routeId}}" bindtap="openMetroRoute">{{item.name}} · 约 {{item.totalMinutes}} 分钟<text class="muted"> · {{item.status === 'draft' ? '草案' : '线上资料已核对'}} · 查看地图</text></view>
-  </view>
+ <view class="map-canvas-wrap"><map wx:if="{{view.center && !mapFailed && !guideOpen}}" id="route-map" class="map-canvas" latitude="{{view.center.latitude}}" longitude="{{view.center.longitude}}" include-points="{{view.includePoints}}" markers="{{view.markers}}" polyline="{{view.polyline}}" scale="{{scale}}" show-compass show-scale bindmarkertap="onMarkerTap" bindcallouttap="onMarkerTap" binderror="onMapError"/>
+ <view class="map-empty" wx:elif="{{mapFailed}}"><image src="/assets/icons/compass-active.png"/><view>地图暂时没有加载出来</view><text>检查网络后可重试，下面的点位资料仍可浏览。</text><button class="button secondary" bindtap="retryMap">重新加载</button></view>
+ <view class="map-empty" wx:elif="{{!view.center}}"><image src="/assets/icons/route-active.png"/><view>这条路线的坐标还在补充</view><text>不绘制未经核对的位置。可先看点位顺序，或切换其他路线。</text></view>
  </view>
- <view class="muted" aria-live="polite">{{message}}</view>
-</view>
+ <view class="map-info"><view><text>已标记 {{view.mappedCount}} / {{view.totalCount}} 个点位</text></view></view>
+ <view class="map-endpoints" wx:if="{{start}}"><view><text class="endpoint-dot endpoint-dot--start"></text><text class="endpoint-label">起点</text><text>{{start.name}}</text><text class="missing" wx:if="{{!start.mapped}}">坐标待补</text></view><view><text class="endpoint-dot"></text><text class="endpoint-label">终点</text><text>{{end.name}}</text><text class="missing" wx:if="{{!end.mapped}}">坐标待补</text></view></view>
+ <view class="selected-point" wx:if="{{selected}}"><view class="name">{{selected.name}}</view><view class="muted">{{selected.address}}</view><view class="selected-point__description">{{selected.description}}</view><view class="muted" wx:if="{{selected.noticeDisplay}}">{{selected.noticeDisplay}}</view><button class="button" data-id="{{selected.pointId}}" bindtap="navigate" disabled="{{!selected.coordinates || navBusy}}" loading="{{navBusy}}">{{selected.coordinates?'在微信地图打开 ↗':'坐标待补'}}</button></view>
+
+ <view class="section__head" wx:if="{{stops.length}}"><view class="section__title">沿途停留</view></view>
+ <view class="map-stop {{selected && selected.pointId===item.point.id?'map-stop--selected':''}}" wx:for="{{stops}}" wx:key="order" data-id="{{item.point.id}}" bindtap="onStopTap"><view class="map-stop__number">{{item.order}}</view><view class="map-stop__body"><view class="name">{{item.point.name}}</view><view class="muted">{{item.point.address}}</view><text class="map-stop__status">{{item.point.status!=='verified'||!item.point.coordinates?'资料待补 · ':''}}停留约{{item.stayMinutes}}分钟</text></view><text class="map-stop__arrow">↗</text></view>
+ <view class="metro-panel" wx:if="{{metros.length}}"><view class="name">从地铁站出发</view><scroll-view scroll-x class="metro-chips"><view class="metro-chips__track"><text class="chip {{station===item?'active':''}}" wx:for="{{metros}}" wx:key="*this" data-station="{{item}}" bindtap="onMetroTap">{{item}}</text></view></scroll-view><view wx:if="{{station}}"><view class="muted" wx:if="{{!metroRoutes.length}}">暂时没有符合当前条件的路线。</view><view class="metro-result" wx:for="{{metroRoutes}}" wx:key="routeId" data-id="{{item.routeId}}" bindtap="openMetroRoute"><view>{{item.name}} ↗</view><text>{{item.totalMinutes}}分钟 · {{item.status==='draft'?'资料整理中':'线上资料已核对'}}</text></view></view></view>
+ </block><view class="map-message" aria-live="polite">{{message}}</view>
+</view><city-guide route-id="{{view && view.routeId ? view.routeId : ''}}" bind:visibility="guideVisibility"/>

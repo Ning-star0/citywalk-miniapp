@@ -38,7 +38,7 @@ schemaVersion是结构主版本；datasetVersion是内容版本，不是可直�
 - routeView(routeId) → Result，data={routeId,name,markers,center,includePoints,totalCount,mappedCount,unmappedCount,polyline,routePlanningImplemented}。
 - center为{latitude,longitude}|null，缺坐标时页面显示占位说明，不编造位置。
 - marker.id为本次视图数字ID，pointId才是业务ID；不得将两者混用。
-- openPoint(pointId) → Promise<Result>，仅verified+合法GCJ-02坐标可调用实际导航。
+- openPoint(pointId) → Promise<Result>，仅verified+合法GCJ-02坐标可调用wx.openLocation；成功只表示打开地点，可在微信地图选择步行路线。
 - 当前不返回步行规划线路，polyline=[]；不能用点位直线假充真实步行路线。
 - 未来按地铁站反查应复用catalog.list({metroStation})，不要另写一份筛选逻辑。
 
@@ -121,3 +121,9 @@ services/http.networkFailure(error)统一处理wx.request/uploadFile/downloadFil
 C后续提交的orderHint已集成：路线至少2个可落图点时返回{kind:"sequence-only",isWalkingRoute:false,points}，否则null；全城视图始终null。polyline仍只为真实步行规划保留且为空。页面单独把orderHint渲染为带说明的虚线，底图失败保留列表并可重试，不调用定位。
 
 C02 routesByMetro(station,{includeDrafts=false})→Result，成功data={station,routes,includeDrafts}；路线条目只含routeId/name/status/metroStation/totalMinutes/distanceKm，不含站点坐标。空站名或全部返回INVALID_DATA，未知站返回空列表。地图页遵循config.includeDrafts显式传参并展示草案状态，结果可选中对应路线；不请求定位。
+
+## 企业交付前端与真实地图（最新）
+
+openPoint已接微信内置地图：缺坐标/草案返回INVALID_POINT；无微信接口返回NOT_SUPPORTED；取消或失败返回MAP_OPEN_FAILED；仅真实success回调返回OK与data={pointId,opened:true}。不隐式调用getLocation，不声称路线已规划。原orderHint仅保留兼容，不再在页面渲染；polyline没有真实规划结果时仍为空。此项覆盖上文旧顺序虚线展示说明。
+
+services/visuals提供授权照片映射与时间展示；源目录不改写。services/guide.answer(query,{routeId})提供本地资料查询及功能引导，不冒充模型或实时地图服务。全局city-guide组件触发visibility事件；地图页在助手打开时隐藏原生map，关闭后恢复原状态，避免原生层遮挡。

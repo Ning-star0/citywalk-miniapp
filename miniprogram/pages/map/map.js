@@ -1,9 +1,9 @@
 const { noticeOf } = require('../../services/route-presentation');
 const maps = require('../../services/map'), repo = require('../../services/catalog'), config = require('../../config');
 Page({
-  data: { view: null, stops: [], selected: null, message: '', routes: [], routeIndex: 0, start: null, end: null, scale: 14, mapFailed: false, orderLine: [], metros: [], station: '', metroRoutes: null, includeDrafts: config.includeDrafts },
+  data: { view: null, stops: [], selected: null, message: '', routes: [], routeIndex: 0, start: null, end: null, scale: 14, navBusy: false, guideOpen: false, mapFailed: false, orderLine: [], metros: [], station: '', metroRoutes: null, includeDrafts: config.includeDrafts },
   onLoad(options = {}) {
-    const routes = [{ id: '', name: '全城线上资料点位' }, ...repo.list({ includeDrafts: config.includeDrafts }).map(({ id, name }) => ({ id, name }))];
+    const routes = [{ id: '', name: '全部城市点位' }, ...repo.list({ includeDrafts: config.includeDrafts }).map(({ id, name }) => ({ id, name }))];
     const direct = options.id && repo.detail(options.id);
     if (direct && !routes.some(r => r.id === direct.id)) routes.push({ id: direct.id, name: direct.name });
     const metros = repo.facets({ includeDrafts: config.includeDrafts }).metros.filter(m => m !== '全部');
@@ -16,8 +16,8 @@ Page({
     const route = id ? repo.detail(id) : null, stops = route ? route.stops : [];
     const endpoint = stop => stop ? { name: stop.point.name, mapped: result.data.markers.some(m => m.pointId === stop.pointId) } : null;
     const hint = result.data.orderHint;
-    const orderLine = hint ? [{ points: hint.points, color: '#9bc4abAA', width: 3, dottedLine: true }] : [];
-    this.setData({ view: result.data, stops, selected: null, message: '', scale: 14, mapFailed: false, orderLine,
+    const orderLine = []; // 用户已确认真实底图+微信地图规划，页面不绘制顺序示意线。
+    this.setData({ view: result.data, stops, selected: null, message: '', scale: 14, navBusy: false, guideOpen: false, mapFailed: false, orderLine,
       routeIndex: Math.max(0, this.data.routes.findIndex(r => r.id === id)), start: endpoint(stops[0]), end: endpoint(stops[stops.length - 1]) });
   },
   onMetroTap(e) {
@@ -27,6 +27,7 @@ Page({
     this.setData({ station: result.data.station, metroRoutes: result.data.routes, message: '' });
   },
   openMetroRoute(e) { this.loadRoute(e.currentTarget.dataset.id); },
+  guideVisibility(e) { this.setData({guideOpen:!!e.detail.open}); },
   onMapError() { this.setData({ mapFailed: true, message: '地图底图加载失败，可继续浏览路线点位资料' }); },
   retryMap() {
     if (this.data.view) this.loadRoute(this.data.view.routeId || '');
@@ -54,7 +55,11 @@ Page({
   },
   // 保留旧事件兼容，当前最低地图界面不展示未实现的导航按钮。
   async navigate(e) {
-    try { const result = await maps.openPoint(e.currentTarget.dataset.id); this.setData({ message: result.message }); }
-    catch (_) { this.setData({ message: '导航失败，请稍后重试' }); }
+    if(this.data.navBusy)return;
+    this.setData({navBusy:true});
+    try { const result=await maps.openPoint(e.currentTarget.dataset.id);this.setData({message:result.message}); }
+    catch (_) { this.setData({message:'地图未能打开，请稍后重试'}); }
+    finally { this.setData({navBusy:false}); }
+
   }
 });

@@ -1,6 +1,7 @@
+const {media}=require('../../services/visuals');
 const repo=require('../../services/catalog'),favorites=require('../../services/favorites'),checkins=require('../../features/checkins/index.js'),update=require('../../features/update/index.js'),history=require('../../services/history');
 Page({
- data:{routes:[],checkins:[],history:[],metadata:null,message:'',busy:false,favoritesUnavailable:false},
+ data:{mineTab:'saved',creditsOpen:false,aboutOpen:false,media,routes:[],checkins:[],history:[],metadata:null,message:'',busy:false,favoritesUnavailable:false},
  onShow(){this.refresh();},
  refresh(){
   const messages=[];let records=[],visits=[],saved=[],favoritesUnavailable=false;
@@ -13,5 +14,10 @@ Page({
  },
  favorite(e){const id=e.detail&&e.detail.id||e.currentTarget&&e.currentTarget.dataset.id;try{favorites.toggle(id);this.refresh();}catch(error){this.setData({message:error.message||'收藏保存失败，请稍后重试'});}},
  open(e){const id=e.detail&&e.detail.id||e.currentTarget&&e.currentTarget.dataset.id;if(!repo.detail(id)){wx.showToast({title:'这条路线已下架',icon:'none'});return;}wx.navigateTo({url:'/pages/detail/detail?id='+encodeURIComponent(id)});},
+ changeTab(e){const value=e.currentTarget.dataset.tab;if(['saved','checkins','history'].includes(value))this.setData({mineTab:value});},
+ browse(){wx.switchTab({url:'/pages/routes/routes'});},
+ toggleAbout(){this.setData({aboutOpen:!this.data.aboutOpen});},
+ toggleCredits(){this.setData({creditsOpen:!this.data.creditsOpen});},
+ copyCredit(e){const {id,kind}=e.currentTarget.dataset;const item=media.find(m=>m.id===id);if(item&&['source','licenseUrl'].includes(kind))wx.setClipboardData({data:item[kind]});},
  async update(){if(this.data.busy)return;this.setData({busy:true});try{const result=await update.refresh();if(result.ok)this.refresh();this.setData({message:result.message});}catch(_){this.setData({message:'更新失败，已保留原数据'});}finally{this.setData({busy:false});}}
 });

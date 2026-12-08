@@ -65,11 +65,11 @@ test('收藏读异常和坏缓存阻止覆盖；写失败时页面星标和旧�
  assert.throws(()=>favorites.toggle('gyr_001'),/异常/);assert.equal(writes,before);assert.deepEqual(values.get(KEY.favorites),['gyr_002','bad']);
  wx.getStorageSync=()=>{throw Error('denied');};assert.throws(()=>favorites.toggle('gyr_001'),/读取失败/);assert.equal(writes,before);
 });
-test('封面缺失或加载失败使用占位，收藏事件不触发打开事件',()=>{
+test('已知路线使用授权实景封面，加载失败隐藏图片且收藏不触发打开',()=>{
  const file=path.join(__dirname,'../miniprogram/components/route-card/route-card.js');let def;
  vm.runInNewContext(fs.readFileSync(file,'utf8'),{require:createRequire(file),Component:d=>{def=d;}});
  const events=[],instance={data:{route:fixture.routes[0]},setData(p){Object.assign(this.data,p);},triggerEvent:(name,data)=>events.push({name,data})};
- def.observers.route.call(instance,fixture.routes[0]);assert.equal(instance.data.cover,'');
+ def.observers.route.call(instance,fixture.routes[0]);assert.equal(instance.data.cover,'/assets/photos/wenchang.jpg');
  def.observers.route.call(instance,{...fixture.routes[0],profile:{cover:'https://example.com/cover.jpg',difficulty:'easy'}});assert.equal(instance.data.cover,'https://example.com/cover.jpg');assert.equal(instance.data.difficulty,'轻松');
  def.methods.coverError.call(instance);assert.equal(instance.data.coverFailed,true);def.methods.favorite.call(instance);assert.equal(events.length,1);assert.equal(events[0].name,'favorite');assert.equal(events[0].data.id,'gyr_001');
  const {coverOf}=require('../miniprogram/services/route-presentation');assert.equal(coverOf({profile:{cover:'http://example.com/a.png'}}),'');assert.equal(coverOf({profile:{cover:'/assets/../a.png'}}),'');

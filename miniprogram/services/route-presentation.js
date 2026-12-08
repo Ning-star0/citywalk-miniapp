@@ -1,7 +1,9 @@
 // 纯展示适配，不读取wx、不修改目录实体。
+const {routePhoto}=require('./visuals');
 const DIFFICULTIES={easy:'轻松',medium:'适中',hard:'较难'};
 function coverOf(route){
  const value=route&&route.profile&&route.profile.cover;
+ if(value==null){const photo=routePhoto(route);return photo?photo.path:'';}
  if(typeof value!=='string'||value.includes('..'))return '';
  if(/^https:\/\/[^\s/]+(?:\/\S*)?$/.test(value)||/^\/assets\/[A-Za-z0-9_./-]+\.(?:png|jpe?g|webp)$/i.test(value))return value;
  return '';

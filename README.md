@@ -50,3 +50,7 @@ E接入、复现与F验收步骤见[主流程联调说明](docs/e-integration.md
 ## 本轮路线验收
 
 无需实地走查；线上资料和可追溯坐标支撑地图路线名称、起终点及顺序标记即可，距离/耗时标估算。导航/真实规划/附近POI选做，不以12个verified或全verified路线作为课堂演示门槛。详见[当前范围](docs/requirements.md)。
+
+## 前端界面改版
+
+六页图文界面与微旅精灵已接入，使用真实贵阳摄影，保持数据状态和原有业务。设计、文案原则与平台待验收项见[设计交接](docs/ui-design.md)，逐图来源见[图片许可](docs/media-sources.md)。执行 python3 preview/server.py --port 8789 可在本机浏览器交互预览；[浏览器截图](docs/ui-evidence/README.md)不替代微信验收。

@@ -1,14 +1,6 @@
-<view wx:if="{{route}}" class="card {{variant==='grid'?'card--grid':''}}" bindtap="open" role="button" aria-label="{{route.name}}">
- <view class="cover">
-  <image wx:if="{{cover && !coverFailed}}" class="cover__image" src="{{cover}}" mode="aspectFill" binderror="coverError"/>
-  <view wx:else class="cover__empty">封面待补</view>
-  <text class="status {{draft?'status--draft':''}}">{{draft?'待核验草案':'已核验'}}</text>
- </view>
- <view class="content">
-  <view class="title-row"><view class="name">{{route.name}}</view><button class="favorite {{saved?'favorite--on':''}}" catchtap="favorite" aria-label="{{saved?'取消收藏':'收藏路线'}}" aria-pressed="{{saved}}">{{saved?'★':'☆'}}</button></view>
-  <view class="area" wx:if="{{areaText}}">{{areaText}}</view>
-  <view class="meta">{{route.distanceKm}} km · 约 {{route.totalMinutes}} 分钟 · {{route.stops.length}} 个点位</view>
-  <view class="tags"><text class="tag">{{difficulty}}</text><text class="tag tag--soft" wx:if="{{themeText}}">{{themeText}}</text></view>
-  <view class="metro">{{route.metroStation}}</view>
- </view>
+<view wx:if="{{route}}" class="route-card {{variant==='grid'?'route-card--grid':''}}" bindtap="open" role="button" aria-label="{{route.name}}">
+ <view class="cover" wx:if="{{cover && !coverFailed}}"><image class="cover__image" src="{{cover}}" mode="aspectFill" lazy-load binderror="coverError" aria-label="{{photoLabel || route.name}}"/><text class="status {{draft?'status--draft':''}}">{{draft?'资料整理中':'资料已核对'}}</text></view>
+ <view class="content"><view class="title-row"><view class="name">{{route.name}}</view><button class="favorite {{saved?'favorite--on':''}}" catchtap="favorite" aria-label="{{saved?'取消收藏':'收藏路线'}}" aria-pressed="{{saved}}"><image src="/assets/icons/bookmark{{saved?'-active':''}}.png"/></button></view><text wx:if="{{!cover || coverFailed}}" class="status status-inline {{draft?'status--draft':''}}">{{draft?'资料整理中':'资料已核对'}}</text>
+ <view class="meta"><text>{{route.distanceKm}} <text class="unit">km · 估算</text></text><text>{{durationText}}</text><text>{{route.stops.length}} <text class="unit">站</text></text></view>
+ <view class="card-footer"><text>{{difficulty}}<text wx:if="{{themeText}}"> · {{themeText}}</text></text><image src="/assets/icons/arrow-active.png"/></view></view>
 </view>

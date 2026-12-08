@@ -102,7 +102,7 @@ test('pointDetail对不存在的点位返回INVALID_POINT',()=>{
   assert.equal(result.code,'INVALID_POINT');
 });
 
-test('openPoint拒绝draft点位，且未实现时不返回成功',async()=>{
+test('openPoint拒绝draft点位，非微信环境不伪报打开成功',async()=>{
   for(const id of ['gyp_003','gyp_004','gyp_999']){
     const result=await maps.openPoint(id);
     assert.equal(result.ok,false);
@@ -110,7 +110,7 @@ test('openPoint拒绝draft点位，且未实现时不返回成功',async()=>{
   }
   const verified=await maps.openPoint('gyp_001');
   assert.equal(verified.ok,false);
-  assert.equal(verified.code,'NOT_IMPLEMENTED');
+  assert.equal(verified.code,'NOT_SUPPORTED');
 });
 
 test('顺序示意线不写入polyline，且明确标注非步行路线',()=>{
@@ -270,7 +270,7 @@ test('旧现场任务措辞只在展示时改为线上复核，原数据和开�
 
 test('底图失败保留列表资料，重试或换路线清理失败状态与示意线',()=>{
  const page=mapPage();page.onLoad({id:'gyr_001'});
- assert.equal(page.data.orderLine.length,1);assert.equal(page.data.orderLine[0].dottedLine,true);
+ assert.equal(page.data.orderLine.length,0); // 页面不再显示示意线，保留真实底图与微信地图规划。
  page.onMapError();assert.equal(page.data.mapFailed,true);assert.equal(page.data.stops.length,4);
  page.onStopTap({currentTarget:{dataset:{id:'gyp_002'}}});assert.equal(page.data.selected.pointId,'gyp_002');assert.equal(page.data.mapFailed,true);
  page.retryMap();assert.equal(page.data.mapFailed,false);assert.equal(page.data.selected,null);assert.equal(page.data.view.includePoints.length,2);

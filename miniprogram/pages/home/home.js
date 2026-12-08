@@ -3,6 +3,7 @@
 const repo = require('../../services/catalog'), config = require('../../config'), discover = require('../../services/discover');
 const { ALL, AREA_ORDER } = require('../../contracts/areas');
 const { THEMES } = require('../../contracts/constants');
+const {areaPhoto,themeIcon}=require('../../services/visuals');
 const favorites = require('../../services/favorites'), { cards } = require('../../services/route-presentation');
 
 // 定时器辅助：小程序环境有 setTimeout，单元测试的 vm 上下文里没有，缺省时退化为同步执行。
@@ -11,7 +12,7 @@ const delay = (fn, ms) => (typeof setTimeout === 'function' ? setTimeout(fn, ms)
 
 Page({
   data: {
-    city: '', version: '',
+    city: '', version: '', routeCount: 0, pointCount: 0,
     keyword: '', area: ALL, areas: [], activeTabId: 'tab-0',
     mode: 'browse', sections: [], results: [], areaEntries: [], themes: [], weekend: [], favoriteMessage: '',
     locating: false, hasData: true, locationMessage: '点击定位查看附近片区'
@@ -22,7 +23,7 @@ Page({
   onShow() {
     const meta = repo.metadata();
     this.visible = repo.list({ includeDrafts: config.includeDrafts });
-    this.setData({ city: meta.city, version: meta.datasetVersion, hasData: this.visible.length > 0 });
+    this.setData({ city: meta.city, version: meta.datasetVersion, hasData: this.visible.length > 0, routeCount: meta.routeCount, pointCount: meta.pointCount });
     this.refresh();
   },
   onUnload() { this.unloaded = true; cancel(this.timer); },
@@ -32,8 +33,8 @@ Page({
     try { saved = favorites.list({ strict: true }); } catch (e) { favoriteMessage = e.message; }
     this.setData({
       favoriteMessage,
-      areaEntries: discover.areaTabs(rows).filter(tab => AREA_ORDER.includes(tab.key)).map((tab, i) => ({ ...tab, number: '0' + (i + 1) })),
-      themes: THEMES.map(value => ({ value, count: repo.list({ includeDrafts: config.includeDrafts, theme: value }).length })),
+      areaEntries: discover.areaTabs(rows).filter(tab => AREA_ORDER.includes(tab.key)).map((tab, i) => ({ ...tab, number: '0' + (i + 1), photo: (areaPhoto(tab.key)||{}).path||'', shortLabel: ['老城烟火','南明河畔','黔灵山林','花果园','观山湖畔','花溪漫游'][i] })),
+      themes: THEMES.map(value => ({ value, icon: themeIcon(value), count: repo.list({ includeDrafts: config.includeDrafts, theme: value }).length })),
       weekend: cards(repo.list({ sortBy: 'duration' }).slice(0, 2), saved)
     });
     const keyword = String(this.data.keyword || '').trim();
@@ -118,6 +119,7 @@ Page({
     getApp().globalData.pendingFilter = { reset: true, theme };
     wx.switchTab({ url: '/pages/routes/routes' });
   },
+  openMap() { wx.navigateTo({url:'/pages/map/map'}); },
   routes() {
     getApp().globalData.pendingFilter = { reset: true, area: this.data.area, keyword: this.data.keyword };
     wx.switchTab({ url: '/pages/routes/routes' });

@@ -20,8 +20,9 @@ test('微信文件模块解析：冷启动入口及六页不依赖Node的目录i
  assert.equal(app.globalData.cacheRestore.ok,true);
  const config=JSON.parse(fs.readFileSync(path.join(root,'app.json'),'utf8'));
  for(const route of config.pages)load('./'+route+'.js');
+ for(const url of Object.values(config.usingComponents||{}))load('.'+url+'.js');
  assert.equal(pages.length,config.pages.length);
- const home=pages.find(p=>p.file.endsWith('/home/home.js')).definition;
+ const home=pages.find(p=>p.file.endsWith(path.join('home','home.js'))).definition;
  const instance={data:JSON.parse(JSON.stringify(home.data)),setData(p){Object.assign(this.data,p);}};
  for(const[k,v]of Object.entries(home))if(typeof v==='function')instance[k]=v.bind(instance);
  instance.onLoad();instance.onShow();assert.equal(instance.data.city,'贵阳');
