@@ -18,5 +18,5 @@
   </block>
   <view class="editorial-note"><view class="muted">距离、耗时为估算。出发前请核对开放与通行情况。</view><view class="row"><button class="text-button" bindtap="locate" loading="{{locating}}" disabled="{{locating}}">⌖ 查看附近片区</button></view><view class="muted" wx:if="{{locationMessage !== '点击定位查看附近片区'}}">{{locationMessage}}</view></view>
  </view>
- <city-guide/>
+ <city-guide id="city-guide"/>
 </view>

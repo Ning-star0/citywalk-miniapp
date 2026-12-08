@@ -9,5 +9,5 @@
  <view class="favorite-message" wx:if="{{favoriteMessage}}" aria-live="polite">{{favoriteMessage}}</view><route-card wx:for="{{results}}" wx:key="id" route="{{item}}" saved="{{item.saved}}" bind:open="open" bind:favorite="favorite"/>
  <view class="empty" wx:if="{{!results.length}}"><view class="empty-title">好路线，不止一个方向</view><view>换个片区，或放宽筛选条件再看看。</view><button class="button secondary" bindtap="reset">查看全部路线</button></view>
  <view class="routes-note">距离、耗时为估算。</view>
- </view><city-guide/>
+ </view><city-guide id="city-guide"/>
 </view>

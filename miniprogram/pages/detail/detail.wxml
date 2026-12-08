@@ -12,4 +12,4 @@
  </view>
  <view class="detail-dock"><button class="dock-icon" bindtap="favorite" aria-label="{{saved?'取消收藏':'收藏路线'}}"><image src="/assets/icons/bookmark{{saved?'-active':''}}.png"/><text>{{saved?'已收藏':'收藏'}}</text></button><button class="dock-icon" open-type="share"><image src="/assets/icons/arrow-active.png"/><text>分享</text></button><button class="button secondary" bindtap="checkin">记录旅程</button><button class="button" bindtap="map">打开地图 ↗</button></view>
 </view><view class="page empty" wx:else><view class="empty-title">这条路线暂不可用</view>可能已经下架，其他风景也值得一看。<button class="button" bindtap="routes">返回路线库</button></view>
-<city-guide route-id="{{route ? route.id : ''}}" raised="{{true}}"/>
+<city-guide id="city-guide" route-id="{{route ? route.id : ''}}" raised="{{true}}"/>

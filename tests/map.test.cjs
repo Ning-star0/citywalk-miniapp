@@ -293,3 +293,18 @@ test('地铁入口使用当前草案显示配置且可打开路线，非法输�
  page.onMetroTap({currentTarget:{dataset:{station:'不存在的站'}}});assert.equal(page.data.metroRoutes.length,0);
  page.onMetroTap({currentTarget:{dataset:{station:'全部'}}});assert.equal(page.data.station,'');assert.equal(page.data.metroRoutes,null);assert.match(page.data.message,/请选择/);
 });
+
+
+test('地图视野为边缘标记留白，不添加标记或路线，也不阻碍选点聚焦',()=>{
+ const {viewportPoints}=require('../miniprogram/services/map-viewport');
+ const points=[{latitude:26.568275,longitude:106.70607},{latitude:26.571358,longitude:106.719721}];
+ const before=JSON.stringify(points),bounds=viewportPoints(points);
+ assert.ok(bounds[0].latitude<points[0].latitude&&bounds[0].longitude<points[0].longitude);
+ assert.ok(bounds[1].latitude>points[1].latitude&&bounds[1].longitude>points[1].longitude);
+ assert.equal(JSON.stringify(points),before);
+ assert.deepEqual(viewportPoints([]),[]);assert.deepEqual(viewportPoints([points[0]]),[points[0]]);
+ const page=mapPage();page.onLoad({id:'gyr_001'});
+ assert.ok(page.data.mapIncludePoints[0].latitude<page.data.view.includePoints[0].latitude);
+ assert.equal(page.data.view.markers.length,2);assert.equal(page.data.view.polyline.length,0);
+ page.select('gyp_002');assert.equal(page.data.mapIncludePoints.length,0);assert.equal(page.data.scale,16);
+});

@@ -1,7 +1,8 @@
+const {viewportPoints}=require('../../services/map-viewport');
 const { noticeOf } = require('../../services/route-presentation');
 const maps = require('../../services/map'), repo = require('../../services/catalog'), config = require('../../config');
 Page({
-  data: { view: null, stops: [], selected: null, message: '', routes: [], routeIndex: 0, start: null, end: null, scale: 14, navBusy: false, guideOpen: false, mapFailed: false, orderLine: [], metros: [], station: '', metroRoutes: null, includeDrafts: config.includeDrafts },
+  data: { mapIncludePoints: [], view: null, stops: [], selected: null, message: '', routes: [], routeIndex: 0, start: null, end: null, scale: 14, navBusy: false, guideOpen: false, mapFailed: false, orderLine: [], metros: [], station: '', metroRoutes: null, includeDrafts: config.includeDrafts },
   onLoad(options = {}) {
     const routes = [{ id: '', name: '全部城市点位' }, ...repo.list({ includeDrafts: config.includeDrafts }).map(({ id, name }) => ({ id, name }))];
     const direct = options.id && repo.detail(options.id);
@@ -12,12 +13,12 @@ Page({
   },
   loadRoute(id) {
     const result = id ? maps.routeView(id) : maps.allPointsView();
-    if (!result.ok) { this.setData({ view: null, stops: [], selected: null, start: null, end: null, mapFailed: false, orderLine: [], message: result.message }); return; }
+    if (!result.ok) { this.setData({ mapIncludePoints: [], view: null, stops: [], selected: null, start: null, end: null, mapFailed: false, orderLine: [], message: result.message }); return; }
     const route = id ? repo.detail(id) : null, stops = route ? route.stops : [];
     const endpoint = stop => stop ? { name: stop.point.name, mapped: result.data.markers.some(m => m.pointId === stop.pointId) } : null;
     const hint = result.data.orderHint;
     const orderLine = []; // 用户已确认真实底图+微信地图规划，页面不绘制顺序示意线。
-    this.setData({ view: result.data, stops, selected: null, message: '', scale: 14, navBusy: false, guideOpen: false, mapFailed: false, orderLine,
+    this.setData({ mapIncludePoints: viewportPoints(result.data.includePoints), view: result.data, stops, selected: null, message: '', scale: 14, navBusy: false, guideOpen: false, mapFailed: false, orderLine,
       routeIndex: Math.max(0, this.data.routes.findIndex(r => r.id === id)), start: endpoint(stops[0]), end: endpoint(stops[stops.length - 1]) });
   },
   onMetroTap(e) {
@@ -51,7 +52,7 @@ Page({
       this.setData({ selected: data, message: '该点位暂缺可展示的线上坐标' }); return;
     }
     // 清空初始全路线边界，让中心切换到选中点；未落图点不改变地图位置。
-    this.setData({ selected: data, view: { ...view, center: { ...data.coordinates }, includePoints: [] }, scale: 16, message: '' });
+    this.setData({ mapIncludePoints: [], selected: data, view: { ...view, center: { ...data.coordinates }, includePoints: [] }, scale: 16, message: '' });
   },
   // 保留旧事件兼容，当前最低地图界面不展示未实现的导航按钮。
   async navigate(e) {
