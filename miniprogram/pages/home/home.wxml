@@ -1,5 +1,5 @@
 <view class="{{motionClass}} home">
- <view class="brand-row"><view class="brand"><image class="brand-mark" src="/assets/brand/avatar.png"/><view><view class="brand-name">微旅 </view></view></view><view class="city-badge"><view class="city-dot"></view>贵阳</view></view>
+ <view class="brand-row"><view class="brand"><image class="brand-mark" src="/assets/brand/avatar-jiaxiu-woodcut.png"/><view><view class="brand-name">微旅 </view></view></view><view class="city-badge"><view class="city-dot"></view>贵阳</view></view>
  <view class="hero-story"><image class="hero-story__image" src="/assets/photos/jiaxiu.jpg" mode="aspectFill"/><view class="hero-story__shade"></view><view class="hero-story__content"><view class="hero-story__title"><view>去街巷里，</view><view>发现贵阳。</view></view><button hover-class="motion-press" hover-stay-time="80" class="hero-story__button" bindtap="routes">发现城市路线 <image src="/assets/icons/arrow-white.png"/></button></view></view>
  <view class="home__body">
   <view class="searchbar"><icon type="search" size="16" color="#819183"/><input class="searchbar__input" value="{{keyword}}" placeholder="搜索路线或地点" placeholder-class="searchbar__ph" confirm-type="search" bindinput="search" bindconfirm="search"/><view wx:if="{{keyword}}" class="searchbar__clear" catchtap="clearKeyword">✕</view></view>
