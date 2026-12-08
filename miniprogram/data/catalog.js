@@ -1,9 +1,9 @@
 // 自动生成，请修改data/source/citywalk.xml
 module.exports = {
   "schemaVersion": 1,
-  "datasetVersion": "2026-12-07.1-integration",
+  "datasetVersion": "2026-12-08.1-integration",
   "city": "贵阳",
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-08",
   "points": [
     {
       "id": "gyp_001",
@@ -12,13 +12,17 @@ module.exports = {
       "category": "商圈/交通枢纽",
       "address": "云岩区延安中路与中华北路交叉口",
       "description": "老城老牌市中心，1/2号线换乘枢纽，夜市摊贩聚集，市井烟火气浓。",
-      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。",
-      "coordinates": null,
+      "notice": "小组整理的参考坐标（GCJ-02），待线上资料核对。所附链接为片区参考资料，商圈取点待核对。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.583721,
+        "longitude": 106.712044
+      },
       "sources": [
         {
-          "title": "公开地图站点信息",
-          "url": "https://ditu.amap.com/",
-          "checkedAt": "2026-12-02"
+          "title": "POILIST 贵阳购物类POI（喷水池区域）",
+          "url": "https://www.poilist.cn/poi-list-%E8%B4%AD%E7%89%A9-%E8%B4%B5%E9%98%B3/24",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -60,7 +64,7 @@ module.exports = {
       "category": "历史街区/文创小店",
       "address": "云岩区太平路",
       "description": "老房框架改造的咖啡馆、小店、清吧，新旧碰撞，白天安静傍晚热闹。",
-      "notice": "待核验：坐标与营业时间待现场走查回填。",
+      "notice": "待核验：坐标与营业时间待线上资料复核。",
       "coordinates": null,
       "sources": [
         {
@@ -155,13 +159,13 @@ module.exports = {
       "category": "历史遗迹",
       "address": "云岩区文昌街（文昌阁外侧）",
       "description": "环绕文昌阁的明代城墙残垣，可缓步登高眺望老城屋顶与街巷。",
-      "notice": "待核验：步道入口与开放范围待现场确认。",
+      "notice": "待线上资料复核：文昌阁本体与城墙残垣同址，公开资料无城墙残垣独立 POI 坐标，避免锚点当本体，坐标留空；来源已替换为具体页面，保持 draft。",
       "coordinates": null,
       "sources": [
         {
-          "title": "公开地图站点信息",
-          "url": "https://ditu.amap.com/",
-          "checkedAt": "2026-12-02"
+          "title": "腾讯地图公开POI（文昌阁）",
+          "url": "https://map.qq.com/m/detail/poi/poid=16118255309398979534",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -350,13 +354,17 @@ module.exports = {
       "category": "城市广场/滨河",
       "address": "南明区筑城路（南明河畔）",
       "description": "南明河畔的城市大广场，夜间有灯光与城市活动，作为路线收尾开阔通透。",
-      "notice": "待核验：广场范围与夜间活动待现场确认。",
-      "coordinates": null,
+      "notice": "小组整理的参考坐标（GCJ-02），待线上资料核对。高德地图搜索页可用于查找地点。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.569853,
+        "longitude": 106.710148
+      },
       "sources": [
         {
-          "title": "公开地图站点信息",
-          "url": "https://ditu.amap.com/",
-          "checkedAt": "2026-12-02"
+          "title": "高德地图搜索（筑城广场）",
+          "url": "https://www.amap.com/search?query=%E7%AD%91%E5%9F%8E%E5%B9%BF%E5%9C%BA",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -398,7 +406,7 @@ module.exports = {
       "category": "自然观览/动物",
       "address": "黔灵山公园内入园约10分钟处",
       "description": "上百只野生猕猴，可近距离观察；勿外露食物、不触摸挑逗。",
-      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。",
+      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待线上资料复核。",
       "coordinates": null,
       "sources": [
         {
@@ -420,7 +428,7 @@ module.exports = {
       "category": "登山步道",
       "address": "黔灵山公园内（南门—弘福寺）",
       "description": "通往弘福寺的登山石阶，沿途摩崖石刻与林荫，体力有限可改乘索道。",
-      "notice": "待核验：步道里程与路况待现场走查。",
+      "notice": "待核验：步道里程与路况待线上资料复核。",
       "coordinates": null,
       "sources": [
         {
@@ -776,13 +784,17 @@ module.exports = {
       "category": "城市公园入口",
       "address": "观山湖区林城东路",
       "description": "超大城市公园主入口，环湖绿道平缓，东门沿湖一带有大草坪。",
-      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。",
-      "coordinates": null,
+      "notice": "小组整理的参考坐标（GCJ-02），待线上资料核对。所附链接为公园参考资料，东门具体位置待核对。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.634997,
+        "longitude": 106.639424
+      },
       "sources": [
         {
-          "title": "POILIST坐标与省政府公开资料",
-          "url": "https://www.guiyang.gov.cn/",
-          "checkedAt": "2026-12-02"
+          "title": "去哪儿景点页（观山湖公园）",
+          "url": "https://touch.go.qunar.com/poi/7587868",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -946,13 +958,17 @@ module.exports = {
       "category": "公园出口/接驳点",
       "address": "观山湖区观山湖公园西侧",
       "description": "公园西侧出口，靠近公交与地铁接驳，作为路线收尾返回城区。",
-      "notice": "待核验：出口位置与接驳线路待现场确认；与 gyp_038 段候选直线约1.5km，按约4km/h估算步行约25分钟，耗时与路径待现场复核，候选坐标非实测。",
-      "coordinates": null,
+      "notice": "小组整理的参考坐标（GCJ-02），待线上资料核对。西侧出口的具体位置与参考链接待核对。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.640262,
+        "longitude": 106.626986
+      },
       "sources": [
         {
-          "title": "公开地图站点信息",
-          "url": "https://ditu.amap.com/",
-          "checkedAt": "2026-12-02"
+          "title": "贵州省政府网站公开资料",
+          "url": "https://www.guizhou.gov.cn/dcgz/rwgz/rmjd/202603/t20260319_89887132.html",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -968,13 +984,17 @@ module.exports = {
       "category": "湿地绿道入口",
       "address": "花溪区花溪大道北段",
       "description": "湿地公园北入口，绿道起点，出城后田园视野开阔。",
-      "notice": "待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待现场走查回填。",
-      "coordinates": null,
+      "notice": "小组整理的参考坐标（GCJ-02），待线上资料核对。所附链接为景区参考资料，北入口具体位置待核对。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.490166,
+        "longitude": 106.675131
+      },
       "sources": [
         {
-          "title": "省政府公开资料与抖音攻略",
-          "url": "https://www.guiyang.gov.cn/",
-          "checkedAt": "2026-12-02"
+          "title": "去哪儿景点页（十里河滩）",
+          "url": "https://touch.go.qunar.com/poi/7644792",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -1034,7 +1054,7 @@ module.exports = {
       "category": "滨河步道",
       "address": "花溪区花溪河（十里河滩—花溪公园）",
       "description": "沿花溪河的亲水河滨步道，串联河滩与花溪公园，河水清澈。",
-      "notice": "待核验：步道连通性待现场走查。",
+      "notice": "待核验：步道连通性待线上资料复核。",
       "coordinates": null,
       "sources": [
         {
@@ -1134,13 +1154,13 @@ module.exports = {
       "category": "观景平台/滨河",
       "address": "花溪区花溪河十字街下游段",
       "description": "花溪河畔日落观景点，傍晚晚风散步，作为田园线收尾。",
-      "notice": "待核验：观景点位置与日落朝向待现场确认。",
+      "notice": "待线上资料复核：公开报道仅描述花溪河畔机位，无独立 POI 坐标，坐标留空；来源已替换为具体页面，保持 draft。",
       "coordinates": null,
       "sources": [
         {
-          "title": "公开地图站点信息",
-          "url": "https://ditu.amap.com/",
-          "checkedAt": "2026-12-02"
+          "title": "贵阳网/贵州省政府公开报道（花溪河畔观景）",
+          "url": "https://www.guizhou.gov.cn/dcgz/rwgz/rmjd/202603/t20260319_89887132.html",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -1156,13 +1176,13 @@ module.exports = {
       "category": "历史遗迹/步道",
       "address": "云岩区文昌街8号",
       "description": "沿文昌阁城墙残垣缓步，俯瞰老城街巷，串联老城人文起点。",
-      "notice": "待核验：步道可达性待现场确认。",
+      "notice": "待线上资料复核：文昌阁本体与城墙步道同址，公开资料无城墙步道独立 POI 坐标，避免锚点当本体，坐标留空；来源已替换为具体页面，保持 draft。",
       "coordinates": null,
       "sources": [
         {
-          "title": "公开地图站点信息",
-          "url": "https://ditu.amap.com/",
-          "checkedAt": "2026-12-02"
+          "title": "腾讯地图公开POI（文昌阁）",
+          "url": "https://map.qq.com/m/detail/poi/poid=16118255309398979534",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -1178,7 +1198,7 @@ module.exports = {
       "category": "文物古迹/人文",
       "address": "云岩区扶风山麓（螺丝湾路）",
       "description": "王阳明讲学相关祠宇，古树参天、清幽雅致，黔中王学人文地标。",
-      "notice": "待核验：坐标为公开地图引述（gcj02，非实测），部位：阳明祠西南门；入口位置、步行连通性与开放信息待现场走查回填；现有来源为政务媒体介绍页，国保名录（阳明洞和阳明祠）官方页待补。",
+      "notice": "待核验：坐标为公开地图引述（gcj02，非实测），部位：阳明祠西南门；入口位置、步行连通性与开放信息待线上资料复核；现有来源为政务媒体介绍页，国保名录（阳明洞和阳明祠）官方页待补。",
       "coordinates": {
         "system": "gcj02",
         "latitude": 26.583646,
@@ -1204,7 +1224,7 @@ module.exports = {
       "category": "登山步道/自然",
       "address": "云岩区扶风山",
       "description": "连接阳明祠与城区的缓坡林道，林木葱郁，安静少人。",
-      "notice": "待核验：林道路线与坡度待现场走查。",
+      "notice": "待核验：林道路线与坡度待线上资料复核。",
       "coordinates": null,
       "sources": [
         {
@@ -1300,13 +1320,17 @@ module.exports = {
       "category": "历史街区",
       "address": "南明区翠微巷（甲秀楼侧）",
       "description": "甲秀楼旁的翠微巷老街，民居院落与巷弄保留老城慢逛氛围。",
-      "notice": "待核验：巷内点位待现场确认。",
-      "coordinates": null,
+      "notice": "小组整理的参考坐标（GCJ-02），待线上资料核对。所附链接为街区游览参考资料，巷道取点待核对。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.570139,
+        "longitude": 106.718032
+      },
       "sources": [
         {
-          "title": "公开地图站点信息",
-          "url": "https://ditu.amap.com/",
-          "checkedAt": "2026-12-02"
+          "title": "甲秀楼与周边游览资料",
+          "url": "https://www.guizhoutour.com/jiaxiulou-gonglue.html",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -1322,13 +1346,13 @@ module.exports = {
       "category": "亲子活动/草坪",
       "address": "观山湖区观山湖公园内",
       "description": "公园内大草坪亲子活动区，空间开阔，适合家庭野餐与儿童跑动。",
-      "notice": "待核验：活动区位置与设施待现场确认。",
+      "notice": "待线上资料复核：活动区在观山湖公园内，无独立 POI 坐标，坐标留空；来源已替换为具体页面，保持 draft。",
       "coordinates": null,
       "sources": [
         {
-          "title": "公开地图站点信息",
-          "url": "https://ditu.amap.com/",
-          "checkedAt": "2026-12-02"
+          "title": "去哪儿公开POI（观山湖公园）",
+          "url": "https://touch.go.qunar.com/poi/7587868",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -1344,13 +1368,13 @@ module.exports = {
       "category": "亲子游乐",
       "address": "观山湖公园内近湖区",
       "description": "近湖区的沙水游乐区域，儿童互动性强，家长可一旁休憩。",
-      "notice": "待核验：设施位置与开放情况待现场确认。",
+      "notice": "待线上资料复核：游乐区在观山湖公园内，无独立 POI 坐标，坐标留空；来源已替换为具体页面，保持 draft。",
       "coordinates": null,
       "sources": [
         {
-          "title": "公开地图站点信息",
-          "url": "https://ditu.amap.com/",
-          "checkedAt": "2026-12-02"
+          "title": "去哪儿公开POI（观山湖公园）",
+          "url": "https://touch.go.qunar.com/poi/7587868",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -1366,13 +1390,13 @@ module.exports = {
       "category": "休闲草坪",
       "address": "观山湖公园内东侧",
       "description": "开阔大草坪野餐区，树荫充足，可铺垫野餐、家庭休闲。",
-      "notice": "待核验：草坪区域与野餐规定待现场确认。",
+      "notice": "待线上资料复核：公开报道仅描述方竹门片区临湖草坪，无独立 POI 坐标，坐标留空；来源已替换为具体页面，保持 draft。",
       "coordinates": null,
       "sources": [
         {
-          "title": "省政府公开资料",
-          "url": "https://www.guiyang.gov.cn/",
-          "checkedAt": "2026-12-02"
+          "title": "贵阳网公开报道（观山湖公园方竹门片区临湖草坪）",
+          "url": "https://www.gywb.cn/pages/web/2026/12/02/9dc58b2fc20740ae80295f8ce52365d7.html",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -1388,13 +1412,13 @@ module.exports = {
       "category": "滨河步道",
       "address": "观山湖公园内湖岸",
       "description": "临湖岸的平缓步道，湖面视野开阔，亲子慢走不累。",
-      "notice": "待核验：步道位置待现场确认。",
+      "notice": "待线上资料复核：湖岸步道为公园内线状要素，无独立 POI 坐标，坐标留空；来源已替换为具体页面，保持 draft。",
       "coordinates": null,
       "sources": [
         {
-          "title": "公开地图站点信息",
-          "url": "https://ditu.amap.com/",
-          "checkedAt": "2026-12-02"
+          "title": "去哪儿公开POI（观山湖公园）",
+          "url": "https://touch.go.qunar.com/poi/7587868",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -1410,13 +1434,17 @@ module.exports = {
       "category": "公共文化/亲子科普",
       "address": "观山湖区林城东路107号",
       "description": "博物馆古生物王国与民族展陈适合亲子研学，室内避雨避暑。",
-      "notice": "待核验：与 gyp_035 同址；具体来源与实测坐标按 #12 补齐；子点位边界待现场确认，不单独计为独立场所。",
-      "coordinates": null,
+      "notice": "小组整理的参考坐标（GCJ-02），待线上资料核对。该点为贵州省博物馆同址子点位，馆区位置待核对。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.647145,
+        "longitude": 106.643063
+      },
       "sources": [
         {
-          "title": "贵州省政府公开资料（栏目索引页，待补具体POI/公告）",
-          "url": "https://www.guizhou.gov.cn/zwgk/zdlygk/whty/index.html",
-          "checkedAt": "2026-12-02"
+          "title": "贵州省博物馆网站入口",
+          "url": "https://ww.gzmuseum.com/",
+          "checkedAt": "2026-12-07"
         }
       ],
       "photoTags": [
@@ -1488,7 +1516,7 @@ module.exports = {
       "walkingMinutes": 37,
       "stayingMinutes": 235,
       "totalMinutes": 272,
-      "notice": "距离与耗时为估算值，步行连通性待现场走查；开放情况以现场为准。",
+      "notice": "距离与耗时为估算值，步行连通性待线上资料复核；开放情况以现场为准。",
       "sources": [
         {
           "title": "携程/抖音公开攻略整理",
