@@ -1,0 +1,16 @@
+// The pager is non-circular. The first panel's left edge is an absolute
+// reference even when a drag is reversed or a tap skips the middle tab.
+function paint(owner, progress) {
+  var line = owner.selectComponent('.main-tabs__indicator')
+  if (line) line.setStyle({transform: 'translateX(' + (Math.max(0, Math.min(2, progress)) * 100) + '%)'})
+}
+function track(event, owner) {
+  var first = owner.selectComponent('.main-tabs__first')
+  if (!first) return
+  var rect = first.getBoundingClientRect()
+  if (rect && rect.width > 0) paint(owner, -rect.left / rect.width)
+}
+function finish(event, owner) {
+  paint(owner, event.detail.current)
+}
+module.exports = {track:track, finish:finish}

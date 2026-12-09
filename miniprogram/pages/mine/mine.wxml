@@ -1,1 +1,2 @@
+<wxs module="indicator" src="../../services/tab-indicator.wxs"/>
 <include src="../home/main-tabs.wxml"/>

@@ -8,8 +8,14 @@ const tabs = [
 ];
 
 function mainPage(initialTab) {
+  const initialIndex = Math.max(0, tabs.findIndex(tab => tab.id === initialTab));
   return {
-    data: { tabs, current: tabs.findIndex(tab => tab.id === initialTab) },
+    data: { tabs, current: initialIndex, initialIndex },
+    onSwiperChange({detail}) {
+      // Programmatic changes were already applied on tap. Ignore their echoes.
+      const index = detail.current;
+      if (detail.source === 'touch' && tabs[index] && index !== this.data.current) this.setData({current:index});
+    },
     onShow() {
       // The controller refreshes on activation. Refresh it again when returning
       // from a detail page, where favorites, check-ins or history may have changed.

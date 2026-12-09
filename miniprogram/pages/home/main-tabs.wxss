@@ -2,9 +2,8 @@
 .main-tabs__viewport{flex:1;min-height:0;height:auto;background:var(--color-bg)}
 .main-tabs__viewport main-home,.main-tabs__viewport main-routes,.main-tabs__viewport main-mine{display:block;height:100%}
 .main-tabs__bar{position:relative;z-index:30;display:flex;flex:none;border-top:1rpx solid #e4e8df;background:#fff;padding:4rpx 0 env(safe-area-inset-bottom)}
-.main-tabs__indicator{position:absolute;left:0;top:0;width:33.333%;display:flex;justify-content:center;pointer-events:none;transition:transform 280ms cubic-bezier(.25,.7,.2,1)}
+.main-tabs__indicator{position:absolute;left:0;top:0;width:33.333%;display:flex;justify-content:center;pointer-events:none;will-change:transform}
 .main-tabs__indicator>view{width:44rpx;height:4rpx;border-radius:3rpx;background:var(--color-primary)}
 .main-tabs__tab{flex:1;min-width:0;height:98rpx;margin:0;padding:10rpx 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5rpx;line-height:1.2;font-size:21rpx;color:#64766e;background:transparent}
 .main-tabs__tab--active{color:var(--color-primary);font-weight:650}
 .main-tabs__tab image{display:block;width:43rpx;height:43rpx}
-@media (prefers-reduced-motion:reduce){.main-tabs__indicator{transition:none}}
