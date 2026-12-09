@@ -21,8 +21,12 @@ beforeEach(()=>{
 afterEach(()=>{repo.replace(dataset);delete global.wx;});
 function page(name){
  const file=path.join(__dirname,'../miniprogram/pages',name,name+'.js');let def;
- vm.runInNewContext(fs.readFileSync(file,'utf8'),{require:createRequire(file),Page:d=>{def=d;},wx,getApp:()=>app},{filename:file});
- const instance={data:copy(def.data),setData(p){Object.assign(this.data,p);}};
+ if (['home','routes','mine'].includes(name)) {
+  def = require('../miniprogram/components/main-' + name + '/controller')(wx, () => app);
+ } else {
+  vm.runInNewContext(fs.readFileSync(file,'utf8'),{require:createRequire(file),Page:d=>{def=d;},wx,getApp:()=>app},{filename:file});
+ }
+ const instance={data:copy(def.data),triggerEvent(name,{id}){if(name==='tabselect') navigations.push('/pages/'+id+'/'+id);},setData(p){Object.assign(this.data,p);}};
  for(const[k,v]of Object.entries(def))if(typeof v==='function')instance[k]=v.bind(instance);
  return instance;
 }

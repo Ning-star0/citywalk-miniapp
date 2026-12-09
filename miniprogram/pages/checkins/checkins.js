@@ -1,3 +1,4 @@
+const { openMainTab } = require('../../services/main-tabs');
 const {withMotion}=require('../../services/motion');
 const {coverOf}=require('../../services/route-presentation');
 const repo=require('../../services/catalog'),checkins=require('../../features/checkins/index.js'),photos=require('../../features/photos/index.js'),cards=require('../../features/share-card/index.js');
@@ -63,5 +64,5 @@ Page(withMotion({
  previewCard(){if(this.data.posterPath)wx.previewImage({urls:[this.data.posterPath]});},
  async saveCard(){if(this.data.busy)return;this.setData({busy:true});try{const result=await cards.save(this.data.posterPath);if(this.alive)this.setData({message:result.message});}finally{if(this.alive)this.setData({busy:false});}},
  onShareAppMessage(){return this.data.route?{title:this.data.route.name,path:'/pages/detail/detail?id='+encodeURIComponent(this.id)}:{title:'贵阳城市微旅',path:'/pages/home/home'};},
- routes(){wx.switchTab({url:'/pages/routes/routes'});}
+ routes(){openMainTab('routes');}
 }));

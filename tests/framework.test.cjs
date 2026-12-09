@@ -70,8 +70,12 @@ function page(name){
  const values=new Map();
  const app={globalData:{}},wx={getStorageSync:k=>values.has(k)?copy(values.get(k)):'',setStorageSync:(k,v)=>values.set(k,copy(v)),navigateTo(){},switchTab(){},showToast(){}};
  global.wx=wx;let def;
- vm.runInNewContext(fs.readFileSync(file,'utf8'),{require:createRequire(file),Page:d=>{def=d;},wx,getApp:()=>app},{filename:file});
- const instance={data:copy(def.data),setData(patch){Object.assign(this.data,patch);}};
+ if (['home','routes','mine'].includes(name)) {
+  def = require('../miniprogram/components/main-' + name + '/controller')(wx, () => app);
+ } else {
+  vm.runInNewContext(fs.readFileSync(file,'utf8'),{require:createRequire(file),Page:d=>{def=d;},wx,getApp:()=>app},{filename:file});
+ }
+ const instance={data:copy(def.data),triggerEvent(){},setData(patch){Object.assign(this.data,patch);}};
  for(const [key,value]of Object.entries(def))if(typeof value==='function')instance[key]=value.bind(instance);
  return {instance,app,wx};
 }
@@ -133,7 +137,7 @@ test('路线卡片保留open事件，页面依赖均已声明',()=>{
  let event;component.methods.open.call({data:{route:{id:'gyr_001'}},triggerEvent:(name,data)=>{event={name,data};}});
  assert.equal(event.name,'open');assert.equal(event.data.id,'gyr_001');
  for(const name of ['home','routes','mine']){
-  const config=JSON.parse(fs.readFileSync(path.join(root,'pages',name,name+'.json'),'utf8'));
+  const config=JSON.parse(fs.readFileSync(path.join(root,'components','main-'+name,name+'.json'),'utf8'));
   assert.equal(config.usingComponents['route-card'],'/components/route-card/route-card');
  }
 });

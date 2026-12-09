@@ -1,1 +1,9 @@
-{"navigationBarTitleText":"贵阳城市微旅","usingComponents":{"route-card":"/components/route-card/route-card"}}
+{
+  "navigationBarTitleText": "城市微旅",
+  "disableScroll": true,
+  "usingComponents": {
+    "main-home": "/components/main-home/home",
+    "main-routes": "/components/main-routes/routes",
+    "main-mine": "/components/main-mine/mine"
+  }
+}

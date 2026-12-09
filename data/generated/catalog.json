@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "datasetVersion": "2026-12-08.2-integration",
+  "datasetVersion": "2026-12-09.1-integration",
   "city": "贵阳",
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-09",
   "points": [
     {
       "id": "gyp_001",
@@ -1492,8 +1492,8 @@
       "name": "老城烟火慢行线",
       "district": "喷水池—大十字商圈",
       "metroStation": "地铁1/2号线喷水池站",
-      "summary": "一条线集齐老城繁华、老街巷弄与本地小吃，平地慢走不费腿。",
-      "distanceKm": 2.1,
+      "summary": "从喷水池出发，先逛太平路与大十字，沿省府路走到民生路觅食，最后到文昌阁和老城墙。",
+      "distanceKm": 2.0,
       "distanceKind": "estimate",
       "tags": [
         "老城",
@@ -1509,33 +1509,33 @@
         },
         {
           "order": 2,
-          "pointId": "gyp_002",
-          "stayMinutes": 60,
-          "walkMinutesFromPrevious": 8
+          "pointId": "gyp_003",
+          "stayMinutes": 45,
+          "walkMinutesFromPrevious": 4
         },
         {
           "order": 3,
-          "pointId": "gyp_003",
-          "stayMinutes": 45,
+          "pointId": "gyp_004",
+          "stayMinutes": 20,
           "walkMinutesFromPrevious": 7
         },
         {
           "order": 4,
-          "pointId": "gyp_004",
-          "stayMinutes": 20,
-          "walkMinutesFromPrevious": 6
+          "pointId": "gyp_005",
+          "stayMinutes": 30,
+          "walkMinutesFromPrevious": 7
         },
         {
           "order": 5,
-          "pointId": "gyp_005",
-          "stayMinutes": 30,
-          "walkMinutesFromPrevious": 6
+          "pointId": "gyp_002",
+          "stayMinutes": 60,
+          "walkMinutesFromPrevious": 4
         },
         {
           "order": 6,
           "pointId": "gyp_006",
           "stayMinutes": 35,
-          "walkMinutesFromPrevious": 7
+          "walkMinutesFromPrevious": 6
         },
         {
           "order": 7,
@@ -1544,15 +1544,20 @@
           "walkMinutesFromPrevious": 3
         }
       ],
-      "walkingMinutes": 37,
+      "walkingMinutes": 31,
       "stayingMinutes": 235,
-      "totalMinutes": 272,
-      "notice": "距离与耗时为估算值，步行连通性待线上资料复核；开放情况以现场为准。",
+      "totalMinutes": 266,
+      "notice": "里程和耗时按线上点位估算。实际走法以微信地图的步行导航和当日通行为准。",
       "sources": [
         {
-          "title": "携程/抖音公开攻略整理",
-          "url": "https://m.ctrip.com/",
-          "checkedAt": "2026-12-02"
+          "title": "动静贵州：太平路毗邻喷水池，连接中华中路与省府路",
+          "url": "https://www.gzstv.com/a/af0c18dc8e4c4f4a9bf5718ffab26566",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "title": "玉屏网：省府路、民生路与文昌阁历史文化街区",
+          "url": "https://www.yp.gov.cn/contents/2026/09/21/receive-8306cdd9-b5a3-4ebc-bc76-57003668d510.html",
+          "checkedAt": "2026-12-09"
         }
       ],
       "profile": {

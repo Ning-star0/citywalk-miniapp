@@ -14,8 +14,12 @@ beforeEach(()=>{
 afterEach(()=>{repo.replace(initial);delete global.wx;});
 function page(name){
  const file=path.join(__dirname,'../miniprogram/pages',name,name+'.js');let def;
- vm.runInNewContext(fs.readFileSync(file,'utf8'),{require:createRequire(file),Page:d=>{def=d;},wx,getApp:()=>app},{filename:file});
- const instance={data:copy(def.data),setData(p,done){Object.assign(this.data,p);if(done)done();}};
+ if (['home','routes','mine'].includes(name)) {
+  def = require('../miniprogram/components/main-' + name + '/controller')(wx, () => app);
+ } else {
+  vm.runInNewContext(fs.readFileSync(file,'utf8'),{require:createRequire(file),Page:d=>{def=d;},wx,getApp:()=>app},{filename:file});
+ }
+ const instance={data:copy(def.data),triggerEvent(name,{id}){if(name==='tabselect') links.push('/pages/'+id+'/'+id);},setData(p,done){Object.assign(this.data,p);if(done)done();}};
  for(const[k,v]of Object.entries(def))if(typeof v==='function')instance[k]=v.bind(instance);
  return instance;
 }
@@ -33,10 +37,12 @@ test('点击探索片区清除旧关键词，渲染片区路线后滚到路线�
  assert.equal(repo.replace(initial).ok,true);
  const home=page('home');home.onShow();home.setData({keyword:'旧搜索'});
  const area=home.data.areaEntries.find(entry=>entry.count>0);
- let calls=0;
- wx.pageScrollTo=options=>{
-  calls++;assert.equal(options.selector,'#route-inspiration');assert.ok(options.duration>0);
-  assert.equal(home.data.area,area.key);assert.equal(home.data.keyword,'');assert.ok(home.data.sections[0].list.length>0);
+ let calls=0;const setData=home.setData;
+ home.setData=(patch,done)=>{
+  setData.call(home,patch,done);
+  if(patch.jumpTarget==='route-inspiration'){
+   calls++;assert.equal(home.data.area,area.key);assert.equal(home.data.keyword,'');assert.ok(home.data.sections[0].list.length>0);
+  }
  };
  home.exploreArea(selected(area.key));home.exploreArea(selected(area.key));assert.equal(calls,2);
  home.exploreArea(selected('未知片区'));assert.equal(calls,2);
@@ -64,7 +70,7 @@ test('首页进路线库传当前片区和关键词，清除原有隐藏条件',
 });
 test('列表星标持久化后跨页刷新，下架收藏可见且只在主动移除后删除',()=>{
  const routes=page('routes');routes.onShow();routes.favorite(favorite('gyr_001'));assert.equal(routes.data.results.find(r=>r.id==='gyr_001').saved,true);
- const home=page('home');home.onShow();home.search({detail:{value:fixture.routes[0].name}});assert.equal(home.data.results.find(r=>r.id==='gyr_001').saved,true);
+ const home=page('home');home.onShow();home.search({detail:{value:fixture.routes[0].name}});home.onUnload();home.refresh();assert.equal(home.data.results.find(r=>r.id==='gyr_001').saved,true);
  const next=copy(fixture);next.routes=next.routes.filter(r=>r.id!=='gyr_001');repo.replace(next);
  const mine=page('mine');mine.onShow();assert.equal(mine.data.routes[0].unavailable,true);assert.deepEqual(favorites.list(),['gyr_001']);
  mine.favorite(favorite('gyr_001'));assert.equal(mine.data.routes.length,0);assert.deepEqual(favorites.list(),[]);
@@ -81,7 +87,7 @@ test('已知路线使用授权实景封面，加载失败隐藏图片且收藏�
  const file=path.join(__dirname,'../miniprogram/components/route-card/route-card.js');let def;
  vm.runInNewContext(fs.readFileSync(file,'utf8'),{require:createRequire(file),Component:d=>{def=d;}});
  const events=[],instance={data:{route:fixture.routes[0]},setData(p){Object.assign(this.data,p);},triggerEvent:(name,data)=>events.push({name,data})};
- def.observers.route.call(instance,fixture.routes[0]);assert.equal(instance.data.cover,'/assets/photos/wenchang.jpg');
+ def.observers.route.call(instance,fixture.routes[0]);assert.equal(instance.data.cover,'/assets/photos/taiping.jpg');
  def.observers.route.call(instance,{...fixture.routes[0],profile:{cover:'https://example.com/cover.jpg',difficulty:'easy'}});assert.equal(instance.data.cover,'https://example.com/cover.jpg');assert.equal(instance.data.difficulty,'轻松');
  def.methods.coverError.call(instance);assert.equal(instance.data.coverFailed,true);def.methods.favorite.call(instance);assert.equal(events.length,1);assert.equal(events[0].name,'favorite');assert.equal(events[0].data.id,'gyr_001');
  const {coverOf}=require('../miniprogram/services/route-presentation');assert.equal(coverOf({profile:{cover:'http://example.com/a.png'}}),'');assert.equal(coverOf({profile:{cover:'/assets/../a.png'}}),'');

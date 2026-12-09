@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<citywalk schemaVersion="1" datasetVersion="2026-12-08.2-integration" city="贵阳" updatedAt="2026-12-08">
+<citywalk schemaVersion="1" datasetVersion="2026-12-09.1-integration" city="贵阳" updatedAt="2026-12-09">
 <!-- 任务B 数据调查填充；verified 为已人工核验并附来源，draft 为待线上资料复核。距离与耗时为估算值，不构成实时出行承诺。 -->
   <points>
     <point id="gyp_001" status="verified">
@@ -580,20 +580,23 @@
       <name>老城烟火慢行线</name>
       <district>喷水池—大十字商圈</district>
       <metroStation>地铁1/2号线喷水池站</metroStation>
-      <summary>一条线集齐老城繁华、老街巷弄与本地小吃，平地慢走不费腿。</summary>
-      <distanceKm unit="km" kind="estimate">2.1</distanceKm>
+      <summary>从喷水池出发，先逛太平路与大十字，沿省府路走到民生路觅食，最后到文昌阁和老城墙。</summary>
+      <distanceKm unit="km" kind="estimate">2.0</distanceKm>
       <tags><tag>老城</tag><tag>美食</tag><tag>街巷</tag></tags>
       <stops>
         <stop order="1" pointRef="gyp_001" stayMinutes="30" walkMinutesFromPrevious="0" />
-        <stop order="2" pointRef="gyp_002" stayMinutes="60" walkMinutesFromPrevious="8" />
-        <stop order="3" pointRef="gyp_003" stayMinutes="45" walkMinutesFromPrevious="7" />
-        <stop order="4" pointRef="gyp_004" stayMinutes="20" walkMinutesFromPrevious="6" />
-        <stop order="5" pointRef="gyp_005" stayMinutes="30" walkMinutesFromPrevious="6" />
-        <stop order="6" pointRef="gyp_006" stayMinutes="35" walkMinutesFromPrevious="7" />
+        <stop order="2" pointRef="gyp_003" stayMinutes="45" walkMinutesFromPrevious="4" />
+        <stop order="3" pointRef="gyp_004" stayMinutes="20" walkMinutesFromPrevious="7" />
+        <stop order="4" pointRef="gyp_005" stayMinutes="30" walkMinutesFromPrevious="7" />
+        <stop order="5" pointRef="gyp_002" stayMinutes="60" walkMinutesFromPrevious="4" />
+        <stop order="6" pointRef="gyp_006" stayMinutes="35" walkMinutesFromPrevious="6" />
         <stop order="7" pointRef="gyp_007" stayMinutes="15" walkMinutesFromPrevious="3" />
       </stops>
-      <notice>距离与耗时为估算值，步行连通性待线上资料复核；开放情况以现场为准。</notice>
-      <sources><source url="https://m.ctrip.com/" checkedAt="2026-12-02">携程/抖音公开攻略整理</source></sources>
+      <notice>里程和耗时按线上点位估算。实际走法以微信地图的步行导航和当日通行为准。</notice>
+      <sources>
+        <source url="https://www.gzstv.com/a/af0c18dc8e4c4f4a9bf5718ffab26566" checkedAt="2026-12-09">动静贵州：太平路毗邻喷水池，连接中华中路与省府路</source>
+        <source url="https://www.yp.gov.cn/contents/2026/09/21/receive-8306cdd9-b5a3-4ebc-bc76-57003668d510.html" checkedAt="2026-12-09">玉屏网：省府路、民生路与文昌阁历史文化街区</source>
+      </sources>
       <profile>
         <area>老城核心（喷水池）</area>
         <businessDistrict>喷水池商圈</businessDistrict>

@@ -4,8 +4,8 @@ const repo=require('../miniprogram/services/catalog'),maps=require('../miniprogr
 const initial=repo.snapshot(),fixture=require('./fixtures/catalog.json'),copy=v=>JSON.parse(JSON.stringify(v));
 beforeEach(()=>{repo.replace(fixture);});afterEach(()=>{repo.replace(initial);delete global.wx;});
 test('所有随包实景图片保留可用许可、来源、作者和与文件一致的哈希',()=>{
- const permitted=new Set(['CC BY 2.0','CC BY 3.0','CC BY-SA 4.0','Public domain']);
- assert.equal(media.length,6);
+ const permitted=new Set(['CC BY 2.0','CC BY 3.0','CC BY-SA 4.0','CC BY-SA 3.0','CC BY-SA 2.5','Public domain']);
+ assert.ok(media.length>6);
  for(const item of media){assert.ok(permitted.has(item.license));assert.ok(item.author);assert.match(item.source,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);assert.match(item.licenseUrl,/^https:\/\/creativecommons\.org\//);
  const raw=fs.readFileSync(path.join(__dirname,'../miniprogram',item.path));assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),item.sha256);}
 });

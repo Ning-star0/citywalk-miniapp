@@ -1,0 +1,16 @@
+<view class="main-tabs">
+  <swiper class="main-tabs__viewport" current="{{current}}" duration="{{280}}" circular disable-touch="{{true}}">
+    <swiper-item aria-hidden="{{current !== 0}}"><main-home id="main-home" active="{{current === 0}}" bind:tabselect="selectTab"/></swiper-item>
+    <swiper-item aria-hidden="{{current !== 1}}"><main-routes id="main-routes" active="{{current === 1}}"/></swiper-item>
+    <swiper-item aria-hidden="{{current !== 2}}"><main-mine id="main-mine" active="{{current === 2}}" bind:tabselect="selectTab"/></swiper-item>
+  </swiper>
+  <view class="main-tabs__bar" role="tablist" aria-label="主导航">
+    <view class="main-tabs__indicator" style="transform:translateX({{current * 100}}%)"><view/></view>
+    <button class="main-tabs__tab {{index === current ? 'main-tabs__tab--active' : ''}}" wx:for="{{tabs}}" wx:key="id"
+      data-id="{{item.id}}" bindtap="selectTab" role="tab" aria-selected="{{index === current}}" hover-class="motion-press">
+      <image src="/assets/icons/{{item.icon}}{{index === current ? '-active' : ''}}.png"/>
+      <text>{{item.label}}</text>
+    </button>
+  </view>
+  <city-guide id="city-guide" raised="{{true}}"/>
+</view>

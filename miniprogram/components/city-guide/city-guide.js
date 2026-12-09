@@ -1,3 +1,4 @@
+const { openMainTab } = require('../../services/main-tabs');
 const guide = require('../../services/guide');
 const CLOSE_DURATION_MS = 200; // Keep in sync with the exit animation in city-guide.wxss.
 Component({
@@ -33,7 +34,7 @@ Component({
   respond(query){const result=guide.answer(query,{routeId:this.properties.routeId});this.setData({query:String(query||'').slice(0,120),input:'',reply:result.text,routes:result.routes||[],action:result.action||null});},
   openRoute(e){const id=e.currentTarget.dataset.id;this.close(()=>wx.navigateTo({url:'/pages/detail/detail?id='+encodeURIComponent(id)}));},
   follow(){const action=this.data.action;if(!action)return;this.close(()=>{
-   if(action.kind==='routes'||action.kind==='mine')wx.switchTab({url:'/pages/'+action.kind+'/'+action.kind});
+   if(action.kind==='routes'||action.kind==='mine')openMainTab(action.kind);
    else if(action.kind==='map')wx.navigateTo({url:'/pages/map/map'+(action.id?'?id='+encodeURIComponent(action.id):'')});
    else if(action.kind==='checkin')wx.navigateTo({url:'/pages/checkins/checkins?id='+encodeURIComponent(action.id)});
    });

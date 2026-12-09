@@ -1,7 +1,7 @@
 // Two equivalent keyframe names let a retained page animate again on return.
-function withMotion(definition, {tab = false} = {}) {
+function withMotion(definition) {
  const onShow = definition.onShow;
- const prefix = tab ? 'motion-tab-' : 'motion-page-';
+ const prefix = 'motion-page-';
  return {
   ...definition,
   data: {...definition.data, motionClass: ''},

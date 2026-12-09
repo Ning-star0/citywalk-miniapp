@@ -314,6 +314,9 @@ test('老城烟火路线随包数据落全七站，地图不绘制虚构步行�
  assert.equal(repo.replace(dataset).ok,true);
  const view=maps.routeView('gyr_001').data;
  assert.deepEqual(view.markers.map(m=>m.order),[1,2,3,4,5,6,7]);
+ assert.deepEqual(view.markers.map(m=>m.pointId),[1,3,4,5,2,6,7].map(n=>'gyp_00'+n));
+ const page=mapPage();page.onLoad({id:'gyr_001'});page.nextLeg();
+ assert.equal(page.data.leg.pointId,'gyp_003');
  assert.equal(view.markers[0].isStart,true);assert.equal(view.markers[6].isEnd,true);
  assert.equal(view.polyline.length,0);
 });
