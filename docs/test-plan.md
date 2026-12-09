@@ -10,6 +10,11 @@
 - [ ] 打卡创建、取消、重启恢复、存储配额异常
 - [ ] 更新坏数据/错误版本/超时/缓存写入失败保留旧数据
 - [ ] 微信开发者工具编译与真机预览，注明工具版本/基础库/设备
+## 本地执行记录（2026-12-06）
+- Node：`node --test tests/*.test.cjs` → 21 pass / 0 fail；覆盖共享索引不可写坏、坏版本/坏引用拒绝、片区商圈筛选、打卡本机创建/取消、更新未配置不联网、导航未实现不假报等。
+- Python：`python3 -m unittest discover -s tests -p "test_*.py"` → 20 pass / 0 fail；`build_catalog.py` 优先调用系统 xmllint，缺失时回退 lxml 按同一份 `data/schema/citywalk.xsd` 校验，本机 Windows 无 xmllint 也可跑通（lxml 亦缺失时才报错并给出安装提示）。
+- 仍待补：打卡重启恢复与存储配额异常、更新超时与缓存写入失败回退、微信开发者工具编译与真机预览。
+
 ## 证据
 将真实截图/录屏路径写入docs/evidence/README.md。没有验证的项保持待验证。
 
