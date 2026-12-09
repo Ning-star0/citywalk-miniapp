@@ -1,17 +1,20 @@
 // Save only the target stop. Photos and check-ins have their own lifecycle.
 const key = routeId => 'citywalk.walk.position.' + routeId;
 
-function restore(routeId, stops) {
-  if (!routeId || !stops.length) return 0;
+function read(routeId, stops) {
+  if (!routeId || !stops.length) return null;
   try {
     const saved = wx.getStorageSync(key(routeId));
-    if (!saved || saved.sequence !== stops.map(stop => stop.pointId).join(',')) return 0;
+    if (!saved || saved.sequence !== stops.map(stop => stop.pointId).join(',')) return null;
     if (saved.finished === true) return stops.length;
-    return Math.max(0, stops.findIndex(stop => stop.pointId === saved.pointId));
+    const index = stops.findIndex(stop => stop.pointId === saved.pointId);
+    return index < 0 ? null : index;
   } catch (_) {
-    return 0;
+    return null;
   }
 }
+
+function restore(routeId, stops) { return read(routeId, stops) || 0; }
 
 function save(routeId, stops, index) {
   try {
@@ -26,4 +29,4 @@ function save(routeId, stops, index) {
   }
 }
 
-module.exports = { restore, save };
+module.exports = { restore, read, save };

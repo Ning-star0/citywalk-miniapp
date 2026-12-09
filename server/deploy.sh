@@ -56,7 +56,8 @@ subprocess.run(['/opt/citywalk/venv/bin/python','-m','pip','install','--no-index
 PY
 fi
 /opt/citywalk/venv/bin/python -m pip install --disable-pip-version-check --no-cache-dir --index-url https://pypi.org/simple -r "$staging/server/requirements.txt"
-install -m 644 "$staging/server/app.py" "$release/app.py"
+install -m 644 "$staging/server/app.py" "$staging/server/guide_agent.py" "$staging/server/guide-prompt.txt" "$release/"
+install -m 750 "$staging/server/configure-guide-key" "$release/configure-guide-key"
 install -m 644 "$staging/server/requirements.txt" "$release/requirements.txt"
 test ! -f /var/lib/citywalk/catalog.json || cp -p /var/lib/citywalk/catalog.json "$staging/previous-catalog.json"
 install -o citywalk -g citywalk -m 600 "$staging/data/generated/catalog.json" /var/lib/citywalk/catalog.json.next

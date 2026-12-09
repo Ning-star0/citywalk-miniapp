@@ -1,26 +1,39 @@
 const { openMainTab } = require('../../services/main-tabs');
-const guide = require('../../services/guide');
+const guide = require('../../services/guide-agent');
 const CLOSE_DURATION_MS = 200; // Keep in sync with the exit animation in city-guide.wxss.
 Component({
  properties:{routeId:{type:String,value:''},raised:{type:Boolean,value:false}},
- data:{closing:false,visible:false,input:'',query:'',reply:'',routes:[],action:null,suggestions:['看夜景','亲子路线','使用地图','上传照片']},
- lifetimes:{detached(){this.cancelClose();}},
- pageLifetimes:{hide(){this.cancelClose();this.setData({visible:false,closing:false});this.triggerEvent('visibility',{open:false});}},
+ data:{closing:false,visible:false,input:'',query:'',reply:'',routes:[],action:null,personal:false,busy:false,mode:'',history:[],anchor:'',suggestions:['推荐夜景路线','继续上次的路线','查看我的收藏']},
+ lifetimes:{detached(){this.ticket=(this.ticket||0)+1;this.cancelClose();}},
+ pageLifetimes:{hide(){this.resetChat();this.cancelClose();this.setData({visible:false,closing:false});this.triggerEvent('visibility',{open:false});}},
  methods:{
+  resetChat() {
+   this.ticket=(this.ticket||0)+1;
+   this.session='walk-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9);
+   this.setData({personal:false,busy:false,input:'',query:'',reply:'',action:null,routes:[],mode:'',history:[],anchor:''});
+  },
+  personalChange(e){
+   const enabled=!!e.detail.value;
+   this.resetChat();
+   this.setData({personal:enabled});
+  },
   cancelClose() {
    if (this.closeTimer && typeof clearTimeout === 'function') clearTimeout(this.closeTimer);
    this.closeTimer = null;
   },
   open() {
    this.cancelClose();
+   this.resetChat();
    this.setData({visible:true, closing:false});
    this.triggerEvent('visibility', {open:true});
   },
   close(after) {
    if (!this.data.visible || this.data.closing) return;
+   this.ticket=(this.ticket||0)+1;
    this.setData({closing:true});
    const finish = () => {
     this.closeTimer = null;
+    this.resetChat();
     this.setData({visible:false, closing:false});
     this.triggerEvent('visibility', {open:false});
     if (typeof after === 'function') after();
@@ -31,7 +44,20 @@ Component({
   stop(){}, typing(e){this.setData({input:e.detail.value});},
   quick(e){this.respond(e.currentTarget.dataset.query);},
   send(){if(this.data.input.trim())this.respond(this.data.input);},
-  respond(query){const result=guide.answer(query,{routeId:this.properties.routeId});this.setData({query:String(query||'').slice(0,120),input:'',reply:result.text,routes:result.routes||[],action:result.action||null});},
+  async respond(query){
+   const q=String(query||'').trim().slice(0,280);
+   if(!q||this.data.busy||this.data.closing)return;
+   const ticket=this.ticket=(this.ticket||0)+1;
+   const current=()=>this.ticket===ticket && this.data.visible && !this.data.closing;
+   const previous=this.data.query, lastIds=this.data.routes.map(r=>r.id);
+   const history=this.data.reply?[...this.data.history,{id:ticket,q:previous,a:this.data.reply}].slice(-3):this.data.history;
+   this.setData({busy:true,query:q,input:'',history,reply:'',action:null,routes:[],mode:'',anchor:''});
+   try{
+    const r=await guide.answer(q,{previous,lastIds,routeId:this.properties.routeId,personal:this.data.personal,session:this.session,current});
+    if(current()&&r)this.setData({reply:r.text,routes:r.routes||[],action:r.action||null,mode:r.mode,anchor:'guide-latest'});
+   }catch(_){if(current())this.setData({reply:'这次没有查到结果，请重试。'});}
+   finally{if(current())this.setData({busy:false});}
+  },
   openRoute(e){const id=e.currentTarget.dataset.id;this.close(()=>wx.navigateTo({url:'/pages/detail/detail?id='+encodeURIComponent(id)}));},
   follow(){const action=this.data.action;if(!action)return;this.close(()=>{
    if(action.kind==='routes'||action.kind==='mine'){
@@ -39,7 +65,7 @@ Component({
     if(action.tab)getApp().globalData.pendingMineTab=action.tab;
     openMainTab(action.kind);
    }
-   else if(action.kind==='map')wx.navigateTo({url:'/pages/map/map'+(action.id?'?id='+encodeURIComponent(action.id):'')});
+   else if(action.kind==='map')wx.navigateTo({url:'/pages/map/map'+(action.id?'?id='+encodeURIComponent(action.id)+(action.point?'&point='+encodeURIComponent(action.point):''):'')});
    else if(action.kind==='checkin'){
     const pages=typeof getCurrentPages==='function'?getCurrentPages():[];
     const current=pages[pages.length-1];

@@ -18,6 +18,11 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
+if __package__:
+    from . import guide_agent
+else:
+    import guide_agent
+
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 PREFIX = '/citywalk/api/v1'
@@ -41,6 +46,7 @@ class Store:
         os.chmod(self.photos, 0o700)
         self.db = self.root / 'citywalk.sqlite3'
         self.global_quota, self.owner_quota = global_quota, owner_quota
+        self.guide_slots = threading.BoundedSemaphore(2)
         self.upload_slots = threading.BoundedSemaphore(1)
         self.rate_lock = threading.Lock()
         self.rates = defaultdict(deque)
@@ -50,6 +56,7 @@ class Store:
             CREATE TABLE IF NOT EXISTS photos (id TEXT PRIMARY KEY, owner TEXT NOT NULL, route_id TEXT NOT NULL,
               point_id TEXT NOT NULL, size INTEGER NOT NULL, width INTEGER NOT NULL, height INTEGER NOT NULL,
               created_at TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS guide_usage(day TEXT NOT NULL, bucket TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY(day,bucket));
             CREATE INDEX IF NOT EXISTS photos_owner ON photos(owner);
             ''')
         os.chmod(self.db, 0o600)
@@ -72,6 +79,18 @@ class Store:
             if len(q) >= limit:
                 raise Problem(429, 'RATE_LIMITED', '请求较频繁，请稍后重试')
             q.append(now)
+
+    def spend_guide_turn(self, owner):
+        # Persist UTC-day quotas across restarts. Store counters, never prompts.
+        day = self.now()[:10]
+        with self.connect() as con:
+            con.execute('BEGIN IMMEDIATE')
+            con.execute('DELETE FROM guide_usage WHERE day < ?', (day,))
+            for bucket,limit in [('all',120),(owner,16)]:
+                row = con.execute('SELECT n FROM guide_usage WHERE day=? AND bucket=?',(day,bucket)).fetchone()
+                if row and row['n'] >= limit:
+                    raise Problem(429,'AGENT_LIMIT','今日在线推荐次数已用完')
+                con.execute('INSERT INTO guide_usage VALUES(?,?,1) ON CONFLICT(day,bucket) DO UPDATE SET n=n+1',(day,bucket))
 
     def catalog(self):
         try:
@@ -262,6 +281,25 @@ class Handler(BaseHTTPRequestHandler):
                 store.rate('session:'+(address or self.client_address[0]), 6)
                 self.read(1024)
                 return self.result(201, store.session())
+            if path == PREFIX+'/guide/status' and self.command in ('GET','HEAD'):
+                return self.result(200, {'available':bool(os.environ.get('CITYWALK_AGENT_KEY','').strip())})
+            if path == PREFIX+'/guide' and self.command == 'POST':
+                owner = store.owner(self.headers.get('Authorization',''))
+                if self.headers.get_content_type() != 'application/json':
+                    raise Problem(415,'BAD_QUESTION','需要 JSON 问题')
+                body = json.loads(self.read(4096))
+                guide_agent.payload(body)
+                if not os.environ.get('CITYWALK_AGENT_KEY','').strip():
+                    raise Problem(503,'AGENT_UNAVAILABLE','在线助手暂不可用')
+                store.rate('guide:'+owner, 8)
+                store.rate('guide:global', 30)
+                if not store.guide_slots.acquire(blocking=False):
+                    raise Problem(429,'AGENT_LIMIT','精灵正在接待其他人，请稍后再试')
+                try:
+                    store.spend_guide_turn(owner)
+                    return self.result(200, guide_agent.plan(body))
+                finally:
+                    store.guide_slots.release()
             if path == PREFIX+'/photos' and self.command == 'POST':
                 owner = store.owner(self.headers.get('Authorization',''))
                 store.rate('upload:'+owner, 12)
@@ -285,6 +323,8 @@ class Handler(BaseHTTPRequestHandler):
                 except FileNotFoundError:
                     raise Problem(404,'NOT_FOUND','照片不存在')
             raise Problem(404,'NOT_FOUND','接口不存在')
+        except guide_agent.AgentError as e:
+            self.result(e.status,code=e.code,message='在线助手暂不可用')
         except Problem as e:
             self.result(e.status,code=e.code,message=e.message)
         except (UnicodeError,ValueError):

@@ -16,3 +16,9 @@
 .guide-launcher--raised{bottom:calc(112rpx + env(safe-area-inset-bottom))}
 .guide-launcher image{width:31rpx;height:31rpx}
 .guide-input button[disabled]{opacity:.45}
+
+.guide-consent{display:flex;align-items:center;justify-content:space-between;font-size:23rpx;color:#436454;margin-bottom:8rpx}
+.guide-consent switch{transform:scale(.74);transform-origin:right center}
+.guide-status,.guide-prior{padding:12rpx 0;color:#50685e;font-size:25rpx;white-space:pre-line}
+.guide-reply>text{white-space:pre-line}
+.guide-route>text{display:block}

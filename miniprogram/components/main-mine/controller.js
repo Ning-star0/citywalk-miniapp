@@ -10,7 +10,7 @@ module.exports = (wx, getApp) => ({
  data:{mineTab:'saved',creditsOpen:false,aboutOpen:false,media,routes:[],checkins:[],history:[],metadata:null,message:'',busy:false,favoritesUnavailable:false},
  onShow(){
   const state=getApp().globalData;
-  if(state.pendingMineTab==='saved'){this.setData({mineTab:'saved'});delete state.pendingMineTab;}
+  if(['saved','checkins','history'].includes(state.pendingMineTab)){this.setData({mineTab:state.pendingMineTab});delete state.pendingMineTab;}
   this.refresh();
  },
  refresh(){

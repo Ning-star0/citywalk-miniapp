@@ -56,3 +56,5 @@ E接入、复现与F验收步骤见[主流程联调说明](docs/e-integration.md
 六页图文界面与微旅精灵已接入，使用真实贵阳摄影，保持数据状态和原有业务。设计、文案原则与平台待验收项见[设计交接](docs/ui-design.md)，逐图来源见[图片许可](docs/media-sources.md)。执行 python3 preview/server.py --port 8789 可在本机浏览器交互预览；[浏览器截图](docs/ui-evidence/README.md)不替代微信验收。
 
 [微信原生验收记录](docs/native-verification.md)：8个WXML与10个WXSS编译通过，111项检查通过，原生模拟器主流程及真实HTTP已验证；手机步骤保留待验收。
+
+微旅精灵的工具、隐私边界与维护配置见[助手接入说明](docs/guide-agent.md)。
