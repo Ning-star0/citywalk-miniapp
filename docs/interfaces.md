@@ -127,3 +127,11 @@ C02 routesByMetro(station,{includeDrafts=false})→Result，成功data={station,
 openPoint已接微信内置地图：缺坐标/草案返回INVALID_POINT；无微信接口返回NOT_SUPPORTED；取消或失败返回MAP_OPEN_FAILED；仅真实success回调返回OK与data={pointId,opened:true}。不隐式调用getLocation，不声称路线已规划。原orderHint仅保留兼容，不再在页面渲染；polyline没有真实规划结果时仍为空。此项覆盖上文旧顺序虚线展示说明。
 
 services/visuals提供授权照片映射与时间展示；源目录不改写。services/guide.answer(query,{routeId})提供本地资料查询及功能引导，不冒充模型或实时地图服务。全局city-guide组件触发visibility事件；地图页在助手打开时隐藏原生map，关闭后恢复原状态，避免原生层遮挡。
+
+## 微信登录
+
+首次默认打开登录页，也可直接以游客身份浏览。分享链接保留原目标页。“我的”可再次登录或退出。登录不会上传或跨设备同步旅行记录。
+
+- `POST /citywalk/api/v1/auth/wechat` 接收 `{"code":"wx.login 签发的临时凭证"}`。仅服务端可向微信换取应用内身份；成功返回 201，包含 7 天有效的应用令牌及毫秒时间戳 expiresAt。
+- `GET /citywalk/api/v1/auth/session` 核验 Bearer 登录令牌。`DELETE` 撤销当前会话。登录令牌可调用精灵，不能用于获取设备私有照片。
+- 未配置时返回 503，临时代码无效或会话过期返回 401。服务端配置位于 /etc/citywalk/wechat.env，通过 `sudo /opt/citywalk/current/configure-wechat-login` 不回显输入。不应将 AppSecret 存在客户端、个人聊天或仓库中。

@@ -67,6 +67,27 @@ class ServerTests(unittest.TestCase):
         status, _, body = self.call('POST', '/photos', data, token, {'Content-Type': mime})
         return status, json.loads(body)
 
+    def test_wechat_login_session_logout_and_credential_separation(self):
+        headers={'Content-Type':'application/json'}
+        with patch('server.app.wechat_auth.exchange',return_value='wx:test'):
+            st,_,raw=self.call('POST','/auth/wechat',b'{"code":"wxcode"}',headers=headers)
+        self.assertEqual(st,201); session=json.loads(raw)['data']; t=session['token']
+        self.assertEqual(set(session),{'token','expiresAt'})
+        self.assertEqual(self.call('GET','/auth/session',token=t)[0],200)
+        device=self.session()
+        self.assertEqual(self.call('GET','/auth/session',token=device)[0],401)
+        self.assertEqual(self.call('GET','/photos/photo_'+'0'*32,token=t)[0],401)
+        with self.store.connect() as con:
+            self.assertNotEqual(con.execute('SELECT token_hash FROM wx_sessions').fetchone()[0],t)
+        with patch.dict(os.environ,CITYWALK_AGENT_KEY='test-only'),patch('server.app.guide_agent.plan',return_value={'intent':'identity'}):
+            self.assertEqual(self.call('POST','/guide',b'{"question":"hi","previous":"","session":"walk-test"}',t,headers)[0],200)
+        self.assertEqual(self.call('DELETE','/auth/session',token=t)[0],200)
+        self.assertEqual(self.call('GET','/auth/session',token=t)[0],401)
+        with patch('server.app.wechat_auth.exchange',return_value='wx:test'):
+            st,_,raw=self.call('POST','/auth/wechat',b'{"code":"newcode"}',headers=headers)
+        with self.store.connect() as con:con.execute('UPDATE wx_sessions SET expires=0')
+        self.assertEqual(self.call('GET','/auth/session',token=json.loads(raw)['data']['token'])[0],401)
+
     def test_guide_http_privacy_auth_and_deferred_key(self):
         token=self.session()
         req={'session':'walk-session-1','question':'夜景','previous':''}

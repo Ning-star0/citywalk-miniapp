@@ -7,3 +7,5 @@
 .journal-tabs{gap:8rpx;padding:6rpx;background:#e9eee7;border:0;border-radius:18rpx}
 .journal-tabs button{padding:16rpx 6rpx;border:0;border-radius:13rpx;color:#51665a}
 .journal-tabs .journal-tab--on{border:0;background:#fff;color:#1b543e;box-shadow:0 2rpx 8rpx rgba(21,63,43,.1)}
+
+.account-link{display:inline-flex;align-items:center;min-height:72rpx;padding:0 8rpx 0 0;margin:0;background:transparent;color:#176553;font-size:26rpx}.account-link::after{border:0}

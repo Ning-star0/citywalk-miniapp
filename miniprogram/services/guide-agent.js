@@ -1,5 +1,6 @@
 const config=require('../config'),http=require('./http'),repo=require('./catalog');
 const {execute}=require('./guide-tools');
+const account=require('./account');
 const {token}=require('../features/photos/index.js');
 const tools=['recommend','route','resume','records','live','help','identity','outside'];
 const {THEMES}=require('../contracts/constants');
@@ -39,9 +40,11 @@ async function online(question,previous,session){
  const base=config.apiBaseUrl+'/guide';
  const status=await http.request({url:base+'/status',method:'GET',timeout:3500});
  if(!status.ok||status.response.statusCode!==200||http.body(status.response).data?.available!==true)return null;
- const auth=await token();if(!auth.ok)return null;
+ const signed=account.current();
+ const auth=signed?{ok:true,data:signed}:await token();if(!auth.ok)return null;
  // No client records, coordinates, photos, page route ID or prior answers leave the phone.
  const got=await http.request({url:base,method:'POST',data:{question,previous,session},header:{Authorization:'Bearer '+auth.data.token}});
+ if(got.ok&&got.response.statusCode===401&&signed)account.clearIf(signed.token);
  if(!got.ok||got.response.statusCode!==200)return null;
  const plan=http.body(got.response).data;
  return valid(plan)?plan:null;

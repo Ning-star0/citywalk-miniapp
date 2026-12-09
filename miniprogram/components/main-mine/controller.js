@@ -1,3 +1,4 @@
+const account=require('../../services/account');
 const {media}=require('../../services/visuals');
 const repo=require('../../services/catalog'),favorites=require('../../services/favorites'),checkins=require('../../features/checkins/index.js'),update=require('../../features/update/index.js'),history=require('../../services/history');
 function localDate(value) {
@@ -7,7 +8,7 @@ function localDate(value) {
  return (date.getMonth()+1)+'月'+date.getDate()+'日 '+time;
 }
 module.exports = (wx, getApp) => ({
- data:{mineTab:'saved',creditsOpen:false,aboutOpen:false,media,routes:[],checkins:[],history:[],metadata:null,message:'',busy:false,favoritesUnavailable:false},
+ data:{signed:false,mineTab:'saved',creditsOpen:false,aboutOpen:false,media,routes:[],checkins:[],history:[],metadata:null,message:'',busy:false,favoritesUnavailable:false},
  onShow(){
   const state=getApp().globalData;
   if(['saved','checkins','history'].includes(state.pendingMineTab)){this.setData({mineTab:state.pendingMineTab});delete state.pendingMineTab;}
@@ -18,10 +19,11 @@ module.exports = (wx, getApp) => ({
   try{records=checkins.list();}catch(e){messages.push(e.message);}
   try{visits=history.list();}catch(e){messages.push(e.message);}
   try{saved=favorites.list({strict:true});}catch(e){messages.push(e.message);favoritesUnavailable=true;}
-  this.setData({routes:saved.map(id=>{const route=repo.detail(id);return route?{...route,saved:true}:{id,unavailable:true};}),favoritesUnavailable,metadata:repo.metadata(),
+  this.setData({signed:!!account.current(),routes:saved.map(id=>{const route=repo.detail(id);return route?{...route,saved:true}:{id,unavailable:true};}),favoritesUnavailable,metadata:repo.metadata(),
    checkins:records.map(r=>{const route=repo.detail(r.routeId),stop=route&&route.stops.find(s=>s.pointId===r.pointId);return {...r,dateLabel:localDate(r.createdAt),routeName:route?route.name:'已下架路线',pointName:r.pointId?(stop?stop.point.name:'已下架点位'):'路线打卡'};}),
    history:visits.map(r=>{const route=repo.detail(r.routeId);return {...r,dateLabel:localDate(r.viewedAt),name:route?route.name:'已下架路线'};}),message:messages.join('；')});
  },
+ accountPage(){wx.navigateTo({url:'/pages/login/login?from=mine'});},
  favorite(e){const id=e.detail&&e.detail.id||e.currentTarget&&e.currentTarget.dataset.id;try{favorites.toggle(id);this.refresh();}catch(error){this.setData({message:error.message||'收藏保存失败，请稍后重试'});}},
  open(e){const id=e.detail&&e.detail.id||e.currentTarget&&e.currentTarget.dataset.id;if(!repo.detail(id)){wx.showToast({title:'这条路线已下架',icon:'none'});return;}wx.navigateTo({url:'/pages/detail/detail?id='+encodeURIComponent(id)});},
  openRecord(e){

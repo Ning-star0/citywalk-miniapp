@@ -21,10 +21,11 @@ class GuideTests(unittest.TestCase):
         def send(req,timeout):
             data=json.loads(req.data)
             self.assertEqual(data['model'],guide.MODEL)
+            self.assertEqual(data['thinking'],{'type':'disabled'})
             self.assertEqual(req.full_url,guide.ENDPOINT)
             self.assertEqual(json.loads(data['messages'][1]['content']),{'previous_question':'','question':'推荐夜景'})
             call={'name':'use_citywalk','arguments':json.dumps({'intent':'recommend','theme':'夜景'})}
-            return io.BytesIO(json.dumps({'choices':[{'message':{'content':'private upstream text','tool_calls':[{'function':call}]}}]}).encode())
+            return io.BytesIO(json.dumps({'choices':[{'message':{'content':'private upstream text','reasoning_content':'never forward','tool_calls':[{'function':call}]}}]}).encode())
         with patch.dict(os.environ,CITYWALK_AGENT_KEY='test-only'):
             actual=guide.plan(Q,send)
         self.assertEqual(actual,guide.clean_plan({'intent':'recommend','theme':'夜景'}))

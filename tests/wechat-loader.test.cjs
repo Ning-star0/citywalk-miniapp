@@ -2,7 +2,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 
-test('微信文件模块解析：冷启动入口及六页不依赖Node的目录index回退',()=>{
+test('微信文件模块解析：冷启动入口及所有页面不依赖Node的目录index回退',()=>{
  const root=path.join(__dirname,'../miniprogram'),cache=new Map(),pages=[];
  let app;const components=new Map();
  const wx={getStorageSync:()=>'',setStorageSync(){},showToast(){},navigateTo(){},switchTab(){}};

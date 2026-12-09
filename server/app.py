@@ -19,9 +19,9 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 if __package__:
-    from . import guide_agent
+    from . import guide_agent, wechat_auth
 else:
-    import guide_agent
+    import guide_agent, wechat_auth
 
 from PIL import Image, ImageOps, UnidentifiedImageError
 
@@ -56,6 +56,8 @@ class Store:
             CREATE TABLE IF NOT EXISTS photos (id TEXT PRIMARY KEY, owner TEXT NOT NULL, route_id TEXT NOT NULL,
               point_id TEXT NOT NULL, size INTEGER NOT NULL, width INTEGER NOT NULL, height INTEGER NOT NULL,
               created_at TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS wx_sessions(token_hash TEXT PRIMARY KEY, owner TEXT NOT NULL, expires INTEGER NOT NULL);
+            CREATE INDEX IF NOT EXISTS wx_sessions_expiry ON wx_sessions(expires);
             CREATE TABLE IF NOT EXISTS guide_usage(day TEXT NOT NULL, bucket TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY(day,bucket));
             CREATE INDEX IF NOT EXISTS photos_owner ON photos(owner);
             ''')
@@ -281,10 +283,26 @@ class Handler(BaseHTTPRequestHandler):
                 store.rate('session:'+(address or self.client_address[0]), 6)
                 self.read(1024)
                 return self.result(201, store.session())
+            if path == PREFIX+'/auth/wechat' and self.command == 'POST':
+                if self.headers.get_content_type() != 'application/json':
+                    raise Problem(415,'BAD_LOGIN','登录请求格式无效')
+                address = self.headers.get('X-Real-IP') if self.client_address[0] in ('127.0.0.1','::1') else None
+                store.rate('wxlogin:'+(address or self.client_address[0]),12)
+                store.rate('wxlogin:global',100)
+                owner=wechat_auth.exchange(json.loads(self.read(1024)))
+                return self.result(201,wechat_auth.issue(store,owner))
+            if path == PREFIX+'/auth/session' and self.command in ('GET','DELETE'):
+                row,digest=wechat_auth.session(store,self.headers.get('Authorization',''))
+                if self.command == 'DELETE':
+                    with store.connect() as con:
+                        con.execute('DELETE FROM wx_sessions WHERE token_hash=?',(digest,))
+                    return self.result(200,{'loggedOut':True})
+                return self.result(200,{'expiresAt':row['expires']*1000})
             if path == PREFIX+'/guide/status' and self.command in ('GET','HEAD'):
                 return self.result(200, {'available':bool(os.environ.get('CITYWALK_AGENT_KEY','').strip())})
             if path == PREFIX+'/guide' and self.command == 'POST':
-                owner = store.owner(self.headers.get('Authorization',''))
+                header = self.headers.get('Authorization','')
+                owner = wechat_auth.session(store,header)[0]['owner'] if header.startswith('Bearer cw_') else store.owner(header)
                 if self.headers.get_content_type() != 'application/json':
                     raise Problem(415,'BAD_QUESTION','需要 JSON 问题')
                 body = json.loads(self.read(4096))
@@ -323,6 +341,8 @@ class Handler(BaseHTTPRequestHandler):
                 except FileNotFoundError:
                     raise Problem(404,'NOT_FOUND','照片不存在')
             raise Problem(404,'NOT_FOUND','接口不存在')
+        except wechat_auth.AuthError as e:
+            self.result(e.status,code=e.code,message=e.message)
         except guide_agent.AgentError as e:
             self.result(e.status,code=e.code,message='在线助手暂不可用')
         except Problem as e:
