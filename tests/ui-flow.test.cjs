@@ -15,7 +15,7 @@ afterEach(()=>{repo.replace(initial);delete global.wx;});
 function page(name){
  const file=path.join(__dirname,'../miniprogram/pages',name,name+'.js');let def;
  vm.runInNewContext(fs.readFileSync(file,'utf8'),{require:createRequire(file),Page:d=>{def=d;},wx,getApp:()=>app},{filename:file});
- const instance={data:copy(def.data),setData(p){Object.assign(this.data,p);}};
+ const instance={data:copy(def.data),setData(p,done){Object.assign(this.data,p);if(done)done();}};
  for(const[k,v]of Object.entries(def))if(typeof v==='function')instance[k]=v.bind(instance);
  return instance;
 }
@@ -28,6 +28,18 @@ test('首页固定六片区含空入口，未登记片区仍有Tab，精选不�
  assert.ok(home.data.areaEntries.some(x=>x.count===0));assert.ok(home.data.areas.some(x=>x.key==='测试新片区'));
  assert.equal(home.data.weekend.length,0);
  home.areaSelect(selected('测试新片区'));assert.equal(home.data.area,'测试新片区');assert.equal(home.data.sections[0].list.length,1);
+});
+test('点击探索片区清除旧关键词，渲染片区路线后滚到路线灵感',()=>{
+ assert.equal(repo.replace(initial).ok,true);
+ const home=page('home');home.onShow();home.setData({keyword:'旧搜索'});
+ const area=home.data.areaEntries.find(entry=>entry.count>0);
+ let calls=0;
+ wx.pageScrollTo=options=>{
+  calls++;assert.equal(options.selector,'#route-inspiration');assert.ok(options.duration>0);
+  assert.equal(home.data.area,area.key);assert.equal(home.data.keyword,'');assert.ok(home.data.sections[0].list.length>0);
+ };
+ home.exploreArea(selected(area.key));home.exploreArea(selected(area.key));assert.equal(calls,2);
+ home.exploreArea(selected('未知片区'));assert.equal(calls,2);
 });
 test('精选只取已核验路线并按总耗时排序，不足两条不凑数',()=>{
  const next=copy(fixture),source={title:'虚构测试来源，非真实核验',url:'https://example.com/test',checkedAt:'2026-12-02'};

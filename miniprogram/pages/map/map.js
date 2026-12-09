@@ -3,7 +3,7 @@ const {viewportPoints}=require('../../services/map-viewport');
 const { noticeOf } = require('../../services/route-presentation');
 const maps = require('../../services/map'), repo = require('../../services/catalog'), config = require('../../config');
 Page(withMotion({
-  data: { mapIncludePoints: [], view: null, stops: [], selected: null, message: '', routes: [], routeIndex: 0, start: null, end: null, scale: 14, navBusy: false, guideOpen: false, mapFailed: false, orderLine: [], metros: [], station: '', metroRoutes: null, includeDrafts: config.includeDrafts },
+  data: { legIndex: 0, leg: null, tripFinished: false, mapIncludePoints: [], view: null, stops: [], selected: null, message: '', routes: [], routeIndex: 0, start: null, end: null, scale: 14, navBusy: false, guideOpen: false, mapFailed: false, orderLine: [], metros: [], station: '', metroRoutes: null, includeDrafts: config.includeDrafts },
   onLoad(options = {}) {
     const routes = [{ id: '', name: '全部城市点位' }, ...repo.list({ includeDrafts: config.includeDrafts }).map(({ id, name }) => ({ id, name }))];
     const direct = options.id && repo.detail(options.id);
@@ -13,13 +13,13 @@ Page(withMotion({
     this.loadRoute(options.id || '');
   },
   loadRoute(id) {
+    this.navigationAttempt = null;
     const result = id ? maps.routeView(id) : maps.allPointsView();
-    if (!result.ok) { this.setData({ mapIncludePoints: [], view: null, stops: [], selected: null, start: null, end: null, mapFailed: false, orderLine: [], message: result.message }); return; }
+    if (!result.ok) { this.setData({ legIndex: 0, leg: null, tripFinished: false, mapIncludePoints: [], view: null, stops: [], selected: null, start: null, end: null, navBusy: false, mapFailed: false, orderLine: [], message: result.message }); return; }
     const route = id ? repo.detail(id) : null, stops = route ? route.stops : [];
     const endpoint = stop => stop ? { name: stop.point.name, mapped: result.data.markers.some(m => m.pointId === stop.pointId) } : null;
-    const hint = result.data.orderHint;
     const orderLine = []; // 用户已确认真实底图+微信地图规划，页面不绘制顺序示意线。
-    this.setData({ mapIncludePoints: viewportPoints(result.data.includePoints), view: result.data, stops, selected: null, message: '', scale: 14, navBusy: false, guideOpen: false, mapFailed: false, orderLine,
+    this.setData({ legIndex: 0, leg: maps.walkingLeg(stops, 0), tripFinished: false, mapIncludePoints: viewportPoints(result.data.includePoints), view: result.data, stops, selected: null, message: '', scale: 14, navBusy: false, guideOpen: false, mapFailed: false, orderLine,
       routeIndex: Math.max(0, this.data.routes.findIndex(r => r.id === id)), start: endpoint(stops[0]), end: endpoint(stops[stops.length - 1]) });
   },
   onMetroTap(e) {
@@ -55,13 +55,33 @@ Page(withMotion({
     // 清空初始全路线边界，让中心切换到选中点；未落图点不改变地图位置。
     this.setData({ mapIncludePoints: [], selected: data, view: { ...view, center: { ...data.coordinates }, includePoints: [] }, scale: 16, message: '' });
   },
-  // 保留旧事件兼容，当前最低地图界面不展示未实现的导航按钮。
-  async navigate(e) {
-    if(this.data.navBusy)return;
-    this.setData({navBusy:true});
-    try { const result=await maps.openPoint(e.currentTarget.dataset.id);this.setData({message:result.message}); }
-    catch (_) { this.setData({message:'地图未能打开，请稍后重试'}); }
-    finally { this.setData({navBusy:false}); }
-
+  restartWalk() {
+    if (this.data.navBusy) return;
+    this.setData({legIndex: 0, leg: maps.walkingLeg(this.data.stops, 0), tripFinished: false, message: ''});
+  },
+  nextLeg() {
+    const {leg, legIndex, stops, navBusy} = this.data;
+    if (!leg || navBusy) return;
+    const index = legIndex + 1;
+    this.setData({legIndex: index, leg: maps.walkingLeg(stops, index), tripFinished: leg.last, message: ''});
+  },
+  openLeg() {
+    const {leg} = this.data;
+    if (leg && leg.available) return this.openDestination(leg.pointId);
+  },
+  navigate(e) { return this.openDestination(e.currentTarget.dataset.id); },
+  async openDestination(pointId) {
+    if (this.data.navBusy) return;
+    const attempt = {};
+    this.navigationAttempt = attempt;
+    this.setData({navBusy: true, message: ''});
+    try {
+      const result = await maps.openPoint(pointId);
+      if (this.navigationAttempt === attempt) this.setData({message: result.message});
+    } catch (_) {
+      if (this.navigationAttempt === attempt) this.setData({message: '地图未能打开，请稍后重试'});
+    } finally {
+      if (this.navigationAttempt === attempt) this.setData({navBusy: false});
+    }
   }
 }));

@@ -28,7 +28,7 @@ Page(withMotion({
     this.refresh();
   },
   onUnload() { this.unloaded = true; cancel(this.timer); },
-  refresh() {
+  refresh(afterRender) {
     const rows = this.visible || [];
     let saved = [], favoriteMessage = '';
     try { saved = favorites.list({ strict: true }); } catch (e) { favoriteMessage = e.message; }
@@ -55,7 +55,7 @@ Page(withMotion({
         activeTabId: current.id,
         results: cards(repo.list({ includeDrafts: config.includeDrafts, area, keyword }), saved),
         sections: []
-      });
+      }, afterRender);
       return;
     }
     // 选中具体片区时，直接给该片区全量路线，不再叠加三个推荐块（否则同一张卡出现两次）
@@ -64,7 +64,7 @@ Page(withMotion({
       : (discover.filterRoutes({ list: indexed, area, keyword: '' }).length
         ? [{ key: 'area', title: area, sub: '该片区全部路线', list: discover.filterRoutes({ list: indexed, area, keyword: '' }) }]
         : []);
-    this.setData({ mode: 'browse', area, areas, activeTabId: current.id, sections: sections.map(section => ({ ...section, list: cards(section.list, saved) })), results: [] });
+    this.setData({ mode: 'browse', area, areas, activeTabId: current.id, sections: sections.map(section => ({ ...section, list: cards(section.list, saved) })), results: [] }, afterRender);
   },
   locate() {
     if (this.data.locating) return;
@@ -104,6 +104,18 @@ Page(withMotion({
     this.setData({ area: value });
     this.refresh();
   },
+  exploreArea(e) {
+    const area = e.currentTarget.dataset.value;
+    if (!this.data.areaEntries.some(entry => entry.key === area)) return;
+    cancel(this.timer);
+    // The area cards open that area's recommendations even if search had a keyword.
+    this.setData({area, keyword: ''});
+    this.refresh(() => {
+      if (typeof wx.pageScrollTo === 'function') {
+        wx.pageScrollTo({selector: '#route-inspiration', offsetTop: -14, duration: 350});
+      }
+    });
+  },
   // 兼容旧入口：商圈标签跳转到路线库
   district(e) {
     getApp().globalData.pendingFilter = { district: e.currentTarget.dataset.value };
@@ -125,4 +137,4 @@ Page(withMotion({
     getApp().globalData.pendingFilter = { reset: true, area: this.data.area, keyword: this.data.keyword };
     wx.switchTab({ url: '/pages/routes/routes' });
   }
-}));
+}, {tab: true}));

@@ -4,6 +4,11 @@
 @keyframes motion-page-b{from{opacity:.4}to{opacity:1}}
 .motion-page-a{animation:motion-page-a 180ms ease-out}
 .motion-page-b{animation:motion-page-b 180ms ease-out}
+/* Keep the tab background and native navigation visible during the switch. */
+@keyframes motion-tab-a{from{opacity:.96;transform:translateY(8rpx)}to{opacity:1;transform:translateY(0)}}
+@keyframes motion-tab-b{from{opacity:.96;transform:translateY(8rpx)}to{opacity:1;transform:translateY(0)}}
+.motion-tab-a>.tab-content{animation:motion-tab-a 220ms cubic-bezier(.2,.7,.2,1)}
+.motion-tab-b>.tab-content{animation:motion-tab-b 220ms cubic-bezier(.2,.7,.2,1)}
 @keyframes motion-reveal{from{opacity:0;transform:translateY(10rpx)}to{opacity:1;transform:translateY(0)}}
 button,.button,.text-button,.theme-entry,.area-entry,.areatab,.chip,.dock-icon,.journal-tabs button,.account-menu__row,.map-stop,.record-card{transition:transform 120ms ease-out,background-color 180ms ease-out,color 180ms ease-out,box-shadow 180ms ease-out,opacity 160ms ease-out}
 .motion-press{transform:scale(.975);opacity:.8}
@@ -14,4 +19,4 @@ button[disabled]{transform:none}
 .progress-track>view{transition:width 360ms cubic-bezier(.2,.7,.2,1)}
 .checkin-card{transition:background-color 220ms ease,border-color 220ms ease,box-shadow 220ms ease}
 .selected-point,.poster-preview,.journal-empty,.record-card,.empty{animation:motion-reveal 220ms ease-out}
-@media (prefers-reduced-motion:reduce){.motion-page-a,.motion-page-b,.selected-point,.poster-preview,.journal-empty,.record-card,.empty{animation:none}.motion-collapse,.motion-collapse--open,.progress-track>view,.checkin-card,button,.button,.text-button,.theme-entry,.area-entry,.areatab,.chip,.dock-icon,.journal-tabs button,.account-menu__row,.map-stop{transition:none}.motion-press{transform:none}}
+@media (prefers-reduced-motion:reduce){.motion-tab-a>.tab-content,.motion-tab-b>.tab-content{animation:none}.motion-page-a,.motion-page-b,.selected-point,.poster-preview,.journal-empty,.record-card,.empty{animation:none}.motion-collapse,.motion-collapse--open,.progress-track>view,.checkin-card,button,.button,.text-button,.theme-entry,.area-entry,.areatab,.chip,.dock-icon,.journal-tabs button,.account-menu__row,.map-stop{transition:none}.motion-press{transform:none}}

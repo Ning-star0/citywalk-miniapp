@@ -308,3 +308,22 @@ test('地图视野为边缘标记留白，不添加标记或路线，也不阻�
  assert.equal(page.data.view.markers.length,2);assert.equal(page.data.view.polyline.length,0);
  page.select('gyp_002');assert.equal(page.data.mapIncludePoints.length,0);assert.equal(page.data.scale,16);
 });
+
+
+test('老城烟火路线随包数据落全七站，地图不绘制虚构步行路线',()=>{
+ assert.equal(repo.replace(dataset).ok,true);
+ const view=maps.routeView('gyr_001').data;
+ assert.deepEqual(view.markers.map(m=>m.order),[1,2,3,4,5,6,7]);
+ assert.equal(view.markers[0].isStart,true);assert.equal(view.markers[6].isEnd,true);
+ assert.equal(view.polyline.length,0);
+});
+
+test('逐站进度保留真实序次，待核对站不可导航，换路线后重新出发',()=>{
+ const p=mapPage();p.onLoad({id:'gyr_001'});
+ assert.equal(p.data.leg.origin,'当前位置');assert.equal(p.data.leg.order,1);assert.equal(p.data.leg.available,true);
+ p.nextLeg();assert.equal(p.data.leg.order,2);assert.equal(p.data.leg.available,false);assert.match(p.data.leg.origin,/^1 · /);
+ p.nextLeg();p.nextLeg();assert.equal(p.data.leg.last,true);
+ p.nextLeg();assert.equal(p.data.leg,null);assert.equal(p.data.tripFinished,true);
+ p.restartWalk();assert.equal(p.data.tripFinished,false);assert.equal(p.data.leg.order,1);
+ p.loadRoute('');assert.equal(p.data.leg,null);assert.equal(p.data.legIndex,0);
+});

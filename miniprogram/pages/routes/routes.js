@@ -100,4 +100,4 @@ Page(withMotion({
     catch (error) { this.setData({ favoriteMessage: error.message || '收藏保存失败，请稍后重试' }); }
   },
   open(e) { wx.navigateTo({ url: '/pages/detail/detail?id=' + e.detail.id }); }
-}));
+}, {tab: true}));

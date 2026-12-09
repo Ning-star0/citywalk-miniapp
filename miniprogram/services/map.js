@@ -23,6 +23,15 @@ function routeView(id) {
   const route = catalog.detail(id);
   if (!route) return { ok: false, code: 'INVALID_ROUTE', message: '路线不存在' };
   const markers = route.stops.filter(s => mappable(s.point)).map((s, index) => toMarker(s.point, index, s, route.stops.length));
+  for (const marker of markers) {
+    const close = markers.find(other => other.order < marker.order &&
+      Math.abs(other.latitude - marker.latitude) < .0004 && Math.abs(other.longitude - marker.longitude) < .0004);
+    if (close) {
+      close.callout.anchorX = -14;
+      marker.callout.anchorX = 14;
+      marker.callout.anchorY = -18;
+    }
+  }
   return { ok: true, code: 'OK', data: { routeId: id, name: route.name, markers, center: centerOf(markers),
     includePoints: positions(markers), totalCount: route.stops.length, mappedCount: markers.length,
     unmappedCount: route.stops.length - markers.length, orderHint: orderHintOf(markers), polyline: [], routePlanningImplemented: false } };
@@ -60,4 +69,19 @@ function openPoint(id) {
   } catch (_) { resolve({ok:false,code:'MAP_OPEN_FAILED',message:'当前环境无法打开微信地图'}); }
  });
 }
-module.exports = { routeView, allPointsView, pointDetail, routesByMetro, openPoint };
+// A walking leg is an itinerary step. The native map computes directions from
+// the phone's current position after the user opens the destination.
+function walkingLeg(stops, index) {
+  const stop = stops[index];
+  if (!stop) return null;
+  const previous = stops[index - 1];
+  return {
+    order: stop.order,
+    pointId: stop.pointId,
+    destination: stop.point.name,
+    origin: previous ? previous.order + ' · ' + previous.point.name : '当前位置',
+    available: mappable(stop.point),
+    last: index === stops.length - 1
+  };
+}
+module.exports = { routeView, allPointsView, pointDetail, routesByMetro, openPoint, walkingLeg };

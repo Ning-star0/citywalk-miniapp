@@ -1,10 +1,15 @@
-// Replay a short fade on tab return without timers or delaying page data.
-function withMotion(definition){
- const show=definition.onShow;
- return {...definition,data:{...definition.data,motionClass:''},onShow(...args){
-  const result=show&&show.apply(this,args);
-  this.setData({motionClass:this.data.motionClass==='motion-page-a'?'motion-page-b':'motion-page-a'});
-  return result;
- }};
+// Two equivalent keyframe names let a retained page animate again on return.
+function withMotion(definition, {tab = false} = {}) {
+ const onShow = definition.onShow;
+ const prefix = tab ? 'motion-tab-' : 'motion-page-';
+ return {
+  ...definition,
+  data: {...definition.data, motionClass: ''},
+  onShow(...args) {
+   const result = onShow && onShow.apply(this, args);
+   this.setData({motionClass: prefix + (this.data.motionClass === prefix + 'a' ? 'b' : 'a')});
+   return result;
+  }
+ };
 }
-module.exports={withMotion};
+module.exports = {withMotion};

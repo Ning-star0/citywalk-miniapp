@@ -1,28 +1,28 @@
 // 自动生成，请修改data/source/citywalk.xml
 module.exports = {
   "schemaVersion": 1,
-  "datasetVersion": "2026-12-08.1-integration",
+  "datasetVersion": "2026-12-08.2-integration",
   "city": "贵阳",
   "updatedAt": "2026-12-08",
   "points": [
     {
       "id": "gyp_001",
-      "status": "draft",
+      "status": "verified",
       "name": "喷水池商圈",
       "category": "商圈/交通枢纽",
-      "address": "云岩区延安中路与中华北路交叉口",
+      "address": "云岩区喷水池商圈（集合点：喷水池地铁站）",
       "description": "老城老牌市中心，1/2号线换乘枢纽，夜市摊贩聚集，市井烟火气浓。",
-      "notice": "小组整理的参考坐标（GCJ-02），待线上资料核对。所附链接为片区参考资料，商圈取点待核对。",
+      "notice": "导航定位到喷水池地铁站，出站后按现场标识集合。",
       "coordinates": {
         "system": "gcj02",
-        "latitude": 26.583721,
-        "longitude": 106.712044
+        "latitude": 26.583644,
+        "longitude": 106.710377
       },
       "sources": [
         {
-          "title": "POILIST 贵阳购物类POI（喷水池区域）",
-          "url": "https://www.poilist.cn/poi-list-%E8%B4%AD%E7%89%A9-%E8%B4%B5%E9%98%B3/24",
-          "checkedAt": "2026-12-07"
+          "title": "高德地图：喷水池地铁站",
+          "url": "https://www.amap.com/place/BV10805833",
+          "checkedAt": "2026-12-08"
         }
       ],
       "photoTags": [
@@ -38,17 +38,17 @@ module.exports = {
       "category": "美食街巷",
       "address": "云岩区民生路10号（近喷水池）",
       "description": "洋芋粑、豆腐圆子、丝娃娃等本地小吃集中，贵阳美食地标。",
-      "notice": "公开地图引述核对（非现场实测，待现场复核）；坐标依据：公开地图引述（高德POI）。民生路好吃街为开放式美食街区，各商户营业时间不一，整体上午至晚间活跃，夜市氛围浓厚；免费进入。",
+      "notice": "定位采用高德地图民生路好吃街。各店铺营业时间以现场为准。",
       "coordinates": {
         "system": "gcj02",
-        "latitude": 26.5794,
-        "longitude": 106.7132
+        "latitude": 26.57938,
+        "longitude": 106.716503
       },
       "sources": [
         {
-          "title": "高德地图公开POI（民生路好吃街）",
+          "title": "高德地图：民生路好吃街",
           "url": "https://www.amap.com/place/B0KDX5OJFY",
-          "checkedAt": "2026-12-07"
+          "checkedAt": "2026-12-08"
         }
       ],
       "photoTags": [
@@ -59,18 +59,27 @@ module.exports = {
     },
     {
       "id": "gyp_003",
-      "status": "draft",
+      "status": "verified",
       "name": "太平路历史街区",
       "category": "历史街区/文创小店",
-      "address": "云岩区太平路",
+      "address": "云岩区太平路41号沿街",
       "description": "老房框架改造的咖啡馆、小店、清吧，新旧碰撞，白天安静傍晚热闹。",
-      "notice": "待核验：坐标与营业时间待线上资料复核。",
-      "coordinates": null,
+      "notice": "导航到太平路41号沿街作为游览起点，可沿街游览。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.582068,
+        "longitude": 106.710571
+      },
       "sources": [
         {
-          "title": "携程公开笔记",
-          "url": "https://m.ctrip.com/",
-          "checkedAt": "2026-12-02"
+          "title": "高德地图：太平路41号沿街参照",
+          "url": "https://www.amap.com/place/B0J63U6PG0",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "title": "贵州日报：太平路潮汇街区",
+          "url": "https://szb.eyesnews.cn/pc/att/202411/03/e7e8dfb0-e1e5-4ad4-9fb0-51ed6d635211.pdf#page=1",
+          "checkedAt": "2026-12-08"
         }
       ],
       "photoTags": [
@@ -86,17 +95,17 @@ module.exports = {
       "category": "城市广场",
       "address": "云岩区中华南路与中山中路交叉口（中华中路4号）",
       "description": "传统商圈核心广场，可观察老城街景与人流。",
-      "notice": "公开地图引述核对（非现场实测，待现场复核）；坐标依据：公开地图引述。开放时间：08:00–23:00，免费入场。",
+      "notice": "定位采用高德地图大十字广场，通行情况以现场为准。",
       "coordinates": {
         "system": "gcj02",
-        "latitude": 26.578557,
-        "longitude": 106.711807
+        "latitude": 26.578459,
+        "longitude": 106.711656
       },
       "sources": [
         {
-          "title": "高德地图公开POI（大十字广场）",
-          "url": "https://www.amap.com/place/B035300KST",
-          "checkedAt": "2026-12-07"
+          "title": "高德地图：大十字广场",
+          "url": "https://ditu.amap.com/place/B035300KST",
+          "checkedAt": "2026-12-08"
         }
       ],
       "photoTags": [
@@ -106,18 +115,27 @@ module.exports = {
     },
     {
       "id": "gyp_005",
-      "status": "draft",
+      "status": "verified",
       "name": "省府路民国老街",
       "category": "历史街区",
-      "address": "云岩区省府路",
+      "address": "云岩区省府路39号西南门沿街",
       "description": "石板路与民国建筑遗存，行道梧桐成荫，是老城慢逛出片的老街。",
-      "notice": "待核验：街区入口与步行连通性待现场确认。",
-      "coordinates": null,
+      "notice": "导航到省府路39号西南门沿街作为老街游览定位点。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.580505,
+        "longitude": 106.714491
+      },
       "sources": [
         {
-          "title": "公开地图站点信息",
-          "url": "https://ditu.amap.com/",
-          "checkedAt": "2026-12-02"
+          "title": "高德地图：省府路39号西南门",
+          "url": "https://www.amap.com/place/B0FFFGLTH6",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "title": "人民网贵州频道：文昌阁街区与省府路",
+          "url": "https://gz.people.com.cn/n2/2024/0314/c396692-40775483.html",
+          "checkedAt": "2026-12-08"
         }
       ],
       "photoTags": [
@@ -131,19 +149,19 @@ module.exports = {
       "status": "verified",
       "name": "文昌阁",
       "category": "文物古迹",
-      "address": "云岩区文昌街29号（部分资料记作文昌街8号，门牌存在差异）",
+      "address": "云岩区文昌街8号（高德地图标注）",
       "description": "明万历年间九角三檐古阁，国内少见的三层三檐九角顶，旁有老城城墙遗存。",
-      "notice": "公开地图引述核对（非现场实测，待现场复核）；坐标依据：公开地图引述。开放时间参考：周二至周日 09:00–18:00（18:00停止入园），周一闭馆，免费参观；节假日开放安排以现场公告为准。地址存在“文昌街8号/29号”两种记载，已备注。",
+      "notice": "定位采用高德地图文昌阁。开放时段以场馆公告为准。",
       "coordinates": {
         "system": "gcj02",
-        "latitude": 26.582083,
-        "longitude": 106.715256
+        "latitude": 26.57869,
+        "longitude": 106.719288
       },
       "sources": [
         {
-          "title": "高德地图公开POI（文昌阁）",
-          "url": "https://www.amap.com/place/B0FFFGLV23",
-          "checkedAt": "2026-12-07"
+          "title": "高德地图：文昌阁",
+          "url": "https://ditu.amap.com/place/B0FFFGLV23",
+          "checkedAt": "2026-12-08"
         }
       ],
       "photoTags": [
@@ -154,18 +172,32 @@ module.exports = {
     },
     {
       "id": "gyp_007",
-      "status": "draft",
+      "status": "verified",
       "name": "文昌阁城墙残垣",
       "category": "历史遗迹",
-      "address": "云岩区文昌街（文昌阁外侧）",
+      "address": "云岩区文昌街（文昌阁旁的老东门遗址）",
       "description": "环绕文昌阁的明代城墙残垣，可缓步登高眺望老城屋顶与街巷。",
-      "notice": "待线上资料复核：文昌阁本体与城墙残垣同址，公开资料无城墙残垣独立 POI 坐标，避免锚点当本体，坐标留空；来源已替换为具体页面，保持 draft。",
-      "coordinates": null,
+      "notice": "以老东门遗址为定位点，和文昌阁相邻。坐标由 OpenStreetMap 老东门点换算为 GCJ-02；实际进出以现场标识为准。",
+      "coordinates": {
+        "system": "gcj02",
+        "latitude": 26.57877,
+        "longitude": 106.719076
+      },
       "sources": [
         {
-          "title": "腾讯地图公开POI（文昌阁）",
-          "url": "https://map.qq.com/m/detail/poi/poid=16118255309398979534",
-          "checkedAt": "2026-12-07"
+          "title": "© OpenStreetMap contributors：老东门",
+          "url": "https://www.openstreetmap.org/node/9768725142",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "title": "Mapcarta：老东门位置",
+          "url": "https://mapcarta.com/N9768725142",
+          "checkedAt": "2026-12-08"
+        },
+        {
+          "title": "动静贵州：老东门城墙与文昌阁",
+          "url": "https://movement.gzstv.com/news/detail/GydZ9/",
+          "checkedAt": "2026-12-08"
         }
       ],
       "photoTags": [
