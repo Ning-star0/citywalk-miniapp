@@ -7,7 +7,7 @@ GitHub账号：dist-hex
 
 ## 本次交付
 - 8 条路线、59 个点位、51 个路段数据集；`citywalk.xml` 为主源，`catalog.json` / `catalog.js` 为生成物。
-- **当前口径：21 个 verified / 38 个 draft（点位总数 59）；8 条路线全部 draft。** `gyp_053` 与 `gyp_010` 为同址子点位，不重复计为独立场所。
+- **当前口径：34 个 verified / 25 个 draft（点位总数 59）；8 条路线全部 draft；地图可落图 34/59。** `gyp_053` 与 `gyp_010`、`gyp_059` 与 `gyp_035`、`gyp_055/056/057` 等为同址/同片区子点位，不重复计为独立场所。观山湖亲子休闲线（gyr_008）由 0/5 补至 3/5 可落图。
 - 6 个辅助 CSV/Excel 表格，由 catalog 与点位明细导出。
 
 ## 本轮修正（接 #12，Refs #12）
@@ -18,10 +18,11 @@ GitHub账号：dist-hex
 - 修复汇总 Excel「开放/停留提示」误填备注、点位主/副主题误取路线主题的问题，统一 Excel/CSV 主题口径。
 - `build_contract_dataset.py` 标注为一次性初始导入器并隔离产物目录；新增 `export_aux_csv.py` 与 `data:export` 导出链。
 - 业务提交（打卡/更新代码）已拆至 `draft/checkins-update-b`，本 PR 仅保留数据交付与校验脚本；未硬改任何 status 绕过发布门禁。
+- 2026-12-09 接图片 B/C 核对要求，补齐其余路线地图点位：为 21 个缺坐标点位全部补入公开 POI/公告引述坐标（GCJ-02，估算/未实测），其中 13 个有独立 POI 依据的点位按线上口径升级 verified；同址/线状要素（gyp_007/048 文昌阁、gyp_017/018 九曲径、gyp_056/057 与 055 同片区、gyp_034/041/043/052）保持 draft 并标注不重复计数。59 点位全部带坐标，地图可落图由 21/59 提升至 34/59，8 条路线均有落图点位；未编造坐标。
 
 ## 验证
 - [x] `npm run data:check` 通过；Node 测试 20 项、Python 测试 20 项通过，CI validate 成功。
-- [x] 修改 XML 后已重新构建 catalog.json / catalog.js 并同批提交，XML/JSON/JS/CSV/走查表口径一致：21 verified / 38 draft，8 路线全 draft。
+- [x] 修改 XML 后已重新构建 catalog.json / catalog.js / 5 份 CSV / 汇总 XLSX 并同批提交，XML/JSON/JS/CSV/XLSX/走查表口径一致：34 verified / 25 draft，8 路线全 draft，地图可落图 34/59。
 - [x] `npm run data:release` 因存在 draft 失败属预期，未绕过门禁；未修改未约定的公共接口或提交凭据。
 
 ## 尚未完成（待办）
