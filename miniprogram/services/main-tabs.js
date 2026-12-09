@@ -1,3 +1,6 @@
+let revision = 0;
+function invalidatePanels() { revision++; }
+
 const tabs = [
   { id: 'home', label: '发现', icon: 'compass' },
   { id: 'routes', label: '路线', icon: 'route' },
@@ -10,6 +13,7 @@ function mainPage(initialTab) {
     onShow() {
       // The controller refreshes on activation. Refresh it again when returning
       // from a detail page, where favorites, check-ins or history may have changed.
+      invalidatePanels();
       const active = this.selectComponent('#main-' + tabs[this.data.current].id);
       if (active) active.activate();
     },
@@ -18,19 +22,21 @@ function mainPage(initialTab) {
     },
     showMainTab(id) {
       const current = tabs.findIndex(tab => tab.id === id);
-      if (current >= 0 && current !== this.data.current) this.setData({ current });
+      if (current < 0) return;
+      if (current !== this.data.current) this.setData({current});
+      else this.selectComponent('#main-' + id)?.activate(true);
     }
   };
 }
 
-function tabPanel({ data, onLoad, onShow, onUnload, ...methods }) {
+function tabPanel({ data, onLoad, onShow, onUnload, ...methods }, pendingKey) {
   return {
     options: { styleIsolation: 'apply-shared' },
     properties: { active: Boolean },
     data,
     observers: {
       active(active) {
-        if (active && this.panelReady) this.activate();
+        if (active && this.panelReady) this.activate(true);
       }
     },
     lifetimes: {
@@ -45,8 +51,11 @@ function tabPanel({ data, onLoad, onShow, onUnload, ...methods }) {
     },
     methods: {
       ...methods,
-      activate() {
+      activate(reuse = false) {
+        const pending = pendingKey && getApp().globalData[pendingKey];
+        if (reuse && this.renderedRevision === revision && !pending) return;
         onShow.call(this);
+        this.renderedRevision = revision;
       }
     }
   };
@@ -65,4 +74,4 @@ function openMainTab(id) {
   if (delta > 0) wx.navigateBack({ delta });
 }
 
-module.exports = { mainPage, tabPanel, openMainTab };
+module.exports = { mainPage, tabPanel, openMainTab, invalidatePanels };

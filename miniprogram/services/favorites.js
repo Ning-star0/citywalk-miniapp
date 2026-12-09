@@ -1,3 +1,4 @@
+const { invalidatePanels } = require('./main-tabs');
 const KEY=require('../contracts/constants').STORAGE.favorites;
 const valid=id=>typeof id==='string'&&/^gyr_[0-9]{3,6}$/.test(id);
 function storageError(message){const e=new Error(message);e.code='STORAGE_ERROR';return e;}
@@ -20,6 +21,7 @@ function toggle(id){
  let ids=list({strict:true});
  ids=ids.includes(id)?ids.filter(x=>x!==id):ids.concat(id);
  try{wx.setStorageSync(KEY,ids);}catch(_){throw storageError('收藏保存失败，请检查存储空间后重试');}
+  invalidatePanels();
  return ids.includes(id);
 }
 module.exports={list,toggle};

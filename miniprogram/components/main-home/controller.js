@@ -118,7 +118,11 @@ module.exports = (wx, getApp) => ({
   },
   open(e) { wx.navigateTo({ url: '/pages/detail/detail?id=' + e.detail.id }); },
   favorite(e) {
-    try { favorites.toggle(e.detail.id); this.refresh(); }
+    try {
+      const saved = favorites.toggle(e.detail.id);
+      this.refresh();
+      wx.showToast({title: saved ? '已收藏路线' : '已取消收藏', icon: 'none'});
+    }
     catch (error) { this.setData({ favoriteMessage: error.message || '收藏保存失败，请稍后重试' }); }
   },
   themeSelect(e) {

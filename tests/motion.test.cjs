@@ -21,3 +21,20 @@ test('关闭中重新打开、页面隐藏和组件销毁均取消过期回调',
  c.p.openRoute({currentTarget:{dataset:{id:'gyr_002'}}});c.d.pageLifetimes.hide.call(c.p);c.tick();assert.equal(c.p.data.visible,false);assert.equal(c.navigations.length,0);
  c.p.open();c.p.close();c.d.lifetimes.detached.call(c.p);assert.equal(c.timers.size,0);
 });
+
+test('底栏切换复用已渲染内容，收藏、资料更新或新筛选才触发刷新',()=>{
+ const {tabPanel,invalidatePanels}=require('../miniprogram/services/main-tabs');
+ const previous=global.getApp;
+ const app={globalData:{}};
+ global.getApp=()=>app;
+ try{
+  let refreshes=0;
+  const def=tabPanel({data:{},onShow(){refreshes++;delete app.globalData.pendingFilter;}},'pendingFilter');
+  const panel={...def.methods};def.lifetimes.attached.call(panel);
+  def.observers.active.call(panel,false);def.observers.active.call(panel,true);
+  assert.equal(refreshes,1);
+  invalidatePanels();def.observers.active.call(panel,true);assert.equal(refreshes,2);
+  app.globalData.pendingFilter={theme:'夜景'};panel.activate(true);assert.equal(refreshes,3);
+  panel.activate(true);assert.equal(refreshes,3);
+ }finally{if(previous)global.getApp=previous;else delete global.getApp;}
+});

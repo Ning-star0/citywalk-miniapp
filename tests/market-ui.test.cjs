@@ -19,6 +19,8 @@ test('精灵使用有效上下文引导打卡，未知ID不会生成失效打卡
  assert.equal(guide.answer('上传照片',{routeId:'missing'}).action.kind,'routes');
  assert.equal(guide.answer('地图怎么用',{routeId:'missing'}).action.id,'');
  assert.match(guide.answer('照片怎么用').text,/3张/);
+ assert.equal(guide.answer('生成旅程卡',{routeId:'gyr_001'}).action.section,'share');
+ assert.equal(guide.answer('分享卡').action.kind,'routes');
 });
 test('微信地点打开必须等待真实成功回调，不读取用户定位，也不冒充步行规划已完成',async()=>{
  const next=copy(fixture);next.points[0].status='verified';next.points[0].coordinates={system:'gcj02',latitude:26.5,longitude:106.7};next.points[0].sources=[{title:'测试虚构来源',url:'https://example.com/test',checkedAt:'2026-12-02'}];assert.equal(repo.replace(next).ok,true);

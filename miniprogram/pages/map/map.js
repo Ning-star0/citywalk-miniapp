@@ -1,3 +1,4 @@
+const walkPosition = require('../../services/walk-position');
 const {withMotion}=require('../../services/motion');
 const {viewportPoints}=require('../../services/map-viewport');
 const { noticeOf } = require('../../services/route-presentation');
@@ -11,6 +12,7 @@ Page(withMotion({
     const metros = repo.facets({ includeDrafts: config.includeDrafts }).metros.filter(m => m !== '全部');
     this.setData({ routes, metros });
     this.loadRoute(options.id || '');
+    if (options.point && this.data.stops.some(stop => stop.pointId === options.point)) this.select(options.point);
   },
   loadRoute(id) {
     this.navigationAttempt = null;
@@ -19,7 +21,8 @@ Page(withMotion({
     const route = id ? repo.detail(id) : null, stops = route ? route.stops : [];
     const endpoint = stop => stop ? { name: stop.point.name, mapped: result.data.markers.some(m => m.pointId === stop.pointId) } : null;
     const orderLine = []; // 用户已确认真实底图+微信地图规划，页面不绘制顺序示意线。
-    this.setData({ legIndex: 0, leg: maps.walkingLeg(stops, 0), tripFinished: false, mapIncludePoints: viewportPoints(result.data.includePoints), view: result.data, stops, selected: null, message: '', scale: 14, navBusy: false, guideOpen: false, mapFailed: false, orderLine,
+    const index = walkPosition.restore(id, stops);
+    this.setData({ legIndex: index, leg: maps.walkingLeg(stops, index), tripFinished: !!stops.length && index === stops.length, mapIncludePoints: viewportPoints(result.data.includePoints), view: result.data, stops, selected: null, message: '', scale: 14, navBusy: false, guideOpen: false, mapFailed: false, orderLine,
       routeIndex: Math.max(0, this.data.routes.findIndex(r => r.id === id)), start: endpoint(stops[0]), end: endpoint(stops[stops.length - 1]) });
   },
   onMetroTap(e) {
@@ -32,7 +35,7 @@ Page(withMotion({
   guideVisibility(e) { this.setData({guideOpen:!!e.detail.open}); },
   onMapError() { this.setData({ mapFailed: true, message: '地图底图加载失败，可继续浏览路线点位资料' }); },
   retryMap() {
-    if (this.data.view) this.loadRoute(this.data.view.routeId || '');
+    if (this.data.view) this.setData({mapFailed: false, message: ''});
   },
   changeRoute(e) {
     const index = Number(e.detail.value);
@@ -44,26 +47,50 @@ Page(withMotion({
     if (!marker) { this.setData({ selected: null, message: '未找到对应点位' }); return; }
     this.select(marker.pointId);
   },
-  onStopTap(e) { this.select(e.currentTarget.dataset.id); },
-  select(pointId) {
+  onStopTap(e) {
+    this.select(e.currentTarget.dataset.id, () => {
+      if (typeof wx.pageScrollTo === 'function') wx.pageScrollTo({selector: '#selected-stop', offsetTop: -12, duration: 250});
+    });
+  },
+  overview() {
+    if (!this.data.view) return;
+    const full = this.data.view.routeId ? maps.routeView(this.data.view.routeId) : maps.allPointsView();
+    if (full.ok) this.setData({view: full.data, selected: null, scale: 14, mapIncludePoints: viewportPoints(full.data.includePoints), message: ''});
+  },
+  checkinHere(e) {
+    const {view, selected, leg} = this.data;
+    const point = e.currentTarget.dataset.target === 'leg' ? leg?.pointId : selected?.pointId;
+    if (view?.routeId && point) wx.navigateTo({url: '/pages/checkins/checkins?id=' + view.routeId + '&point=' + point});
+  },
+  select(pointId, afterRender) {
     const result = maps.pointDetail(pointId);
     if (!result.ok) { this.setData({ selected: null, message: result.message }); return; }
     const data = { ...result.data, noticeDisplay: noticeOf(result.data.notice) }, view = this.data.view;
     if (!view || !view.markers.some(m => m.pointId === pointId)) {
-      this.setData({ selected: data, message: '该点位暂缺可展示的线上坐标' }); return;
+      this.setData({ selected: data, message: '该点位暂缺可展示的线上坐标' }, afterRender); return;
     }
     // 清空初始全路线边界，让中心切换到选中点；未落图点不改变地图位置。
-    this.setData({ mapIncludePoints: [], selected: data, view: { ...view, center: { ...data.coordinates }, includePoints: [] }, scale: 16, message: '' });
+    this.setData({ mapIncludePoints: [], selected: data, view: { ...view, center: { ...data.coordinates }, includePoints: [] }, scale: 16, message: '' }, afterRender);
   },
   restartWalk() {
     if (this.data.navBusy) return;
-    this.setData({legIndex: 0, leg: maps.walkingLeg(this.data.stops, 0), tripFinished: false, message: ''});
+    this.setLeg(0);
+  },
+  previousLeg() {
+    if (!this.data.navBusy && this.data.legIndex > 0) this.setLeg(this.data.legIndex - 1);
+  },
+  setLeg(index) {
+    const {stops, view} = this.data;
+    if (!view?.routeId || index < 0 || index > stops.length) return;
+    const stored = walkPosition.save(view.routeId, stops, index);
+    this.overview();
+    this.setData({legIndex: index, leg: maps.walkingLeg(stops, index), tripFinished: index === stops.length,
+      message: stored ? '' : '本次进度已更新，暂时无法保存到本机'});
   },
   nextLeg() {
-    const {leg, legIndex, stops, navBusy} = this.data;
+    const {leg, legIndex, navBusy} = this.data;
     if (!leg || navBusy) return;
-    const index = legIndex + 1;
-    this.setData({legIndex: index, leg: maps.walkingLeg(stops, index), tripFinished: leg.last, message: ''});
+    this.setLeg(legIndex + 1);
   },
   openLeg() {
     const {leg} = this.data;

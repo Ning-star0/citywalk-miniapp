@@ -1,13 +1,30 @@
 <view class="{{motionClass}} page checkins-page" wx:if="{{route}}">
- <view class="title">{{route.name}}</view>
- <view class="progress-story"><image wx:if="{{cover}}" src="{{cover}}" mode="aspectFill"/><view class="progress-story__shade"></view><view class="progress-story__body"><view class="progress-story__number" wx:if="{{progress}}">{{progress.completed}}<text> / {{progress.total}} 站</text></view><view class="progress-track"><view style="width:{{progressPercent}}%"></view></view></view></view>
+
+ <view class="progress-story"><image wx:if="{{cover}}" src="{{cover}}" mode="aspectFill"/><view class="progress-story__shade"></view><view class="progress-story__body"><view class="journal-route-name">{{route.name}}</view><view class="progress-story__number" wx:if="{{progress}}">{{progress.completed}}<text> / {{progress.total}} 站</text></view><view class="progress-track"><view style="width:{{progressPercent}}%"></view></view></view></view>
  <view class="section__head"><view class="section__title">沿途足迹</view></view>
- <view class="checkin-card {{item.completed?'checkin-card--done':''}}" wx:for="{{tasks}}" wx:key="pointId"><view class="checkin-card__top"><view class="checkin-number">{{item.order}}</view><view class="checkin-card__heading"><view class="name">{{item.name}}</view></view><image wx:if="{{item.completed}}" src="/assets/icons/bookmark-active.png"/></view>
- <view class="checkin-tags" wx:if="{{item.photoTags.length}}"><text wx:for="{{item.photoTags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text></view>
- <view class="checkin-actions"><button hover-class="motion-press" hover-stay-time="80" class="button {{item.completed?'secondary':''}}" data-id="{{item.pointId}}" bindtap="record" disabled="{{busy}}">{{item.completed?'取消打卡':'记录到访'}}</button><button hover-class="motion-press" hover-stay-time="80" class="button secondary" data-id="{{item.pointId}}" bindtap="upload" disabled="{{busy || item.photoIds.length >= 3}}"><image src="/assets/icons/camera-active.png"/>上传照片 · {{item.photoIds.length}}/3</button></view>
- <view class="photo-row" wx:for="{{item.photoIds}}" wx:for-item="photo" wx:for-index="photoIndex" wx:key="*this"><button hover-class="motion-press" hover-stay-time="80" class="photo-action" data-photo="{{photo}}" bindtap="previewPhoto" disabled="{{busy}}">查看实拍 {{photoIndex + 1}} ↗</button><button hover-class="motion-press" hover-stay-time="80" class="photo-action photo-action--delete" data-id="{{item.pointId}}" data-photo="{{photo}}" bindtap="removePhoto" disabled="{{busy}}">删除</button></view></view>
- <view class="share-story"><image src="/assets/icons/spark-active.png"/><view class="name">旅程卡</view><button hover-class="motion-press" hover-stay-time="80" class="button" bindtap="shareCard" loading="{{busy}}" disabled="{{busy}}">生成我的旅程卡 ↗</button><button hover-class="motion-press" hover-stay-time="80" class="text-button" open-type="share" disabled="{{busy}}">分享路线</button></view>
- <canvas wx:if="{{posterVisible}}" canvas-id="checkinPoster" class="poster-canvas" disable-scroll="true"></canvas><view class="card" wx:if="{{posterPath}}"><image class="poster-preview" src="{{posterPath}}" mode="widthFix" bindtap="previewCard"/><button hover-class="motion-press" hover-stay-time="80" class="button secondary" bindtap="saveCard" disabled="{{busy}}">保存卡片到相册</button><view class="muted">图片预览中可长按分享，或保存后发送给朋友。</view></view>
- <view class="privacy-note"><view>记录与照片</view><text>记录保存在当前设备。照片上传至服务器，仅当前设备可读取；每点最多3张、每张5MB，可随时删除。取消打卡会删除对应照片。清理小程序数据或换设备后无法找回，请勿上传他人隐私照片。</text></view><view class="muted" aria-live="polite">{{message}}</view>
+ <view id="stop-{{item.pointId}}" class="checkin-card {{item.completed?'checkin-card--done':''}} {{expandedId===item.pointId?'checkin-card--open':''}}" wx:for="{{tasks}}" wx:key="pointId">
+  <button class="task-head" bindtap="expand" data-id="{{item.pointId}}" aria-expanded="{{expandedId===item.pointId}}">
+   <text class="checkin-number">{{item.order}}</text>
+   <text class="task-name">{{item.name}}</text>
+   <text class="task-state" wx:if="{{item.completed}}">已打卡</text>
+   <text class="task-toggle">{{expandedId===item.pointId?'−':'+'}}</text>
+  </button>
+  <view class="task-body" wx:if="{{expandedId===item.pointId}}">
+   <view class="checkin-tags" wx:if="{{item.photoTags.length}}"><text wx:for="{{item.photoTags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text></view>
+   <view class="checkin-actions">
+    <button class="button {{item.completed?'secondary':''}}" data-id="{{item.pointId}}" bindtap="record" disabled="{{busy}}">{{item.completed?'取消打卡':'记录到访'}}</button>
+    <button class="button secondary" data-id="{{item.pointId}}" bindtap="upload" loading="{{busy && operation==='upload'}}" disabled="{{busy || item.photoIds.length >= 3}}"><image src="/assets/icons/camera-active.png"/>添加照片 {{item.photoIds.length}}/3</button>
+   </view>
+   <view class="photo-row" wx:for="{{item.photoIds}}" wx:for-item="photo" wx:for-index="photoIndex" wx:key="*this">
+    <button class="photo-action" data-id="{{item.pointId}}" data-photo="{{photo}}" bindtap="previewPhoto" disabled="{{busy}}">查看照片 {{photoIndex+1}}</button>
+    <button class="photo-action photo-action--delete" data-id="{{item.pointId}}" data-photo="{{photo}}" bindtap="removePhoto" disabled="{{busy}}">删除</button>
+   </view>
+   <view class="task-feedback" aria-live="polite" wx:if="{{message && feedbackId===item.pointId}}">{{message}}</view>
+  </view>
+ </view>
+ <view id="journey-card" class="share-story"><image src="/assets/icons/spark-active.png"/><view class="name">旅程卡</view><button hover-class="motion-press" hover-stay-time="80" class="button" bindtap="shareCard" loading="{{busy && operation==='share'}}" disabled="{{busy || !progress.completed}}">{{progress.completed?'生成旅程卡':'打卡一站即可生成'}}</button><button hover-class="motion-press" hover-stay-time="80" class="text-button" open-type="share" disabled="{{busy}}">分享路线</button></view>
+ <canvas wx:if="{{posterVisible}}" canvas-id="checkinPoster" class="poster-canvas" disable-scroll="true"></canvas><view id="journey-poster" class="card" wx:if="{{posterPath}}"><image class="poster-preview" src="{{posterPath}}" mode="widthFix" bindtap="previewCard"/><button hover-class="motion-press" hover-stay-time="80" class="button secondary" bindtap="saveCard" disabled="{{busy}}">保存卡片到相册</button><view class="muted">图片预览中可长按分享，或保存后发送给朋友。</view></view>
+ <view wx:if="{{message && feedbackId==='share'}}" aria-live="polite" class="task-feedback">{{message}}</view>
+ <view class="privacy-note"><view>记录与照片</view><text>记录保存在当前设备。照片上传至服务器，仅当前设备可读取；每点最多3张、每张5MB，可随时删除。取消打卡会删除对应照片。清理小程序数据或换设备后无法找回，请勿上传他人隐私照片。</text></view><view class="muted" wx:if="{{!feedbackId}}" aria-live="polite">{{message}}</view>
 </view><view class="page empty" wx:else><view class="empty-title">先找一条喜欢的路线</view><button hover-class="motion-press" hover-stay-time="80" class="button" bindtap="routes">去发现路线</button></view>
 <city-guide id="city-guide" route-id="{{route ? route.id : ''}}"/>

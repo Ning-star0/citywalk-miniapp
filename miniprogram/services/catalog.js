@@ -1,3 +1,4 @@
+const { invalidatePanels } = require('./main-tabs');
 // E维护公共数据入口。页面只能读取返回副本，不得写共享数据。
 const seed = require('../data/catalog');
 const { validate } = require('../contracts/validate-catalog');
@@ -14,6 +15,7 @@ function replace(data) {
   next.points.forEach(p => { nextPoints[p.id] = p; });
   next.routes.forEach(r => { nextRoutes[r.id] = r; });
   state = next; pointById = nextPoints; routeById = nextRoutes;
+  invalidatePanels();
   return {ok:true,code:'OK',message:'索引已更新'};
 }
 const themes = r => r.profile && r.profile.themes.length ? r.profile.themes : r.tags;

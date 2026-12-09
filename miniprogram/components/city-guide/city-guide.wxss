@@ -11,3 +11,8 @@
 .guide-launcher,.guide-close,.guide-suggestions button,.guide-action,.guide-input button{transition:transform 120ms ease,background-color 180ms ease,opacity 160ms ease}
 .motion-press{transform:scale(.96);opacity:.8}.guide-route{animation:guide-veil-in 180ms ease-out}
 @media(prefers-reduced-motion:reduce){.guide-mask,.guide-sheet,.guide-mask--closing,.guide-mask--closing .guide-sheet,.guide-route{animation:none}.guide-launcher,.guide-close,.guide-suggestions button,.guide-action,.guide-input button{transition:none}.motion-press{transform:none}}
+
+.guide-launcher{min-height:70rpx;height:70rpx;padding:0 17rpx;justify-content:center;border-radius:40rpx;right:20rpx}
+.guide-launcher--raised{bottom:calc(112rpx + env(safe-area-inset-bottom))}
+.guide-launcher image{width:31rpx;height:31rpx}
+.guide-input button[disabled]{opacity:.45}

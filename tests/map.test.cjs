@@ -273,7 +273,8 @@ test('底图失败保留列表资料，重试或换路线清理失败状态与�
  assert.equal(page.data.orderLine.length,0); // 页面不再显示示意线，保留真实底图与微信地图规划。
  page.onMapError();assert.equal(page.data.mapFailed,true);assert.equal(page.data.stops.length,4);
  page.onStopTap({currentTarget:{dataset:{id:'gyp_002'}}});assert.equal(page.data.selected.pointId,'gyp_002');assert.equal(page.data.mapFailed,true);
- page.retryMap();assert.equal(page.data.mapFailed,false);assert.equal(page.data.selected,null);assert.equal(page.data.view.includePoints.length,2);
+ page.retryMap();assert.equal(page.data.mapFailed,false);assert.equal(page.data.selected.pointId,'gyp_002');
+ page.overview();assert.equal(page.data.selected,null);assert.equal(page.data.mapIncludePoints.length,2);
  page.onMapError();page.changeRoute({detail:{value:'0'}});assert.equal(page.data.mapFailed,false);assert.equal(page.data.orderLine.length,0);
  page.loadRoute('missing');assert.equal(page.data.mapFailed,false);assert.equal(page.data.orderLine.length,0);
 });
@@ -329,4 +330,21 @@ test('逐站进度保留真实序次，待核对站不可导航，换路线后�
  p.nextLeg();assert.equal(p.data.leg,null);assert.equal(p.data.tripFinished,true);
  p.restartWalk();assert.equal(p.data.tripFinished,false);assert.equal(p.data.leg.order,1);
  p.loadRoute('');assert.equal(p.data.leg,null);assert.equal(p.data.legIndex,0);
+});
+
+test('步行目标可以恢复、退回，路线重排后从首站开始',()=>{
+ const position=require('../miniprogram/services/walk-position');
+ const memory=new Map();
+ const previous=global.wx;
+ global.wx={getStorageSync:k=>memory.get(k),setStorageSync:(k,v)=>memory.set(k,v)};
+ try {
+  const stops=[{pointId:'gyp_001'},{pointId:'gyp_003'}];
+  assert.equal(position.restore('gyr_001',stops),0);
+  assert.equal(position.save('gyr_001',stops,1),true);
+  assert.equal(position.restore('gyr_001',stops),1);
+  assert.equal(position.restore('gyr_002',stops),0);
+  assert.equal(position.restore('gyr_001',stops.slice().reverse()),0);
+  position.save('gyr_001',stops,2);assert.equal(position.restore('gyr_001',stops),2);
+  position.save('gyr_001',stops,0);assert.equal(position.restore('gyr_001',stops),0);
+ } finally {global.wx=previous;}
 });

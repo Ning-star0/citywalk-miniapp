@@ -3,3 +3,14 @@
 
 .route-card{transition:transform 140ms ease-out,box-shadow 180ms ease-out}.motion-card-press{transform:scale(.985);box-shadow:0 3rpx 12rpx rgba(26,62,48,.07)}.favorite{transition:transform 160ms ease-out,background-color 180ms ease}.favorite--on{background:#edf4ed;border-radius:50%}.motion-press{transform:scale(.9)}
 @media(prefers-reduced-motion:reduce){.route-card,.favorite{transition:none}.motion-card-press,.motion-press{transform:none}}
+
+.route-card--list{display:flex;align-items:stretch;margin:0 0 18rpx;padding:12rpx;border-radius:20rpx;box-shadow:none}
+.route-card--list .cover{flex:none;width:28%;height:auto;min-height:175rpx;border-radius:13rpx}
+.route-card--list .cover__image{position:absolute;inset:0}
+.route-card--list .content{padding:9rpx 14rpx 9rpx 20rpx;min-width:0;flex:1}
+.route-card--list .name{font-size:29rpx;line-height:1.35}
+.route-card--list .meta{gap:12rpx;padding:12rpx 0;font-size:22rpx;flex-wrap:wrap}
+.route-card--list .unit{font-size:19rpx}
+.route-card--list .cover>.status{top:auto;bottom:0;left:0;right:auto;font-size:17rpx;border-radius:0 8rpx 0 0}
+.route-card--list .card-footer{padding-top:8rpx;font-size:21rpx}
+.route-card--list .card-footer image{width:23rpx;height:23rpx}

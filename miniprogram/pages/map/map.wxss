@@ -7,3 +7,12 @@
 .walk-origin{color:var(--color-muted)}.walk-arrow{color:var(--color-primary)}.walk-destination{font-weight:650;color:var(--color-text)}
 .walk-actions{display:flex;gap:12rpx}.walk-actions .button{flex:1;min-width:0;min-height:74rpx;font-size:24rpx;padding:13rpx 8rpx}
 .walk-hint{font-size:21rpx;margin-top:12rpx}.walk-finished{margin-top:12rpx;color:var(--color-primary)}
+
+.route-map{padding:16rpx 28rpx 160rpx}
+.map-head{margin:0}.map-head .title{margin:10rpx 0 0}
+.route-picker{margin:12rpx 0 14rpx;border-radius:16rpx}
+.map-canvas-wrap{height:clamp(330rpx,35vh,540rpx);border-radius:22rpx}
+.walk-panel{border-left:7rpx solid #246454;padding:22rpx 24rpx}
+.walk-tools{display:flex;justify-content:space-between;gap:12rpx}.walk-tools .text-button{font-size:22rpx}
+.walk-count{color:#406452;font-weight:600}.walk-hint{margin:0;color:#586c60}
+.selected-point{margin:0 0 16rpx}.map-info .text-button{margin-left:auto}
