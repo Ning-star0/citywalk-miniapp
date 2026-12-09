@@ -119,7 +119,7 @@ notes = [
     ["数据集名称", "贵阳城市微旅 Citywalk 数据集（任务 B · 数据，对齐仓库契约 v1）"],
     ["版本 / 日期", f"datasetVersion={cat['datasetVersion']}；updatedAt={cat['updatedAt']}；schemaVersion=1；city=贵阳"],
     ["数据口径", f"路线 {len(cat['routes'])} 条、点位 {len(cat['points'])} 个、路段 {len(srows)} 段；verified {sum(1 for p in cat['points'] if p['status']=='verified')}、draft {sum(1 for p in cat['points'] if p['status']=='draft')}"],
-    ["坐标口径", "GCJ-02；仅 verified 点位带完整坐标，draft 坐标留空待走查校准"],
+    ["坐标口径", f"GCJ-02；verified {sum(1 for p in cat['points'] if p['status']=='verified')} 个带坐标；draft 中 {sum(1 for p in cat['points'] if p['status']=='draft' and p.get('coordinates'))} 个带公开地图引述坐标（估算/未实测，待线上资料复核），其余 draft 坐标留空；坐标均为引述非现场实测"],
     ["主源与维护", "XML（data/source/citywalk.xml）为唯一主源；catalog.json/catalog.js 由 build_catalog.py 构建；辅助 CSV/本汇总表由对应脚本从 catalog 与点位明细导出"],
     ["数据来源", "高德公开 POI、公开 POI 库；贵州省/贵阳市政府、贵阳本地宝、贵阳网公开资料；携程/抖音公开攻略；未做定向爬虫"],
     ["价值与应用", "点位—路线—路段三级库，支撑六宫格、列表筛选、详情时间轴、地图落点连线、打卡任务；主题/难度/时段/地铁供筛选排序"],

@@ -5,8 +5,9 @@ import xml.etree.ElementTree as ET
 from urllib.parse import urlparse
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-xml_path = os.path.join(BASE, "citywalk.xml")
-cat_path = os.path.join(BASE, "catalog.json")
+ROOT = os.path.dirname(BASE)
+xml_path = os.path.join(ROOT, "data", "source", "citywalk.xml")
+cat_path = os.path.join(ROOT, "data", "generated", "catalog.json")
 
 tree = ET.parse(xml_path)
 root = tree.getroot()
@@ -41,6 +42,12 @@ for r in routes:
     refs = [s.get("pointRef") for s in stops]
     if len(refs) != len(set(refs)): errors.append("重复点位 " + rid)
     if any(x not in points for x in refs): errors.append("引用缺失 " + rid)
+    if r.get("status") == "verified":
+        if any(points[x].get("status") != "verified" for x in refs):
+            errors.append("verified 路线引用草案点位 " + rid)
+        start = r.findtext("profile/startPointRef")
+        if start and points[start].get("status") != "verified":
+            errors.append("verified 路线起点未核验 " + rid)
     total = sum(int(s.get("stayMinutes")) + int(s.get("walkMinutesFromPrevious")) for s in stops)
     if total > 1440: errors.append("总超时 " + rid)
     prof = r.find("profile")

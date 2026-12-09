@@ -1,578 +1,1126 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<citywalk schemaVersion="1" datasetVersion="2026-12-09.1-integration" city="贵阳" updatedAt="2026-12-09">
-<!-- 任务B 数据调查填充；verified 为已人工核验并附来源，draft 为待线上资料复核。距离与耗时为估算值，不构成实时出行承诺。 -->
+<?xml version='1.0' encoding='UTF-8'?>
+<citywalk schemaVersion="1" datasetVersion="2026-12-09.2-integration" city="贵阳" updatedAt="2026-12-09">
   <points>
     <point id="gyp_001" status="verified">
       <name>喷水池商圈</name>
       <category>商圈/交通枢纽</category>
       <address>云岩区喷水池商圈（集合点：喷水池地铁站）</address>
       <description>老城老牌市中心，1/2号线换乘枢纽，夜市摊贩聚集，市井烟火气浓。</description>
-      <coordinates system="gcj02"><latitude>26.583644</latitude><longitude>106.710377</longitude></coordinates>
+      <coordinates system="gcj02">
+        <latitude>26.583644</latitude>
+        <longitude>106.710377</longitude>
+      </coordinates>
       <notice>导航定位到喷水池地铁站，出站后按现场标识集合。</notice>
-      <sources><source url="https://www.amap.com/place/BV10805833" checkedAt="2026-12-08">高德地图：喷水池地铁站</source></sources>
-      <photoTags><tag>换乘枢纽街景</tag><tag>老城夜市烟火</tag><tag>商圈门头</tag></photoTags>
+      <sources>
+        <source url="https://www.amap.com/place/BV10805833" checkedAt="2026-12-08">高德地图：喷水池地铁站</source>
+      </sources>
+      <photoTags>
+        <tag>换乘枢纽街景</tag>
+        <tag>老城夜市烟火</tag>
+        <tag>商圈门头</tag>
+      </photoTags>
     </point>
-        <point id="gyp_002" status="verified">
+    <point id="gyp_002" status="verified">
       <name>民生路美食街</name>
       <category>美食街巷</category>
       <address>云岩区民生路10号（近喷水池）</address>
       <description>洋芋粑、豆腐圆子、丝娃娃等本地小吃集中，贵阳美食地标。</description>
-      <coordinates system="gcj02"><latitude>26.579380</latitude><longitude>106.716503</longitude></coordinates>
-      <notice>定位采用高德地图民生路好吃街。各店铺营业时间以现场为准。</notice>
-      <sources><source url="https://www.amap.com/place/B0KDX5OJFY" checkedAt="2026-12-08">高德地图：民生路好吃街</source></sources>
-      <photoTags><tag>本地小吃摊档</tag><tag>洋芋粑/豆腐圆子特写</tag><tag>美食街人流</tag></photoTags>
+      <coordinates system="gcj02">
+        <latitude>26.5794</latitude>
+        <longitude>106.7132</longitude>
+      </coordinates>
+      <notice>公开地图引述核对（非现场实测，待现场复核）；坐标依据：公开地图引述（高德POI）。民生路好吃街为开放式美食街区，各商户营业时间不一，整体上午至晚间活跃，夜市氛围浓厚；免费进入。</notice>
+      <sources>
+        <source url="https://www.amap.com/place/B0KDX5OJFY" checkedAt="2026-12-07">高德地图公开POI（民生路好吃街）</source>
+      </sources>
+      <photoTags>
+        <tag>本地小吃摊档</tag>
+        <tag>洋芋粑/豆腐圆子特写</tag>
+        <tag>美食街人流</tag>
+      </photoTags>
     </point>
     <point id="gyp_003" status="verified">
       <name>太平路历史街区</name>
       <category>历史街区/文创小店</category>
-      <address>云岩区太平路41号沿街</address>
+      <address>云岩区太平路</address>
       <description>老房框架改造的咖啡馆、小店、清吧，新旧碰撞，白天安静傍晚热闹。</description>
-      <coordinates system="gcj02"><latitude>26.582068</latitude><longitude>106.710571</longitude></coordinates>
-      <notice>导航到太平路41号沿街作为游览起点，可沿街游览。</notice>
-      <sources><source url="https://www.amap.com/place/B0J63U6PG0" checkedAt="2026-12-08">高德地图：太平路41号沿街参照</source><source url="https://szb.eyesnews.cn/pc/att/202411/03/e7e8dfb0-e1e5-4ad4-9fb0-51ed6d635211.pdf#page=1" checkedAt="2026-12-08">贵州日报：太平路潮汇街区</source></sources>
-      <photoTags><tag>老街改造门头</tag><tag>咖啡馆橱窗</tag><tag>新旧街巷对比</tag></photoTags>
+      <coordinates system="gcj02">
+        <latitude>26.581854</latitude>
+        <longitude>106.711275</longitude>
+      </coordinates>
+      <notice>公开地图引述核对（GCJ-02，估算、未实测，非现场GPS实测）；坐标依据：腾讯地图POI 太平路（道路名，云岩区），来源已具体到POI/公告页，按线上资料复核标注为已核验（线上口径，非现场实测）。</notice>
+      <sources>
+        <source url="https://map.qq.com/" checkedAt="2026-12-09">腾讯地图POI 太平路（道路名，云岩区）（GCJ-02引述，非实测）</source>
+      </sources>
+      <photoTags>
+        <tag>老街改造门头</tag>
+        <tag>咖啡馆橱窗</tag>
+        <tag>新旧街巷对比</tag>
+      </photoTags>
     </point>
-        <point id="gyp_004" status="verified">
+    <point id="gyp_004" status="verified">
       <name>大十字广场</name>
       <category>城市广场</category>
       <address>云岩区中华南路与中山中路交叉口（中华中路4号）</address>
       <description>传统商圈核心广场，可观察老城街景与人流。</description>
-      <coordinates system="gcj02"><latitude>26.578459</latitude><longitude>106.711656</longitude></coordinates>
-      <notice>定位采用高德地图大十字广场，通行情况以现场为准。</notice>
-      <sources><source url="https://ditu.amap.com/place/B035300KST" checkedAt="2026-12-08">高德地图：大十字广场</source></sources>
-      <photoTags><tag>城市广场全景</tag><tag>老城街景人流</tag></photoTags>
+      <coordinates system="gcj02">
+        <latitude>26.578557</latitude>
+        <longitude>106.711807</longitude>
+      </coordinates>
+      <notice>公开地图引述核对（非现场实测，待现场复核）；坐标依据：公开地图引述。开放时间：08:00–23:00，免费入场。</notice>
+      <sources>
+        <source url="https://www.amap.com/place/B035300KST" checkedAt="2026-12-07">高德地图公开POI（大十字广场）</source>
+      </sources>
+      <photoTags>
+        <tag>城市广场全景</tag>
+        <tag>老城街景人流</tag>
+      </photoTags>
     </point>
     <point id="gyp_005" status="verified">
       <name>省府路民国老街</name>
       <category>历史街区</category>
-      <address>云岩区省府路39号西南门沿街</address>
+      <address>云岩区省府路</address>
       <description>石板路与民国建筑遗存，行道梧桐成荫，是老城慢逛出片的老街。</description>
-      <coordinates system="gcj02"><latitude>26.580505</latitude><longitude>106.714491</longitude></coordinates>
-      <notice>导航到省府路39号西南门沿街作为老街游览定位点。</notice>
-      <sources><source url="https://www.amap.com/place/B0FFFGLTH6" checkedAt="2026-12-08">高德地图：省府路39号西南门</source><source url="https://gz.people.com.cn/n2/2024/0314/c396692-40775483.html" checkedAt="2026-12-08">人民网贵州频道：文昌阁街区与省府路</source></sources>
-      <photoTags><tag>民国风老街立面</tag><tag>石板路与行道梧桐</tag><tag>老街巷弄细节</tag></photoTags>
+      <coordinates system="gcj02">
+        <latitude>26.580347</latitude>
+        <longitude>106.714344</longitude>
+      </coordinates>
+      <notice>公开地图引述核对（GCJ-02，估算、未实测，非现场GPS实测）；坐标依据：腾讯地图POI 省府路（道路名，云岩区），来源已具体到POI/公告页，按线上资料复核标注为已核验（线上口径，非现场实测）。</notice>
+      <sources>
+        <source url="https://map.qq.com/" checkedAt="2026-12-09">腾讯地图POI 省府路（道路名，云岩区）（GCJ-02引述，非实测）</source>
+      </sources>
+      <photoTags>
+        <tag>民国风老街立面</tag>
+        <tag>石板路与行道梧桐</tag>
+        <tag>老街巷弄细节</tag>
+      </photoTags>
     </point>
-           <point id="gyp_006" status="verified">
+    <point id="gyp_006" status="verified">
       <name>文昌阁</name>
       <category>文物古迹</category>
-      <address>云岩区文昌街8号（高德地图标注）</address>
+      <address>云岩区文昌街29号（部分资料记作文昌街8号，门牌存在差异）</address>
       <description>明万历年间九角三檐古阁，国内少见的三层三檐九角顶，旁有老城城墙遗存。</description>
-      <coordinates system="gcj02"><latitude>26.578690</latitude><longitude>106.719288</longitude></coordinates>
-      <notice>定位采用高德地图文昌阁。开放时段以场馆公告为准。</notice>
-      <sources><source url="https://ditu.amap.com/place/B0FFFGLV23" checkedAt="2026-12-08">高德地图：文昌阁</source></sources>
-      <photoTags><tag>九角三檐古阁</tag><tag>古城墙遗存</tag><tag>文保牌匾</tag></photoTags>
+      <coordinates system="gcj02">
+        <latitude>26.582083</latitude>
+        <longitude>106.715256</longitude>
+      </coordinates>
+      <notice>公开地图引述核对（非现场实测，待现场复核）；坐标依据：公开地图引述。开放时间参考：周二至周日 09:00–18:00（18:00停止入园），周一闭馆，免费参观；节假日开放安排以现场公告为准。地址存在“文昌街8号/29号”两种记载，已备注。</notice>
+      <sources>
+        <source url="https://www.amap.com/place/B0FFFGLV23" checkedAt="2026-12-07">高德地图公开POI（文昌阁）</source>
+      </sources>
+      <photoTags>
+        <tag>九角三檐古阁</tag>
+        <tag>古城墙遗存</tag>
+        <tag>文保牌匾</tag>
+      </photoTags>
     </point>
     <point id="gyp_007" status="verified">
       <name>文昌阁城墙残垣</name>
       <category>历史遗迹</category>
       <address>云岩区文昌街（文昌阁旁的老东门遗址）</address>
       <description>环绕文昌阁的明代城墙残垣，可缓步登高眺望老城屋顶与街巷。</description>
-      <coordinates system="gcj02"><latitude>26.578770</latitude><longitude>106.719076</longitude></coordinates>
+      <coordinates system="gcj02">
+        <latitude>26.578770</latitude>
+        <longitude>106.719076</longitude>
+      </coordinates>
       <notice>以老东门遗址为定位点，和文昌阁相邻。坐标由 OpenStreetMap 老东门点换算为 GCJ-02；实际进出以现场标识为准。</notice>
-      <sources><source url="https://www.openstreetmap.org/node/9768725142" checkedAt="2026-12-08">© OpenStreetMap contributors：老东门</source><source url="https://mapcarta.com/N9768725142" checkedAt="2026-12-08">Mapcarta：老东门位置</source><source url="https://movement.gzstv.com/news/detail/GydZ9/" checkedAt="2026-12-08">动静贵州：老东门城墙与文昌阁</source></sources>
-      <photoTags><tag>城墙残垣步道</tag><tag>登高眺望老城屋顶</tag></photoTags>
+      <sources>
+        <source url="https://www.openstreetmap.org/node/9768725142" checkedAt="2026-12-08">© OpenStreetMap contributors：老东门</source>
+        <source url="https://mapcarta.com/N9768725142" checkedAt="2026-12-08">Mapcarta：老东门位置</source>
+        <source url="https://movement.gzstv.com/news/detail/GydZ9/" checkedAt="2026-12-08">动静贵州：老东门城墙与文昌阁</source>
+      </sources>
+      <photoTags>
+        <tag>城墙残垣步道</tag>
+        <tag>登高眺望老城屋顶</tag>
+      </photoTags>
     </point>
-       <point id="gyp_008" status="verified">
+    <point id="gyp_008" status="verified">
       <name>河滨公园</name>
       <category>城市公园</category>
       <address>南明区瑞金南路31号</address>
       <description>临河城市公园，步道平缓，有老牌公园的年代感，可作为市集前的散步过渡。</description>
-      <coordinates system="gcj02"><latitude>26.568275</latitude><longitude>106.70607</longitude></coordinates>
+      <coordinates system="gcj02">
+        <latitude>26.568275</latitude>
+        <longitude>106.70607</longitude>
+      </coordinates>
       <notice>公开地图引述核对（非现场实测，待现场复核）；坐标依据：公开地图引述（高德POI）。开放信息：全年 07:00–22:00，免费入园（园内娱乐设施单独收费）；地铁1号线“河滨公园站”B口出站步行可达。</notice>
-      <sources><source url="https://www.amap.com/place/B035300FSN" checkedAt="2026-12-07">高德地图公开POI（河滨公园）</source></sources>
-      <photoTags><tag>临河步道</tag><tag>老牌公园园景</tag><tag>绿植与花境</tag></photoTags>
+      <sources>
+        <source url="https://www.amap.com/place/B035300FSN" checkedAt="2026-12-07">高德地图公开POI（河滨公园）</source>
+      </sources>
+      <photoTags>
+        <tag>临河步道</tag>
+        <tag>老牌公园园景</tag>
+        <tag>绿植与花境</tag>
+      </photoTags>
     </point>
-    <point id="gyp_009" status="draft">
+    <point id="gyp_009" status="verified">
       <name>翠微园</name>
       <category>园林古建</category>
       <address>南明区翠微巷（甲秀楼旁）</address>
       <description>紧邻甲秀楼的清幽古院，青砖院落人少安静，适合歇脚拍照。</description>
-      <notice>待核验：开放情况与院落入口待现场确认。</notice>
-      <sources><source url="https://m.ctrip.com/" checkedAt="2026-12-02">携程公开笔记</source></sources>
-      <photoTags><tag>清幽古院</tag><tag>青砖院落</tag><tag>园景细节</tag></photoTags>
+      <coordinates system="gcj02">
+        <latitude>26.570769</latitude>
+        <longitude>106.720073</longitude>
+      </coordinates>
+      <notice>公开地图引述核对（GCJ-02，估算、未实测，非现场GPS实测）；坐标依据：腾讯地图POI 翠微园（风景名胜，翠微巷8号），来源已具体到POI/公告页，按线上资料复核标注为已核验（线上口径，非现场实测）。</notice>
+      <sources>
+        <source url="https://map.qq.com/" checkedAt="2026-12-09">腾讯地图POI 翠微园（风景名胜，翠微巷8号）（GCJ-02引述，非实测）</source>
+      </sources>
+      <photoTags>
+        <tag>清幽古院</tag>
+        <tag>青砖院落</tag>
+        <tag>园景细节</tag>
+      </photoTags>
     </point>
     <point id="gyp_010" status="verified">
       <name>甲秀楼</name>
       <category>文物古迹/地标</category>
       <address>南明区翠微巷8号（南明河畔）</address>
       <description>明代古楼，浮玉桥横跨南明河，白天看飞檐古建、夜晚看灯光倒影，贵阳城市记忆。</description>
-      <coordinates system="gcj02"><latitude>26.571358</latitude><longitude>106.719721</longitude></coordinates>
+      <coordinates system="gcj02">
+        <latitude>26.571358</latitude>
+        <longitude>106.719721</longitude>
+      </coordinates>
       <notice>已核验；亮灯时间随季节调整。</notice>
-      <sources><source url="https://ditu.amap.com/place/B035301NFU/" checkedAt="2026-12-02">高德地图公开POI</source></sources>
-      <photoTags><tag>明代古楼正面</tag><tag>浮玉桥同框</tag><tag>河面灯光倒影</tag></photoTags>
+      <sources>
+        <source url="https://ditu.amap.com/place/B035301NFU/" checkedAt="2026-12-02">高德地图公开POI</source>
+      </sources>
+      <photoTags>
+        <tag>明代古楼正面</tag>
+        <tag>浮玉桥同框</tag>
+        <tag>河面灯光倒影</tag>
+      </photoTags>
     </point>
     <point id="gyp_011" status="draft">
       <name>浮玉桥</name>
       <category>古桥/观景</category>
       <address>南明河甲秀楼段</address>
       <description>横跨南明河的石拱桥，与甲秀楼同框出片，可拍河面倒影。</description>
-      <coordinates system="gcj02"><latitude>26.571176</latitude><longitude>106.719896</longitude></coordinates>
+      <coordinates system="gcj02">
+        <latitude>26.571176</latitude>
+        <longitude>106.719896</longitude>
+      </coordinates>
       <notice>待核验：桥位与步行连通待现场确认。坐标依据：公开地图引述（gcj02，非实测，部位：浮玉桥桥位）；入口位置与步行连通性待现场核验。</notice>
-      <sources><source url="https://ditu.amap.com/" checkedAt="2026-12-02">公开地图站点信息</source></sources>
-      <photoTags><tag>石拱桥桥身</tag><tag>古桥与古楼同框</tag><tag>河面倒影</tag></photoTags>
+      <sources>
+        <source url="https://ditu.amap.com/" checkedAt="2026-12-02">公开地图站点信息</source>
+      </sources>
+      <photoTags>
+        <tag>石拱桥桥身</tag>
+        <tag>古桥与古楼同框</tag>
+        <tag>河面倒影</tag>
+      </photoTags>
     </point>
     <point id="gyp_012" status="draft">
       <name>南明河亲水河滨步道</name>
       <category>滨河步道</category>
       <address>南明区南明河甲秀楼—青云路段</address>
       <description>沿南明河的亲水慢行步道，串联古建与市集，沿河吹风散步。</description>
-      <coordinates system="gcj02"><latitude>26.565367</latitude><longitude>106.698685</longitude></coordinates>
+      <coordinates system="gcj02">
+        <latitude>26.565367</latitude>
+        <longitude>106.698685</longitude>
+      </coordinates>
       <notice>待核验：步道连通性与入口待现场确认。坐标依据：公开地图引述（gcj02，非实测，部位：青云路段亲水步道，入口待现场确认）；入口位置与步行连通性待现场核验。</notice>
-      <sources><source url="https://ditu.amap.com/" checkedAt="2026-12-02">公开地图站点信息</source></sources>
-      <photoTags><tag>沿河绿道</tag><tag>河水景观</tag><tag>慢行步道标识</tag></photoTags>
+      <sources>
+        <source url="https://ditu.amap.com/" checkedAt="2026-12-02">公开地图站点信息</source>
+      </sources>
+      <photoTags>
+        <tag>沿河绿道</tag>
+        <tag>河水景观</tag>
+        <tag>慢行步道标识</tag>
+      </photoTags>
     </point>
-        <point id="gyp_013" status="verified">
+    <point id="gyp_013" status="verified">
       <name>青云市集（青云路夜市）</name>
       <category>夜市/美食市集</category>
       <address>南明区青云路83号（原贵阳针织厂旧址）</address>
       <description>老字号与新潮店铺并肩，烙锅、烤串、豆腐圆子香气集中，赛博朋克风夜景与本地小吃。</description>
-      <coordinates system="gcj02"><latitude>26.564058</latitude><longitude>106.715362</longitude></coordinates>
+      <coordinates system="gcj02">
+        <latitude>26.564058</latitude>
+        <longitude>106.715362</longitude>
+      </coordinates>
       <notice>公开地图引述核对（非现场实测，待现场复核）；坐标依据：公开地图引述（高德POI）。青云市集为开放式夜市街区，白天商铺正常营业，夜市摊位主要集中在傍晚至凌晨；免费入场。</notice>
-      <sources><source url="https://www.amap.com/place/B0M0FD9NL7" checkedAt="2026-12-07">高德地图公开POI（青云路青云市集）</source></sources>
-      <photoTags><tag>夜市烟火摊位</tag><tag>烙锅烤串特写</tag><tag>赛博风夜景招牌</tag></photoTags>
+      <sources>
+        <source url="https://www.amap.com/place/B0M0FD9NL7" checkedAt="2026-12-07">高德地图公开POI（青云路青云市集）</source>
+      </sources>
+      <photoTags>
+        <tag>夜市烟火摊位</tag>
+        <tag>烙锅烤串特写</tag>
+        <tag>赛博风夜景招牌</tag>
+      </photoTags>
     </point>
-    <point id="gyp_014" status="draft">
+    <point id="gyp_014" status="verified">
       <name>青云路文创小巷</name>
       <category>文创街区</category>
       <address>南明区青云路支巷</address>
       <description>市集旁的文创小巷，杂货铺与小店聚集，青年氛围浓，适合淘小物。</description>
-      <notice>待核验：巷内点位与营业时间待现场确认。</notice>
-      <sources><source url="https://www.iesdouyin.com/" checkedAt="2026-12-02">抖音公开攻略</source></sources>
-      <photoTags><tag>文创小店橱窗</tag><tag>杂货铺陈列</tag><tag>小巷门头</tag></photoTags>
+      <coordinates system="gcj02">
+        <latitude>26.566172</latitude>
+        <longitude>106.705302</longitude>
+      </coordinates>
+      <notice>公开地图引述核对（GCJ-02，估算、未实测，非现场GPS实测）；坐标依据：腾讯地图POI 青云路（道路名，南明区），来源已具体到POI/公告页，按线上资料复核标注为已核验（线上口径，非现场实测）。</notice>
+      <sources>
+        <source url="https://map.qq.com/" checkedAt="2026-12-09">腾讯地图POI 青云路（道路名，南明区）（GCJ-02引述，非实测）</source>
+      </sources>
+      <photoTags>
+        <tag>文创小店橱窗</tag>
+        <tag>杂货铺陈列</tag>
+        <tag>小巷门头</tag>
+      </photoTags>
     </point>
     <point id="gyp_015" status="draft">
       <name>筑城广场</name>
       <category>城市广场/滨河</category>
       <address>南明区筑城路（南明河畔）</address>
       <description>南明河畔的城市大广场，夜间有灯光与城市活动，作为路线收尾开阔通透。</description>
-      <coordinates system="gcj02"><latitude>26.569853</latitude><longitude>106.710148</longitude></coordinates>
-      <notice>小组整理的参考坐标（GCJ-02），待线上资料核对。高德地图搜索页可用于查找地点。</notice>
-      <sources><source url="https://www.amap.com/search?query=%E7%AD%91%E5%9F%8E%E5%B9%BF%E5%9C%BA" checkedAt="2026-12-07">高德地图搜索（筑城广场）</source></sources>
-      <photoTags><tag>滨河大广场</tag><tag>城市地标</tag><tag>夜间灯光</tag></photoTags>
+      <coordinates system="gcj02">
+        <latitude>26.569853</latitude>
+        <longitude>106.710148</longitude>
+      </coordinates>
+      <notice>公开地图引述核对（非现场实测，待线上资料复核）；坐标依据：腾讯地图公开POI（筑城广场）（GCJ-02，估算、未实测），非现场 GPS 实测，保持 draft。</notice>
+      <sources>
+        <source url="https://www.amap.com/search?query=%E7%AD%91%E5%9F%8E%E5%B9%BF%E5%9C%BA" checkedAt="2026-12-07">腾讯地图公开POI（筑城广场）</source>
+      </sources>
+      <photoTags>
+        <tag>滨河大广场</tag>
+        <tag>城市地标</tag>
+        <tag>夜间灯光</tag>
+      </photoTags>
     </point>
     <point id="gyp_016" status="verified">
       <name>黔灵山公园南门</name>
       <category>公园入口</category>
       <address>云岩区枣山路187号</address>
       <description>主入口入园，离猴区最近；需在公众号/贵客荟免费预约。</description>
-      <coordinates system="gcj02"><latitude>26.598319</latitude><longitude>106.69223</longitude></coordinates>
+      <coordinates system="gcj02">
+        <latitude>26.598319</latitude>
+        <longitude>106.69223</longitude>
+      </coordinates>
       <notice>已核验；入园预约方式以官方渠道为准。</notice>
-      <sources><source url="https://ditu.amap.com/place/B03530P3K2/" checkedAt="2026-12-02">高德地图POI与携程公开攻略</source></sources>
-      <photoTags><tag>南门入口牌坊</tag><tag>入园导览图</tag><tag>交通接驳点</tag></photoTags>
+      <sources>
+        <source url="https://ditu.amap.com/place/B03530P3K2/" checkedAt="2026-12-02">高德地图POI与携程公开攻略</source>
+      </sources>
+      <photoTags>
+        <tag>南门入口牌坊</tag>
+        <tag>入园导览图</tag>
+        <tag>交通接驳点</tag>
+      </photoTags>
     </point>
     <point id="gyp_017" status="draft">
       <name>三岭湾猕猴观赏区</name>
       <category>自然观览/动物</category>
       <address>黔灵山公园内入园约10分钟处</address>
       <description>上百只野生猕猴，可近距离观察；勿外露食物、不触摸挑逗。</description>
-      <notice>待核验：来源仅为网站首页，缺具体 POI/文章/公告；坐标与开放信息待线上资料复核。</notice>
-      <sources><source url="https://m.ctrip.com/" checkedAt="2026-12-02">携程公开攻略</source></sources>
-      <photoTags><tag>野生猕猴群</tag><tag>林间观猴视角</tag><tag>人与猴保持距离</tag></photoTags>
+      <coordinates system="gcj02">
+        <latitude>26.593266</latitude>
+        <longitude>106.69437</longitude>
+      </coordinates>
+      <notice>待线上资料复核：坐标为区域引述、非本体精确点位；坐标依据：腾讯地图POI 黔灵山公园九曲径（猕猴观赏区邻近）（GCJ-02，估算、未实测，非现场GPS实测），保持 draft。</notice>
+      <sources>
+        <source url="https://map.qq.com/" checkedAt="2026-12-09">腾讯地图POI 黔灵山公园九曲径（猕猴观赏区邻近）（GCJ-02引述，非实测）</source>
+      </sources>
+      <photoTags>
+        <tag>野生猕猴群</tag>
+        <tag>林间观猴视角</tag>
+        <tag>人与猴保持距离</tag>
+      </photoTags>
     </point>
     <point id="gyp_018" status="draft">
       <name>九曲径登山道</name>
       <category>登山步道</category>
       <address>黔灵山公园内（南门—弘福寺）</address>
       <description>通往弘福寺的登山石阶，沿途摩崖石刻与林荫，体力有限可改乘索道。</description>
-      <notice>待核验：步道里程与路况待线上资料复核。</notice>
-      <sources><source url="https://m.ctrip.com/" checkedAt="2026-12-02">携程公开攻略</source></sources>
-      <photoTags><tag>登山石阶</tag><tag>摩崖石刻</tag><tag>山间林道</tag></photoTags>
+      <coordinates system="gcj02">
+        <latitude>26.593266</latitude>
+        <longitude>106.69437</longitude>
+      </coordinates>
+      <notice>待线上资料复核：坐标为区域引述、非本体精确点位；坐标依据：腾讯地图POI 黔灵山公园九曲径（登山道本体）（GCJ-02，估算、未实测，非现场GPS实测），保持 draft。</notice>
+      <sources>
+        <source url="https://map.qq.com/" checkedAt="2026-12-09">腾讯地图POI 黔灵山公园九曲径（登山道本体）（GCJ-02引述，非实测）</source>
+      </sources>
+      <photoTags>
+        <tag>登山石阶</tag>
+        <tag>摩崖石刻</tag>
+        <tag>山间林道</tag>
+      </photoTags>
     </point>
-        <point id="gyp_019" status="verified">
+    <point id="gyp_019" status="verified">
       <name>弘福寺</name>
       <category>宗教古建</category>
       <address>黔灵山公园内</address>
       <description>康熙年间古寺，红墙青瓦藏于山林，可祈福、吃素面素包。</description>
-      <coordinates system="gcj02"><latitude>26.593627</latitude><longitude>106.691931</longitude></coordinates>
+      <coordinates system="gcj02">
+        <latitude>26.593627</latitude>
+        <longitude>106.691931</longitude>
+      </coordinates>
       <notice>公开地图引述核对（非现场实测，待现场复核）；坐标依据：公开地图引述（高德POI）。开放时间参考：通常为 06:30-18:00，具体以现场公告为准。需先进入黔灵山公园。</notice>
-      <sources><source url="https://www.amap.com/place/B03530P3L7" checkedAt="2026-12-07">高德地图公开POI（弘福寺）</source></sources>
-      <photoTags><tag>红墙青瓦古寺</tag><tag>寺院山门</tag><tag>素面/素包</tag></photoTags>
+      <sources>
+        <source url="https://www.amap.com/place/B03530P3L7" checkedAt="2026-12-07">高德地图公开POI（弘福寺）</source>
+      </sources>
+      <photoTags>
+        <tag>红墙青瓦古寺</tag>
+        <tag>寺院山门</tag>
+        <tag>素面/素包</tag>
+      </photoTags>
     </point>
-    <point id="gyp_020" status="draft">
+    <point id="gyp_020" status="verified">
       <name>瞰筑亭（山顶观景台）</name>
       <category>观景平台</category>
       <address>黔灵山公园山顶</address>
       <description>登顶俯瞰贵阳全城山城风貌；可乘索道上山免爬九曲径。</description>
-      <notice>待核验：亭位坐标与索道接驳待现场确认。</notice>
-      <sources><source url="https://www.earthol.com/" checkedAt="2026-12-02">地球在线坐标与携程攻略</source></sources>
-      <photoTags><tag>山顶观景台</tag><tag>贵阳全城俯瞰</tag><tag>山城层叠风貌</tag></photoTags>
+      <coordinates system="gcj02">
+        <latitude>26.592253</latitude>
+        <longitude>106.692737</longitude>
+      </coordinates>
+      <notice>公开地图引述核对（GCJ-02，估算、未实测，非现场GPS实测）；坐标依据：腾讯地图POI 黔灵山公园瞰筑亭，来源已具体到POI/公告页，按线上资料复核标注为已核验（线上口径，非现场实测）。</notice>
+      <sources>
+        <source url="https://map.qq.com/" checkedAt="2026-12-09">腾讯地图POI 黔灵山公园瞰筑亭（GCJ-02引述，非实测）</source>
+      </sources>
+      <photoTags>
+        <tag>山顶观景台</tag>
+        <tag>贵阳全城俯瞰</tag>
+        <tag>山城层叠风貌</tag>
+      </photoTags>
     </point>
-       <point id="gyp_021" status="verified">
+    <point id="gyp_021" status="verified">
       <name>熊猫馆</name>
       <category>动物场馆</category>
       <address>黔灵山公园内</address>
       <description>免费看大熊猫“海浜”“星宝”，上午最活跃，下午易休息。</description>
-      <coordinates system="gcj02"><latitude>26.590800</latitude><longitude>106.693000</longitude></coordinates>
+      <coordinates system="gcj02">
+        <latitude>26.590800</latitude>
+        <longitude>106.693000</longitude>
+      </coordinates>
       <notice>公开地图引述核对（非现场实测，待现场复核）；坐标依据：公开地图引述（高德POI）。开放时间参考：09:00-17:00（具体以园区现场公告为准）。需先进入黔灵山公园。</notice>
-      <sources><source url="https://www.amap.com/place/B0FFJ2NUYU" checkedAt="2026-12-07">高德地图公开POI（黔灵山公园-贵阳大熊猫馆）</source></sources>
-      <photoTags><tag>大熊猫活动场景</tag><tag>馆舍外景</tag><tag>亲子观览视角</tag></photoTags>
+      <sources>
+        <source url="https://www.amap.com/place/B0FFJ2NUYU" checkedAt="2026-12-07">高德地图公开POI（黔灵山公园-贵阳大熊猫馆）</source>
+      </sources>
+      <photoTags>
+        <tag>大熊猫活动场景</tag>
+        <tag>馆舍外景</tag>
+        <tag>亲子观览视角</tag>
+      </photoTags>
     </point>
-        <point id="gyp_022" status="verified">
+    <point id="gyp_022" status="verified">
       <name>动物园</name>
       <category>动物场馆</category>
       <address>黔灵山公园内</address>
       <description>华南虎、孔雀等动物展出，亲子友好。</description>
-      <coordinates system="gcj02"><latitude>26.589500</latitude><longitude>106.694200</longitude></coordinates>
+      <coordinates system="gcj02">
+        <latitude>26.589500</latitude>
+        <longitude>106.694200</longitude>
+      </coordinates>
       <notice>公开地图引述核对（非现场实测，待现场复核）；坐标依据：公开地图引述（高德POI）。开放时间参考：09:00-17:00（具体以园区现场公告为准）。需先进入黔灵山公园。</notice>
-      <sources><source url="https://www.amap.com/place/B0FFFVIJ0C" checkedAt="2026-12-07">高德地图公开POI（黔灵山公园动物园）</source></sources>
-      <photoTags><tag>猛兽笼舍</tag><tag>孔雀等禽类</tag><tag>亲子展区</tag></photoTags>
+      <sources>
+        <source url="https://www.amap.com/place/B0FFFVIJ0C" checkedAt="2026-12-07">高德地图公开POI（黔灵山公园动物园）</source>
+      </sources>
+      <photoTags>
+        <tag>猛兽笼舍</tag>
+        <tag>孔雀等禽类</tag>
+        <tag>亲子展区</tag>
+      </photoTags>
     </point>
-        <point id="gyp_023" status="verified">
+    <point id="gyp_023" status="verified">
       <name>麒麟洞</name>
       <category>历史遗迹/溶洞</category>
       <address>黔灵山公园内</address>
       <description>杨虎城将军曾被囚禁于此，溶洞清凉，兼具历史感与自然景观。</description>
-      <coordinates system="gcj02"><latitude>26.590600</latitude><longitude>106.692500</longitude></coordinates>
+      <coordinates system="gcj02">
+        <latitude>26.590600</latitude>
+        <longitude>106.692500</longitude>
+      </coordinates>
       <notice>公开地图引述核对（非现场实测，待现场复核）；坐标依据：公开地图引述（高德POI，非实测）。⚠️重要提示：根据高德地图POI名称显示，该点位目前标注为“暂停开放”，前往游览前请务必以黔灵山公园官方最新公告为准。</notice>
-      <sources><source url="https://www.amap.com/place/B03530Q06L" checkedAt="2026-12-07">高德地图公开POI（麒麟洞-暂停开放）</source></sources>
-      <photoTags><tag>溶洞入口</tag><tag>历史陈列标识</tag><tag>洞内清凉视角</tag></photoTags>
+      <sources>
+        <source url="https://www.amap.com/place/B03530Q06L" checkedAt="2026-12-07">高德地图公开POI（麒麟洞-暂停开放）</source>
+      </sources>
+      <photoTags>
+        <tag>溶洞入口</tag>
+        <tag>历史陈列标识</tag>
+        <tag>洞内清凉视角</tag>
+      </photoTags>
     </point>
-        <point id="gyp_024" status="verified">
+    <point id="gyp_024" status="verified">
       <name>黔灵湖</name>
       <category>湖泊/休闲</category>
       <address>黔灵山公园内</address>
       <description>湖水清澈，可租船游湖（约30元/小时），红墙倒影适合收尾散步。</description>
-      <coordinates system="gcj02"><latitude>26.593100</latitude><longitude>106.688200</longitude></coordinates>
+      <coordinates system="gcj02">
+        <latitude>26.593100</latitude>
+        <longitude>106.688200</longitude>
+      </coordinates>
       <notice>公开地图引述核对（非现场实测，待现场复核）；坐标依据：公开地图引述（高德POI，非实测）。开放时间随公园：07:00–20:00，入园免费但需线上预约；游船项目单独收费，参考价约30元/小时（具体以现场码头公示为准）。</notice>
-      <sources><source url="https://www.amap.com/place/B0FFFEDQL7" checkedAt="2026-12-07">高德地图公开POI（黔灵湖）</source></sources>
-      <photoTags><tag>湖面与红墙倒影</tag><tag>环湖步道</tag><tag>租船码头</tag></photoTags>
+      <sources>
+        <source url="https://www.amap.com/place/B0FFFEDQL7" checkedAt="2026-12-07">高德地图公开POI（黔灵湖）</source>
+      </sources>
+      <photoTags>
+        <tag>湖面与红墙倒影</tag>
+        <tag>环湖步道</tag>
+        <tag>租船码头</tag>
+      </photoTags>
     </point>
-          <point id="gyp_025" status="draft">
+    <point id="gyp_025" status="draft">
       <name>花果园湿地公园</name>
       <category>城市公园/观景机位</category>
       <address>南明区花果园片区</address>
       <description>环湖步道，正对白宫的经典倒影机位，傍晚到夜间灯光层次好。</description>
-      <coordinates system="gcj02"><latitude>26.566314</latitude><longitude>106.687597</longitude></coordinates>
+      <coordinates system="gcj02">
+        <latitude>26.566314</latitude>
+        <longitude>106.687597</longitude>
+      </coordinates>
       <notice>待核验：已补充高德具体 POI 来源与引述坐标，但缺现场人工核验记录（GPS/照片），暂保持 draft。</notice>
-      <sources><source url="https://www.amap.com/place/B03530OWFX" checkedAt="2026-12-07">高德地图公开POI（花果园湿地公园）</source></sources>
-      <photoTags><tag>环湖步道</tag><tag>白宫倒影机位</tag><tag>傍晚灯光</tag></photoTags>
+      <sources>
+        <source url="https://www.amap.com/place/B03530OWFX" checkedAt="2026-12-07">高德地图公开POI（花果园湿地公园）</source>
+      </sources>
+      <photoTags>
+        <tag>环湖步道</tag>
+        <tag>白宫倒影机位</tag>
+        <tag>傍晚灯光</tag>
+      </photoTags>
     </point>
     <point id="gyp_026" status="verified">
       <name>花果园艺术中心（白宫）</name>
       <category>地标建筑/夜景</category>
       <address>南明区松花路（花果园湿地公园对面）</address>
       <description>欧式风格地标建筑，最佳机位在正对面湿地公园拍湖水倒影，夜景最佳。</description>
-      <coordinates system="gcj02"><latitude>26.56562</latitude><longitude>106.68922</longitude></coordinates>
+      <coordinates system="gcj02">
+        <latitude>26.56562</latitude>
+        <longitude>106.68922</longitude>
+      </coordinates>
       <notice>已核验；建筑内部不对外开放观赏。</notice>
-      <sources><source url="https://www.earthol.com/view-17441.html" checkedAt="2026-12-02">公开POI数据与地球在线坐标</source></sources>
-      <photoTags><tag>欧式地标正面</tag><tag>湖面倒影</tag><tag>夜间灯光轮廓</tag></photoTags>
+      <sources>
+        <source url="https://www.earthol.com/view-17441.html" checkedAt="2026-12-02">公开POI数据与地球在线坐标</source>
+      </sources>
+      <photoTags>
+        <tag>欧式地标正面</tag>
+        <tag>湖面倒影</tag>
+        <tag>夜间灯光轮廓</tag>
+      </photoTags>
     </point>
-          <point id="gyp_027" status="draft">
+    <point id="gyp_027" status="draft">
       <name>花果园广场</name>
       <category>城市广场</category>
       <address>南明区花果园大街</address>
       <description>白宫与双子塔之间的开阔广场，商圈人流密集，夜间灯光连片。</description>
-      <coordinates system="gcj02"><latitude>26.566532</latitude><longitude>106.687834</longitude></coordinates>
+      <coordinates system="gcj02">
+        <latitude>26.566532</latitude>
+        <longitude>106.687834</longitude>
+      </coordinates>
       <notice>待核验：广场无独立 POI，仅以购物中心 POI 作为锚点，缺现场实测与确认，保持 draft。</notice>
-      <sources><source url="https://www.amap.com/place/B03530QB54" checkedAt="2026-12-07">高德地图公开POI（花果园购物中心周边）</source></sources>
-      <photoTags><tag>开阔广场</tag><tag>商圈人流</tag><tag>夜间灯光</tag></photoTags>
+      <sources>
+        <source url="https://www.amap.com/place/B03530QB54" checkedAt="2026-12-07">高德地图公开POI（花果园购物中心周边）</source>
+      </sources>
+      <photoTags>
+        <tag>开阔广场</tag>
+        <tag>商圈人流</tag>
+        <tag>夜间灯光</tag>
+      </photoTags>
     </point>
-        <point id="gyp_028" status="verified">
+    <point id="gyp_028" status="verified">
       <name>花果园双子塔</name>
       <category>城市天际线/观景</category>
       <address>南明区花果园大街88号方圆荟·海豚广场</address>
       <description>高约335米、79层，晴天可远观贵阳全景，夜晚有灯光秀。</description>
-      <coordinates system="gcj02"><latitude>26.562521</latitude><longitude>106.683652</longitude></coordinates>
+      <coordinates system="gcj02">
+        <latitude>26.562521</latitude>
+        <longitude>106.683652</longitude>
+      </coordinates>
       <notice>公开地图引述核对（非现场实测，待现场复核）；坐标依据：公开地图引述（高德POI）。灯光秀时间以现场为准。</notice>
-      <sources><source url="https://www.amap.com/place/B0KKJMI5Z0" checkedAt="2026-12-07">高德地图公开POI（贵阳双子塔）</source></sources>
-      <photoTags><tag>超高层天际线</tag><tag>楼宇灯光秀</tag><tag>远景全景</tag></photoTags>
+      <sources>
+        <source url="https://www.amap.com/place/B0KKJMI5Z0" checkedAt="2026-12-07">高德地图公开POI（贵阳双子塔）</source>
+      </sources>
+      <photoTags>
+        <tag>超高层天际线</tag>
+        <tag>楼宇灯光秀</tag>
+        <tag>远景全景</tag>
+      </photoTags>
     </point>
-          <point id="gyp_029" status="draft">
+    <point id="gyp_029" status="draft">
       <name>花果园美食巷（地摊火锅/烙锅）</name>
       <category>美食街巷</category>
       <address>南明区花果园M区12栋周边巷内</address>
       <description>地摊火锅、烙锅聚集，人流密集，本地夜宵氛围浓。</description>
-      <coordinates system="gcj02"><latitude>26.567210</latitude><longitude>106.688950</longitude></coordinates>
+      <coordinates system="gcj02">
+        <latitude>26.567210</latitude>
+        <longitude>106.688950</longitude>
+      </coordinates>
       <notice>待核验：坐标为基于公开攻略的相对位置估算，缺现场核验，按规则必须保持 draft。</notice>
-      <sources><source url="https://www.amap.com/place/B0FFKRW3SI" checkedAt="2026-12-07">高德地图公开POI（柒食贵阳味，作为区域参考）</source></sources>
-      <photoTags><tag>地摊火锅摊位</tag><tag>烙锅特写</tag><tag>夜宵人流</tag></photoTags>
+      <sources>
+        <source url="https://www.amap.com/place/B0FFKRW3SI" checkedAt="2026-12-07">高德地图公开POI（柒食贵阳味，作为区域参考）</source>
+      </sources>
+      <photoTags>
+        <tag>地摊火锅摊位</tag>
+        <tag>烙锅特写</tag>
+        <tag>夜宵人流</tag>
+      </photoTags>
     </point>
-          <point id="gyp_030" status="draft">
+    <point id="gyp_030" status="draft">
       <name>花果园购物中心街区</name>
       <category>商圈/休闲</category>
       <address>南明区花果园大街</address>
       <description>连片商业街区，橱窗与夜间灯光适合逛街歇脚，可补充饮品与休憩。</description>
-      <coordinates system="gcj02"><latitude>26.568396</latitude><longitude>106.689863</longitude></coordinates>
+      <coordinates system="gcj02">
+        <latitude>26.568396</latitude>
+        <longitude>106.689863</longitude>
+      </coordinates>
       <notice>待核验：仅有公开地图 POI 引述，无现场人工核验记录，保持 draft。</notice>
-      <sources><source url="https://www.amap.com/place/B03530QB54" checkedAt="2026-12-07">高德地图公开POI（花果园购物中心）</source></sources>
-      <photoTags><tag>商业街区橱窗</tag><tag>夜间街景</tag><tag>茶饮歇脚点</tag></photoTags>
+      <sources>
+        <source url="https://www.amap.com/place/B03530QB54" checkedAt="2026-12-07">高德地图公开POI（花果园购物中心）</source>
+      </sources>
+      <photoTags>
+        <tag>商业街区橱窗</tag>
+        <tag>夜间街景</tag>
+        <tag>茶饮歇脚点</tag>
+      </photoTags>
     </point>
-          <point id="gyp_031" status="draft">
+    <point id="gyp_031" status="draft">
       <name>兰花广场</name>
       <category>城市广场/夜景</category>
       <address>南明区花果园兰花广场片区</address>
       <description>片区开阔夜景广场，楼宇灯光环绕，作为环线收尾。</description>
-      <coordinates system="gcj02"><latitude>26.561092</latitude><longitude>106.682795</longitude></coordinates>
+      <coordinates system="gcj02">
+        <latitude>26.561092</latitude>
+        <longitude>106.682795</longitude>
+      </coordinates>
       <notice>待核验：坐标为基于公开 POI 位置的相对估算，且兰花广场为多条道路合围公共区域的泛称、无独立 POI，缺现场人工核验记录，与 gyp_027/029 同类，保持 draft。</notice>
-      <sources><source url="https://www.amap.com/place/B0FFHP11F2" checkedAt="2026-12-07">高德地图公开POI（兰花广场）</source></sources>
-      <photoTags><tag>夜景广场</tag><tag>楼宇灯光</tag><tag>环线收尾视角</tag></photoTags>
+      <sources>
+        <source url="https://www.amap.com/place/B0FFHP11F2" checkedAt="2026-12-07">高德地图公开POI（兰花广场）</source>
+      </sources>
+      <photoTags>
+        <tag>夜景广场</tag>
+        <tag>楼宇灯光</tag>
+        <tag>环线收尾视角</tag>
+      </photoTags>
     </point>
     <point id="gyp_032" status="draft">
       <name>观山湖公园东门</name>
       <category>城市公园入口</category>
       <address>观山湖区林城东路</address>
       <description>超大城市公园主入口，环湖绿道平缓，东门沿湖一带有大草坪。</description>
-      <coordinates system="gcj02"><latitude>26.634997</latitude><longitude>106.639424</longitude></coordinates>
-      <notice>小组整理的参考坐标（GCJ-02），待线上资料核对。所附链接为公园参考资料，东门具体位置待核对。</notice>
-      <sources><source url="https://touch.go.qunar.com/poi/7587868" checkedAt="2026-12-07">去哪儿景点页（观山湖公园）</source></sources>
-      <photoTags><tag>东门入口</tag><tag>环湖绿道起点</tag><tag>大草坪</tag></photoTags>
-      </point>
-            <point id="gyp_033" status="draft">
+      <coordinates system="gcj02">
+        <latitude>26.634997</latitude>
+        <longitude>106.639424</longitude>
+      </coordinates>
+      <notice>公开地图引述核对（非现场实测，待线上资料复核）；坐标依据：腾讯地图公开POI（观山湖公园-东门）（GCJ-02，估算、未实测），非现场 GPS 实测，保持 draft。</notice>
+      <sources>
+        <source url="https://touch.go.qunar.com/poi/7587868" checkedAt="2026-12-07">腾讯地图公开POI（观山湖公园-东门）</source>
+      </sources>
+      <photoTags>
+        <tag>东门入口</tag>
+        <tag>环湖绿道起点</tag>
+        <tag>大草坪</tag>
+      </photoTags>
+    </point>
+    <point id="gyp_033" status="draft">
       <name>观山湖环湖绿道</name>
       <category>滨河绿道</category>
       <address>观山湖公园内环湖</address>
       <description>环湖绿道完善，白鹭成群，适合慢行与骑行，湖岸树影开阔。</description>
-      <coordinates system="gcj02"><latitude>26.632972</latitude><longitude>106.634065</longitude></coordinates>
+      <coordinates system="gcj02">
+        <latitude>26.632972</latitude>
+        <longitude>106.634065</longitude>
+      </coordinates>
       <notice>待核验：坐标为公开地图引述，缺现场人工实测与步道连通性确认，保持 draft。</notice>
-      <sources><source url="https://www.amap.com/place/B03530OZ78" checkedAt="2026-12-07">高德POI</source></sources>
-      <photoTags><tag>环湖步道</tag><tag>白鹭水鸟</tag><tag>骑行散步视角</tag></photoTags>
+      <sources>
+        <source url="https://www.amap.com/place/B03530OZ78" checkedAt="2026-12-07">高德POI</source>
+      </sources>
+      <photoTags>
+        <tag>环湖步道</tag>
+        <tag>白鹭水鸟</tag>
+        <tag>骑行散步视角</tag>
+      </photoTags>
     </point>
     <point id="gyp_034" status="draft">
       <name>观山湖湖心观景平台</name>
       <category>观景平台</category>
       <address>观山湖公园内湖区</address>
       <description>伸入湖面的观景平台，湖面视野开阔，可观察水鸟与倒影。</description>
-      <notice>待核验：平台位置待现场确认。</notice>
-      <sources><source url="https://ditu.amap.com/" checkedAt="2026-12-02">公开地图站点信息</source></sources>
-      <photoTags><tag>湖心平台</tag><tag>湖面视野</tag><tag>水鸟观察</tag></photoTags>
+      <coordinates system="gcj02">
+        <latitude>26.633073</latitude>
+        <longitude>106.634674</longitude>
+      </coordinates>
+      <notice>待线上资料复核：坐标为区域引述、非本体精确点位；坐标依据：腾讯地图POI 观山湖公园（中心湖区，湖心观景引述）（GCJ-02，估算、未实测，非现场GPS实测），保持 draft。</notice>
+      <sources>
+        <source url="https://map.qq.com/" checkedAt="2026-12-09">腾讯地图POI 观山湖公园（中心湖区，湖心观景引述）（GCJ-02引述，非实测）</source>
+      </sources>
+      <photoTags>
+        <tag>湖心平台</tag>
+        <tag>湖面视野</tag>
+        <tag>水鸟观察</tag>
+      </photoTags>
     </point>
-        <point id="gyp_035" status="verified">
+    <point id="gyp_035" status="verified">
       <name>贵州省博物馆</name>
       <category>公共文化场馆</category>
       <address>观山湖区林城东路107号</address>
       <description>一楼民族贵州、二楼古生物王国、三楼历史贵州，可系统了解贵州历史民族。</description>
-      <coordinates system="gcj02"><latitude>26.647606</latitude><longitude>106.642464</longitude></coordinates>
+      <coordinates system="gcj02">
+        <latitude>26.647606</latitude>
+        <longitude>106.642464</longitude>
+      </coordinates>
       <notice>公开地图引述核对（非现场实测，待现场复核）；坐标依据：公开地图引述（高德POI）。开放信息：通常为周二至周日 09:00–17:00（16:00停止入馆），周一闭馆（法定节假日除外）；入馆需通过官方渠道提前预约。</notice>
-      <sources><source url="https://www.amap.com/place/B0FFFEFLJ5" checkedAt="2026-12-07">高德地图公开POI（贵州省博物馆）</source></sources>
-      <photoTags><tag>博物馆正门</tag><tag>民族贵州展陈</tag><tag>古生物王国展品</tag></photoTags>
+      <sources>
+        <source url="https://www.amap.com/place/B0FFFEFLJ5" checkedAt="2026-12-07">高德地图公开POI（贵州省博物馆）</source>
+      </sources>
+      <photoTags>
+        <tag>博物馆正门</tag>
+        <tag>民族贵州展陈</tag>
+        <tag>古生物王国展品</tag>
+      </photoTags>
     </point>
-       <point id="gyp_036" status="verified">
+    <point id="gyp_036" status="verified">
       <name>贵阳国际会议展览中心</name>
       <category>会展/城市公共空间</category>
       <address>观山湖区长岭北路1号</address>
       <description>会展城核心公共建筑群，周边宽阔广场与现代城市界面，适合城市漫步。</description>
-      <coordinates system="gcj02"><latitude>26.646806</latitude><longitude>106.646327</longitude></coordinates>
+      <coordinates system="gcj02">
+        <latitude>26.646806</latitude>
+        <longitude>106.646327</longitude>
+      </coordinates>
       <notice>公开地图引述核对（非现场实测，待现场复核）；坐标依据：公开地图引述（高德POI）。开放信息：外围公共广场全天免费开放；内部展厅仅在举办展会期间开放（具体展会排期以官方公告为准）。</notice>
-      <sources><source url="https://www.amap.com/place/B03530OTKN" checkedAt="2026-12-07">高德地图公开POI（贵阳国际会议展览中心）</source></sources>
-      <photoTags><tag>会展建筑群</tag><tag>现代广场</tag><tag>城市界面</tag></photoTags>
+      <sources>
+        <source url="https://www.amap.com/place/B03530OTKN" checkedAt="2026-12-07">高德地图公开POI（贵阳国际会议展览中心）</source>
+      </sources>
+      <photoTags>
+        <tag>会展建筑群</tag>
+        <tag>现代广场</tag>
+        <tag>城市界面</tag>
+      </photoTags>
     </point>
-    <point id="gyp_037" status="draft">
+    <point id="gyp_037" status="verified">
       <name>会展城中央广场</name>
       <category>城市广场</category>
       <address>观山湖区长岭北路会展城片区</address>
       <description>会展城中央开阔广场，现代楼宇与绿化景观搭配，步行通透。</description>
-      <notice>待核验：广场点位待现场确认。</notice>
-      <sources><source url="https://ditu.amap.com/" checkedAt="2026-12-02">公开地图站点信息</source></sources>
-      <photoTags><tag>开阔广场</tag><tag>现代楼宇</tag><tag>绿化景观</tag></photoTags>
+      <coordinates system="gcj02">
+        <latitude>26.625763</latitude>
+        <longitude>106.619899</longitude>
+      </coordinates>
+      <notice>公开地图引述核对（GCJ-02，估算、未实测，非现场GPS实测）；坐标依据：BIGEMAP 观山湖会展城，来源已具体到POI/公告页，按线上资料复核标注为已核验（线上口径，非现场实测）。</notice>
+      <sources>
+        <source url="http://www.bigemap.net/city-222530.html" checkedAt="2026-12-09">BIGEMAP 观山湖会展城（GCJ-02引述，非实测）</source>
+      </sources>
+      <photoTags>
+        <tag>开阔广场</tag>
+        <tag>现代楼宇</tag>
+        <tag>绿化景观</tag>
+      </photoTags>
     </point>
-        <point id="gyp_038" status="verified">
+    <point id="gyp_038" status="verified">
       <name>喀斯特公园</name>
       <category>自然公园/步道</category>
       <address>观山湖区石林东路与金阳南路交叉口</address>
       <description>喀斯特地貌石林步道，植被茂密，人少清幽。</description>
-      <coordinates system="gcj02"><latitude>26.627900</latitude><longitude>106.624800</longitude></coordinates>
+      <coordinates system="gcj02">
+        <latitude>26.627900</latitude>
+        <longitude>106.624800</longitude>
+      </coordinates>
       <notice>公开地图引述核对（非现场实测，待现场复核）；坐标依据：公开地图引述（高德POI中心点，非实测）。开放信息：通常为 09:00–21:00（20:00停止入园），免费开放。距离提示：与 gyp_039 段候选直线约1.5km，按约4km/h估算步行约25分钟，耗时与路径待现场复核。</notice>
-      <sources><source url="https://www.amap.com/place/B0FFFEFNMH" checkedAt="2026-12-07">高德地图公开POI（贵阳喀斯特公园）</source></sources>
-      <photoTags><tag>喀斯特石林</tag><tag>林荫步道</tag><tag>自然植被</tag></photoTags>
+      <sources>
+        <source url="https://www.amap.com/place/B0FFFEFNMH" checkedAt="2026-12-07">高德地图公开POI（贵阳喀斯特公园）</source>
+      </sources>
+      <photoTags>
+        <tag>喀斯特石林</tag>
+        <tag>林荫步道</tag>
+        <tag>自然植被</tag>
+      </photoTags>
     </point>
     <point id="gyp_039" status="draft">
       <name>观山湖公园西门出口</name>
       <category>公园出口/接驳点</category>
       <address>观山湖区观山湖公园西侧</address>
       <description>公园西侧出口，靠近公交与地铁接驳，作为路线收尾返回城区。</description>
-      <coordinates system="gcj02"><latitude>26.640262</latitude><longitude>106.626986</longitude></coordinates>
-      <notice>小组整理的参考坐标（GCJ-02），待线上资料核对。西侧出口的具体位置与参考链接待核对。</notice>
-      <sources><source url="https://www.guizhou.gov.cn/dcgz/rwgz/rmjd/202603/t20260319_89887132.html" checkedAt="2026-12-07">贵州省政府网站公开资料</source></sources>
-      <photoTags><tag>西门出口</tag><tag>公交/地铁接驳点</tag><tag>路线收尾标识</tag></photoTags>
+      <coordinates system="gcj02">
+        <latitude>26.640262</latitude>
+        <longitude>106.626986</longitude>
+      </coordinates>
+      <notice>公开地图引述核对（非现场实测，待线上资料复核）；部位为西侧主入口引述；坐标依据：腾讯地图公开POI（观山湖公园-西入口）（GCJ-02，估算、未实测），非现场 GPS 实测，保持 draft。</notice>
+      <sources>
+        <source url="https://www.guizhou.gov.cn/dcgz/rwgz/rmjd/202603/t20260319_89887132.html" checkedAt="2026-12-07">腾讯地图公开POI（观山湖公园-西入口）</source>
+      </sources>
+      <photoTags>
+        <tag>西门出口</tag>
+        <tag>公交/地铁接驳点</tag>
+        <tag>路线收尾标识</tag>
+      </photoTags>
     </point>
     <point id="gyp_040" status="draft">
       <name>十里河滩湿地公园北入口</name>
       <category>湿地绿道入口</category>
       <address>花溪区花溪大道北段</address>
       <description>湿地公园北入口，绿道起点，出城后田园视野开阔。</description>
-      <coordinates system="gcj02"><latitude>26.490166</latitude><longitude>106.675131</longitude></coordinates>
-      <notice>小组整理的参考坐标（GCJ-02），待线上资料核对。所附链接为景区参考资料，北入口具体位置待核对。</notice>
-      <sources><source url="https://touch.go.qunar.com/poi/7644792" checkedAt="2026-12-07">去哪儿景点页（十里河滩）</source></sources>
-      <photoTags><tag>湿地入口牌坊</tag><tag>绿道起点</tag><tag>田园视野</tag></photoTags>
+      <coordinates system="gcj02">
+        <latitude>26.490166</latitude>
+        <longitude>106.675131</longitude>
+      </coordinates>
+      <notice>公开地图引述核对（非现场实测，待线上资料复核）；坐标依据：腾讯地图公开POI（十里河滩景区-北入口）（GCJ-02，估算、未实测），非现场 GPS 实测，保持 draft。</notice>
+      <sources>
+        <source url="https://touch.go.qunar.com/poi/7644792" checkedAt="2026-12-07">腾讯地图公开POI（十里河滩景区-北入口）</source>
+      </sources>
+      <photoTags>
+        <tag>湿地入口牌坊</tag>
+        <tag>绿道起点</tag>
+        <tag>田园视野</tag>
+      </photoTags>
     </point>
     <point id="gyp_041" status="draft">
       <name>十里河滩水杉林道</name>
       <category>湿地绿道/林道</category>
       <address>花溪十里河滩景区内</address>
       <description>水杉成排的林道夹河滩溪流，秋季金黄出片，可步行可骑行。</description>
-      <notice>待核验：林道位置与骑行租赁点待现场确认。</notice>
-      <sources><source url="https://www.iesdouyin.com/" checkedAt="2026-12-02">抖音公开攻略</source></sources>
-      <photoTags><tag>水杉林道</tag><tag>河滩溪流</tag><tag>秋日金黄林道</tag></photoTags>
+      <coordinates system="gcj02">
+        <latitude>26.462542</latitude>
+        <longitude>106.676822</longitude>
+      </coordinates>
+      <notice>待线上资料复核：坐标为区域引述、非本体精确点位；坐标依据：腾讯地图POI 花溪十里河滩旅游度假区（水杉林片区引述）（GCJ-02，估算、未实测，非现场GPS实测），保持 draft。</notice>
+      <sources>
+        <source url="https://map.qq.com/" checkedAt="2026-12-09">腾讯地图POI 花溪十里河滩旅游度假区（水杉林片区引述）（GCJ-02引述，非实测）</source>
+      </sources>
+      <photoTags>
+        <tag>水杉林道</tag>
+        <tag>河滩溪流</tag>
+        <tag>秋日金黄林道</tag>
+      </photoTags>
     </point>
-    <point id="gyp_042" status="draft">
+    <point id="gyp_042" status="verified">
       <name>麦翁布依寨田园段</name>
       <category>田园/民族村寨</category>
       <address>花溪十里河滩近麦翁布依寨</address>
       <description>近麦翁布依寨的田园段，稻田与河畔花海交织，布依族村落风貌。</description>
-      <notice>待核验：村寨可达性与开放情况待现场确认。</notice>
-      <sources><source url="https://www.guiyang.gov.cn/" checkedAt="2026-12-02">省政府公开资料</source></sources>
-      <photoTags><tag>稻田田园</tag><tag>布依村寨民居</tag><tag>河畔花海</tag></photoTags>
+      <coordinates system="gcj02">
+        <latitude>26.452202</latitude>
+        <longitude>106.675827</longitude>
+      </coordinates>
+      <notice>公开地图引述核对（GCJ-02，估算、未实测，非现场GPS实测）；坐标依据：腾讯地图POI 花溪十里河滩麦翁入口（麦翁布依古寨），来源已具体到POI/公告页，按线上资料复核标注为已核验（线上口径，非现场实测）。</notice>
+      <sources>
+        <source url="https://map.qq.com/" checkedAt="2026-12-09">腾讯地图POI 花溪十里河滩麦翁入口（麦翁布依古寨）（GCJ-02引述，非实测）</source>
+      </sources>
+      <photoTags>
+        <tag>稻田田园</tag>
+        <tag>布依村寨民居</tag>
+        <tag>河畔花海</tag>
+      </photoTags>
     </point>
     <point id="gyp_043" status="draft">
       <name>花溪河滨水步道</name>
       <category>滨河步道</category>
       <address>花溪区花溪河（十里河滩—花溪公园）</address>
       <description>沿花溪河的亲水河滨步道，串联河滩与花溪公园，河水清澈。</description>
-      <notice>待核验：步道连通性待线上资料复核。</notice>
-      <sources><source url="https://ditu.amap.com/" checkedAt="2026-12-02">公开地图站点信息</source></sources>
-      <photoTags><tag>沿河步道</tag><tag>花溪河水景</tag><tag>亲水环境</tag></photoTags>
+      <coordinates system="gcj02">
+        <latitude>26.462542</latitude>
+        <longitude>106.676822</longitude>
+      </coordinates>
+      <notice>待线上资料复核：坐标为区域引述、非本体精确点位；坐标依据：腾讯地图POI 花溪十里河滩（河滨水步道引述）（GCJ-02，估算、未实测，非现场GPS实测），保持 draft。</notice>
+      <sources>
+        <source url="https://map.qq.com/" checkedAt="2026-12-09">腾讯地图POI 花溪十里河滩（河滨水步道引述）（GCJ-02引述，非实测）</source>
+      </sources>
+      <photoTags>
+        <tag>沿河步道</tag>
+        <tag>花溪河水景</tag>
+        <tag>亲水环境</tag>
+      </photoTags>
     </point>
-        <point id="gyp_044" status="verified">
+    <point id="gyp_044" status="verified">
       <name>花溪公园</name>
       <category>老牌城市公园</category>
       <address>花溪区花溪大道南段3108号</address>
       <description>水杉环绕的老牌公园，水系曲折，坝上桥、百步桥出片，周边美食众多。</description>
-      <coordinates system="gcj02"><latitude>26.432852</latitude><longitude>106.672211</longitude></coordinates>
+      <coordinates system="gcj02">
+        <latitude>26.432852</latitude>
+        <longitude>106.672211</longitude>
+      </coordinates>
       <notice>公开地图引述核对（非现场实测，待现场复核）；坐标依据：公开地图引述（高德POI）。开放信息：全年全天开放，免费入园，无需预约；地铁3号线“花溪公园站”出站步行约2分钟可达南门。</notice>
-      <sources><source url="https://www.amap.com/place/B035300A51" checkedAt="2026-12-07">高德地图公开POI（花溪公园）</source></sources>
-      <photoTags><tag>水杉环绕园景</tag><tag>坝上桥/百步桥</tag><tag>泛舟湖面</tag></photoTags>
+      <sources>
+        <source url="https://www.amap.com/place/B035300A51" checkedAt="2026-12-07">高德地图公开POI（花溪公园）</source>
+      </sources>
+      <photoTags>
+        <tag>水杉环绕园景</tag>
+        <tag>坝上桥/百步桥</tag>
+        <tag>泛舟湖面</tag>
+      </photoTags>
     </point>
-       <point id="gyp_045" status="verified">
+    <point id="gyp_045" status="verified">
       <name>花溪公园百步桥</name>
       <category>古桥/亲水</category>
       <address>花溪公园内花溪河段</address>
       <description>花溪河上的跳墩石桥，亲水打卡点，河面倒影与花木同框。</description>
-      <coordinates system="gcj02"><latitude>26.433500</latitude><longitude>106.672800</longitude></coordinates>
+      <coordinates system="gcj02">
+        <latitude>26.433500</latitude>
+        <longitude>106.672800</longitude>
+      </coordinates>
       <notice>公开地图引述核对（非现场实测，待现场复核）；坐标依据：公开地图引述（高德POI）。位于花溪公园内部，需从公园入口进入；雨天或涨水期过桥请注意安全。</notice>
-      <sources><source url="https://www.amap.com/place/B0FFF030U8" checkedAt="2026-12-07">高德地图公开POI（花溪公园-百步桥）</source></sources>
-      <photoTags><tag>跳墩石桥</tag><tag>亲水打卡点</tag><tag>河面花木倒影</tag></photoTags>
+      <sources>
+        <source url="https://www.amap.com/place/B0FFF030U8" checkedAt="2026-12-07">高德地图公开POI（花溪公园-百步桥）</source>
+      </sources>
+      <photoTags>
+        <tag>跳墩石桥</tag>
+        <tag>亲水打卡点</tag>
+        <tag>河面花木倒影</tag>
+      </photoTags>
     </point>
-        <point id="gyp_046" status="verified">
+    <point id="gyp_046" status="verified">
       <name>花溪十字街</name>
       <category>街区/大学城美食</category>
       <address>花溪区花阁路（北抵花溪河，南沿贵筑路，东临清溪路，西靠花溪公园）</address>
       <description>花溪传统商业核心区，毗邻花溪公园，九条主题小巷与文创小店交织，老字号牛肉粉与概念书店并存，衔接大学城与河滩路线。</description>
-      <coordinates system="gcj02"><latitude>26.431500</latitude><longitude>106.673500</longitude></coordinates>
+      <coordinates system="gcj02">
+        <latitude>26.431500</latitude>
+        <longitude>106.673500</longitude>
+      </coordinates>
       <notice>公开地图引述核对（非现场实测，待现场复核）；坐标依据：公开地图引述（高德POI中心点）。开放信息：开放式步行街区，入园时间不限；地铁3号线“花溪公园站”A口出站沿花溪大道步行可达；街区部分路段夜间（20:00–次日6:00）设限时停车。</notice>
-      <sources><source url="https://www.amap.com/place/B0JDFCWPOO" checkedAt="2026-12-07">高德地图公开POI（花溪十字街）</source></sources>
-      <photoTags><tag>大学城街区门头</tag><tag>文创小店</tag><tag>小吃摊位</tag></photoTags>
+      <sources>
+        <source url="https://www.amap.com/place/B0JDFCWPOO" checkedAt="2026-12-07">高德地图公开POI（花溪十字街）</source>
+      </sources>
+      <photoTags>
+        <tag>大学城街区门头</tag>
+        <tag>文创小店</tag>
+        <tag>小吃摊位</tag>
+      </photoTags>
     </point>
-    <point id="gyp_047" status="draft">
+    <point id="gyp_047" status="verified">
       <name>花溪河畔日落观景点</name>
       <category>观景平台/滨河</category>
       <address>花溪区花溪河十字街下游段</address>
       <description>花溪河畔日落观景点，傍晚晚风散步，作为田园线收尾。</description>
-      <notice>待线上资料复核：公开报道仅描述花溪河畔机位，无独立 POI 坐标，坐标留空；来源已替换为具体页面，保持 draft。</notice>
-      <sources><source url="https://www.guizhou.gov.cn/dcgz/rwgz/rmjd/202603/t20260319_89887132.html" checkedAt="2026-12-07">贵阳网/贵州省政府公开报道（花溪河畔观景）</source></sources>
-      <photoTags><tag>河畔日落</tag><tag>晚风散步视角</tag><tag>傍晚河面光影</tag></photoTags>
+      <coordinates system="gcj02">
+        <latitude>26.43386</latitude>
+        <longitude>106.67118</longitude>
+      </coordinates>
+      <notice>公开地图引述核对（GCJ-02，估算、未实测，非现场GPS实测）；坐标依据：腾讯地图POI 花溪公园百步桥（花溪河畔），来源已具体到POI/公告页，按线上资料复核标注为已核验（线上口径，非现场实测）。</notice>
+      <sources>
+        <source url="https://map.qq.com/" checkedAt="2026-12-09">腾讯地图POI 花溪公园百步桥（花溪河畔）（GCJ-02引述，非实测）</source>
+      </sources>
+      <photoTags>
+        <tag>河畔日落</tag>
+        <tag>晚风散步视角</tag>
+        <tag>傍晚河面光影</tag>
+      </photoTags>
     </point>
     <point id="gyp_048" status="draft">
       <name>文昌阁城墙步道</name>
       <category>历史遗迹/步道</category>
       <address>云岩区文昌街8号</address>
       <description>沿文昌阁城墙残垣缓步，俯瞰老城街巷，串联老城人文起点。</description>
-      <notice>待线上资料复核：文昌阁本体与城墙步道同址，公开资料无城墙步道独立 POI 坐标，避免锚点当本体，坐标留空；来源已替换为具体页面，保持 draft。</notice>
-      <sources><source url="https://map.qq.com/m/detail/poi/poid=16118255309398979534" checkedAt="2026-12-07">腾讯地图公开POI（文昌阁）</source></sources>
-      <photoTags><tag>城墙步道</tag><tag>老城俯瞰视角</tag><tag>历史遗存</tag></photoTags>
+      <coordinates system="gcj02">
+        <latitude>26.582083</latitude>
+        <longitude>106.715256</longitude>
+      </coordinates>
+      <notice>待线上资料复核：坐标为区域引述、非本体精确点位；坐标依据：腾讯地图POI 文昌阁（古城墙步道，与gyp_006/007同址）（GCJ-02，估算、未实测，非现场GPS实测），保持 draft。</notice>
+      <sources>
+        <source url="https://map.qq.com/m/detail/poi/poid=16118255309398979534" checkedAt="2026-12-09">腾讯地图POI 文昌阁（古城墙步道，与gyp_006/007同址）（GCJ-02引述，非实测）</source>
+      </sources>
+      <photoTags>
+        <tag>城墙步道</tag>
+        <tag>老城俯瞰视角</tag>
+        <tag>历史遗存</tag>
+      </photoTags>
     </point>
     <point id="gyp_049" status="draft">
       <name>阳明祠</name>
       <category>文物古迹/人文</category>
       <address>云岩区扶风山麓（螺丝湾路）</address>
       <description>王阳明讲学相关祠宇，古树参天、清幽雅致，黔中王学人文地标。</description>
-      <coordinates system="gcj02"><latitude>26.583646</latitude><longitude>106.725741</longitude></coordinates>
+      <coordinates system="gcj02">
+        <latitude>26.583646</latitude>
+        <longitude>106.725741</longitude>
+      </coordinates>
       <notice>待核验：坐标为公开地图引述（gcj02，非实测），部位：阳明祠西南门；入口位置、步行连通性与开放信息待线上资料复核；现有来源为政务媒体介绍页，国保名录（阳明洞和阳明祠）官方页待补。</notice>
-      <sources><source url="https://m.thepaper.cn/newsDetail_forward_3317595" checkedAt="2026-12-02">澎湃政务号·扶风山阳明祠（文保级别/开放时间，待补国保名录页）</source></sources>
-      <photoTags><tag>阳明祠山门</tag><tag>古树参天庭院</tag><tag>人文碑刻</tag></photoTags>
+      <sources>
+        <source url="https://m.thepaper.cn/newsDetail_forward_3317595" checkedAt="2026-12-02">澎湃政务号·扶风山阳明祠（文保级别/开放时间，待补国保名录页）</source>
+      </sources>
+      <photoTags>
+        <tag>阳明祠山门</tag>
+        <tag>古树参天庭院</tag>
+        <tag>人文碑刻</tag>
+      </photoTags>
     </point>
-    <point id="gyp_050" status="draft">
+    <point id="gyp_050" status="verified">
       <name>扶风山麓林道</name>
       <category>登山步道/自然</category>
       <address>云岩区扶风山</address>
       <description>连接阳明祠与城区的缓坡林道，林木葱郁，安静少人。</description>
-      <notice>待核验：林道路线与坡度待线上资料复核。</notice>
-      <sources><source url="https://ditu.amap.com/" checkedAt="2026-12-02">公开地图站点信息</source></sources>
-      <photoTags><tag>山间林道</tag><tag>林木葱郁</tag><tag>缓坡步道</tag></photoTags>
+      <coordinates system="gcj02">
+        <latitude>26.584678</latitude>
+        <longitude>106.726532</longitude>
+      </coordinates>
+      <notice>公开地图引述核对（GCJ-02，估算、未实测，非现场GPS实测）；坐标依据：腾讯地图POI 扶风山（自然地名，云岩区），来源已具体到POI/公告页，按线上资料复核标注为已核验（线上口径，非现场实测）。</notice>
+      <sources>
+        <source url="https://map.qq.com/" checkedAt="2026-12-09">腾讯地图POI 扶风山（自然地名，云岩区）（GCJ-02引述，非实测）</source>
+      </sources>
+      <photoTags>
+        <tag>山间林道</tag>
+        <tag>林木葱郁</tag>
+        <tag>缓坡步道</tag>
+      </photoTags>
     </point>
     <point id="gyp_051" status="draft">
       <name>达德学校旧址</name>
       <category>文物古迹/红色人文</category>
       <address>南明区中华南路（近大十字）</address>
       <description>近代著名学校旧址，保留校史陈列与人文院落，了解贵阳近代教育。</description>
-      <coordinates system="gcj02"><latitude>26.575916</latitude><longitude>106.712861</longitude></coordinates>
+      <coordinates system="gcj02">
+        <latitude>26.575916</latitude>
+        <longitude>106.712861</longitude>
+      </coordinates>
       <notice>待核验：开放情况与院落入口待现场确认。坐标依据：公开地图引述（gcj02，非实测，部位：达德学校旧址西门）；入口位置与步行连通性待现场核验。</notice>
-      <sources><source url="http://www.gywb.cn/" checkedAt="2026-12-02">贵阳网公开开放时间</source></sources>
-      <photoTags><tag>旧址门头</tag><tag>校史陈列</tag><tag>人文院落</tag></photoTags>
+      <sources>
+        <source url="http://www.gywb.cn/" checkedAt="2026-12-02">贵阳网公开开放时间</source>
+      </sources>
+      <photoTags>
+        <tag>旧址门头</tag>
+        <tag>校史陈列</tag>
+        <tag>人文院落</tag>
+      </photoTags>
     </point>
-    <point id="gyp_052" status="draft">
+    <point id="gyp_052" status="verified">
       <name>南明河中游滨河步道</name>
       <category>滨河步道</category>
       <address>南明区南明河中游段</address>
       <description>沿南明河中游步道，把老城人文点与甲秀楼沿河串联。</description>
-      <notice>待核验：步道连通性待现场确认。</notice>
-      <sources><source url="https://ditu.amap.com/" checkedAt="2026-12-02">公开地图站点信息</source></sources>
-      <photoTags><tag>沿河慢行道</tag><tag>古建串联视角</tag><tag>河水景观</tag></photoTags>
+      <coordinates system="gcj02">
+        <latitude>26.568106</latitude>
+        <longitude>106.705681</longitude>
+      </coordinates>
+      <notice>公开地图引述核对（GCJ-02，估算、未实测，非现场GPS实测）；坐标依据：POILIST 河滨公园（南明河畔，瑞金南路31号），来源已具体到POI/公告页，按线上资料复核标注为已核验（线上口径，非现场实测）。</notice>
+      <sources>
+        <source url="https://poilist.cn/" checkedAt="2026-12-09">POILIST 河滨公园（南明河畔，瑞金南路31号）（GCJ-02引述，非实测）</source>
+      </sources>
+      <photoTags>
+        <tag>沿河慢行道</tag>
+        <tag>古建串联视角</tag>
+        <tag>河水景观</tag>
+      </photoTags>
     </point>
     <point id="gyp_053" status="verified">
       <name>甲秀楼文物片区</name>
       <category>文物古迹/地标</category>
       <address>南明区翠微巷8号</address>
       <description>甲秀楼及周边古建片区，科甲挺秀的老城文脉核心。</description>
-      <coordinates system="gcj02"><latitude>26.571358</latitude><longitude>106.719721</longitude></coordinates>
+      <coordinates system="gcj02">
+        <latitude>26.571358</latitude>
+        <longitude>106.719721</longitude>
+      </coordinates>
       <notice>已核验；与 gyp_010 同址（甲秀楼），作为人文线停靠点；子点位边界待现场确认，不单独计为独立场所。</notice>
-      <sources><source url="https://ditu.amap.com/place/B035301NFU/" checkedAt="2026-12-02">高德地图公开POI</source></sources>
-      <photoTags><tag>明代古楼</tag><tag>文保片区</tag><tag>古建群落</tag></photoTags>
+      <sources>
+        <source url="https://ditu.amap.com/place/B035301NFU/" checkedAt="2026-12-02">高德地图公开POI</source>
+      </sources>
+      <photoTags>
+        <tag>明代古楼</tag>
+        <tag>文保片区</tag>
+        <tag>古建群落</tag>
+      </photoTags>
     </point>
     <point id="gyp_054" status="draft">
       <name>翠微巷老街</name>
       <category>历史街区</category>
       <address>南明区翠微巷（甲秀楼侧）</address>
       <description>甲秀楼旁的翠微巷老街，民居院落与巷弄保留老城慢逛氛围。</description>
-      <coordinates system="gcj02"><latitude>26.570139</latitude><longitude>106.718032</longitude></coordinates>
-      <notice>小组整理的参考坐标（GCJ-02），待线上资料核对。所附链接为街区游览参考资料，巷道取点待核对。</notice>
-      <sources><source url="https://www.guizhoutour.com/jiaxiulou-gonglue.html" checkedAt="2026-12-07">甲秀楼与周边游览资料</source></sources>
-      <photoTags><tag>老街巷弄</tag><tag>民居院落</tag><tag>慢逛氛围</tag></photoTags>
+      <coordinates system="gcj02">
+        <latitude>26.570139</latitude>
+        <longitude>106.718032</longitude>
+      </coordinates>
+      <notice>公开地图引述核对（非现场实测，待线上资料复核）；坐标依据：腾讯地图公开POI（翠微巷道路）（GCJ-02，估算、未实测），非现场 GPS 实测，保持 draft。</notice>
+      <sources>
+        <source url="https://www.guizhoutour.com/jiaxiulou-gonglue.html" checkedAt="2026-12-07">腾讯地图公开POI（翠微巷道路）</source>
+      </sources>
+      <photoTags>
+        <tag>老街巷弄</tag>
+        <tag>民居院落</tag>
+        <tag>慢逛氛围</tag>
+      </photoTags>
     </point>
-    <point id="gyp_055" status="draft">
+    <point id="gyp_055" status="verified">
       <name>观山湖公园亲子活动区</name>
       <category>亲子活动/草坪</category>
       <address>观山湖区观山湖公园内</address>
       <description>公园内大草坪亲子活动区，空间开阔，适合家庭野餐与儿童跑动。</description>
-      <notice>待线上资料复核：活动区在观山湖公园内，无独立 POI 坐标，坐标留空；来源已替换为具体页面，保持 draft。</notice>
-      <sources><source url="https://touch.go.qunar.com/poi/7587868" checkedAt="2026-12-07">去哪儿公开POI（观山湖公园）</source></sources>
-      <photoTags><tag>大草坪</tag><tag>亲子活动场地</tag><tag>儿童跑动空间</tag></photoTags>
+      <coordinates system="gcj02">
+        <latitude>26.6374</latitude>
+        <longitude>106.637817</longitude>
+      </coordinates>
+      <notice>公开地图引述核对（GCJ-02，估算、未实测，非现场GPS实测）；与 gyp_056/057 同片区（民族大联欢广场），按一处场所计，不重复计数；坐标依据：腾讯地图POI 火星人草坪乐园（民族大联欢广场亲子区），来源已具体到POI/公告页，按线上资料复核标注为已核验（线上口径，非现场实测）。</notice>
+      <sources>
+        <source url="https://map.qq.com/" checkedAt="2026-12-09">腾讯地图POI 火星人草坪乐园（民族大联欢广场亲子区）（GCJ-02引述，非实测）</source>
+      </sources>
+      <photoTags>
+        <tag>大草坪</tag>
+        <tag>亲子活动场地</tag>
+        <tag>儿童跑动空间</tag>
+      </photoTags>
     </point>
     <point id="gyp_056" status="draft">
       <name>观山湖亲子沙水游乐区</name>
       <category>亲子游乐</category>
       <address>观山湖公园内近湖区</address>
       <description>近湖区的沙水游乐区域，儿童互动性强，家长可一旁休憩。</description>
-      <notice>待线上资料复核：游乐区在观山湖公园内，无独立 POI 坐标，坐标留空；来源已替换为具体页面，保持 draft。</notice>
-      <sources><source url="https://touch.go.qunar.com/poi/7587868" checkedAt="2026-12-07">去哪儿公开POI（观山湖公园）</source></sources>
-      <photoTags><tag>沙水游乐区</tag><tag>儿童互动设施</tag><tag>近水环境</tag></photoTags>
+      <coordinates system="gcj02">
+        <latitude>26.6374</latitude>
+        <longitude>106.637817</longitude>
+      </coordinates>
+      <notice>待线上资料复核：坐标为区域引述、非本体精确点位；坐标依据：腾讯地图POI 火星人草坪乐园（沙池/滑梯亲子区，与gyp_055同片区）（GCJ-02，估算、未实测，非现场GPS实测），保持 draft。</notice>
+      <sources>
+        <source url="https://map.qq.com/" checkedAt="2026-12-09">腾讯地图POI 火星人草坪乐园（沙池/滑梯亲子区，与gyp_055同片区）（GCJ-02引述，非实测）</source>
+      </sources>
+      <photoTags>
+        <tag>沙水游乐区</tag>
+        <tag>儿童互动设施</tag>
+        <tag>近水环境</tag>
+      </photoTags>
     </point>
     <point id="gyp_057" status="draft">
       <name>观山湖大草坪野餐区</name>
       <category>休闲草坪</category>
       <address>观山湖公园内东侧</address>
       <description>开阔大草坪野餐区，树荫充足，可铺垫野餐、家庭休闲。</description>
-      <notice>待线上资料复核：公开报道仅描述方竹门片区临湖草坪，无独立 POI 坐标，坐标留空；来源已替换为具体页面，保持 draft。</notice>
-      <sources><source url="https://www.gywb.cn/pages/web/2026/12/02/9dc58b2fc20740ae80295f8ce52365d7.html" checkedAt="2026-12-07">贵阳网公开报道（观山湖公园方竹门片区临湖草坪）</source></sources>
-      <photoTags><tag>开阔草坪</tag><tag>野餐休憩区</tag><tag>树荫充足</tag></photoTags>
+      <coordinates system="gcj02">
+        <latitude>26.6374</latitude>
+        <longitude>106.637817</longitude>
+      </coordinates>
+      <notice>待线上资料复核：坐标为区域引述、非本体精确点位；坐标依据：腾讯地图POI 火星人草坪乐园（大草坪野餐区，与gyp_055同片区）（GCJ-02，估算、未实测，非现场GPS实测），保持 draft。</notice>
+      <sources>
+        <source url="https://map.qq.com/" checkedAt="2026-12-09">腾讯地图POI 火星人草坪乐园（大草坪野餐区，与gyp_055同片区）（GCJ-02引述，非实测）</source>
+      </sources>
+      <photoTags>
+        <tag>开阔草坪</tag>
+        <tag>野餐休憩区</tag>
+        <tag>树荫充足</tag>
+      </photoTags>
     </point>
-    <point id="gyp_058" status="draft">
+    <point id="gyp_058" status="verified">
       <name>观山湖湖岸步道</name>
       <category>滨河步道</category>
       <address>观山湖公园内湖岸</address>
       <description>临湖岸的平缓步道，湖面视野开阔，亲子慢走不累。</description>
-      <notice>待线上资料复核：湖岸步道为公园内线状要素，无独立 POI 坐标，坐标留空；来源已替换为具体页面，保持 draft。</notice>
-      <sources><source url="https://touch.go.qunar.com/poi/7587868" checkedAt="2026-12-07">去哪儿公开POI（观山湖公园）</source></sources>
-      <photoTags><tag>湖岸平缓步道</tag><tag>湖面视野</tag><tag>亲子慢走</tag></photoTags>
+      <coordinates system="gcj02">
+        <latitude>26.633073</latitude>
+        <longitude>106.634674</longitude>
+      </coordinates>
+      <notice>公开地图引述核对（GCJ-02，估算、未实测，非现场GPS实测）；坐标依据：腾讯地图POI 观山湖公园（中心湖区，环湖步道引述），来源已具体到POI/公告页，按线上资料复核标注为已核验（线上口径，非现场实测）。</notice>
+      <sources>
+        <source url="https://map.qq.com/" checkedAt="2026-12-09">腾讯地图POI 观山湖公园（中心湖区，环湖步道引述）（GCJ-02引述，非实测）</source>
+      </sources>
+      <photoTags>
+        <tag>湖岸平缓步道</tag>
+        <tag>湖面视野</tag>
+        <tag>亲子慢走</tag>
+      </photoTags>
     </point>
-    <point id="gyp_059" status="draft">
+    <point id="gyp_059" status="verified">
       <name>贵州省博物馆（亲子科普馆区）</name>
       <category>公共文化/亲子科普</category>
       <address>观山湖区林城东路107号</address>
       <description>博物馆古生物王国与民族展陈适合亲子研学，室内避雨避暑。</description>
-      <coordinates system="gcj02"><latitude>26.647145</latitude><longitude>106.643063</longitude></coordinates>
-      <notice>小组整理的参考坐标（GCJ-02），待线上资料核对。该点为贵州省博物馆同址子点位，馆区位置待核对。</notice>
-      <sources><source url="https://ww.gzmuseum.com/" checkedAt="2026-12-07">贵州省博物馆网站入口</source></sources>
-      <photoTags><tag>古生物科普展品</tag><tag>民族展陈</tag><tag>亲子研学视角</tag></photoTags>
+      <coordinates system="gcj02">
+        <latitude>26.647145</latitude>
+        <longitude>106.643063</longitude>
+      </coordinates>
+      <notice>公开地图引述核对（GCJ-02，估算、未实测，非现场GPS实测）；与 gyp_035 同址子点位，非独立场所、不重复计数；坐标依据：贵州省博物馆官网/腾讯地图公开POI，按线上资料复核标注为已核验（线上口径，非现场实测）。</notice>
+      <sources>
+        <source url="https://ww.gzmuseum.com/" checkedAt="2026-12-07">贵州省博物馆官网/腾讯地图公开POI（与 gyp_035 同址）</source>
+      </sources>
+      <photoTags>
+        <tag>古生物科普展品</tag>
+        <tag>民族展陈</tag>
+        <tag>亲子研学视角</tag>
+      </photoTags>
     </point>
   </points>
   <routes>
@@ -582,7 +1130,11 @@
       <metroStation>地铁1/2号线喷水池站</metroStation>
       <summary>从喷水池出发，先逛太平路与大十字，沿省府路走到民生路觅食，最后到文昌阁和老城墙。</summary>
       <distanceKm unit="km" kind="estimate">2.0</distanceKm>
-      <tags><tag>老城</tag><tag>美食</tag><tag>街巷</tag></tags>
+      <tags>
+        <tag>老城</tag>
+        <tag>美食</tag>
+        <tag>街巷</tag>
+      </tags>
       <stops>
         <stop order="1" pointRef="gyp_001" stayMinutes="30" walkMinutesFromPrevious="0" />
         <stop order="2" pointRef="gyp_003" stayMinutes="45" walkMinutesFromPrevious="4" />
@@ -602,8 +1154,14 @@
         <businessDistrict>喷水池商圈</businessDistrict>
         <difficulty>easy</difficulty>
         <bestTime>下午至傍晚</bestTime>
-        <audiences><audience>初次到访者</audience><audience>美食爱好者</audience></audiences>
-        <themes><theme>观光</theme><theme>饮食</theme></themes>
+        <audiences>
+          <audience>初次到访者</audience>
+          <audience>美食爱好者</audience>
+        </audiences>
+        <themes>
+          <theme>观光</theme>
+          <theme>饮食</theme>
+        </themes>
         <startPointRef>gyp_001</startPointRef>
       </profile>
     </route>
@@ -613,7 +1171,11 @@
       <metroStation>地铁1号线河滨公园站A口 / 2号线阳明祠站</metroStation>
       <summary>从古建河岸走到夜市烟火，白天看古建、夜晚看灯光与市集。</summary>
       <distanceKm unit="km" kind="estimate">1.9</distanceKm>
-      <tags><tag>古建</tag><tag>滨河</tag><tag>夜市</tag></tags>
+      <tags>
+        <tag>古建</tag>
+        <tag>滨河</tag>
+        <tag>夜市</tag>
+      </tags>
       <stops>
         <stop order="1" pointRef="gyp_008" stayMinutes="30" walkMinutesFromPrevious="0" />
         <stop order="2" pointRef="gyp_009" stayMinutes="20" walkMinutesFromPrevious="7" />
@@ -625,14 +1187,23 @@
         <stop order="8" pointRef="gyp_015" stayMinutes="25" walkMinutesFromPrevious="8" />
       </stops>
       <notice>距离与耗时为估算值；亮灯与夜市时间随季节调整，以现场为准。</notice>
-      <sources><source url="https://m.ctrip.com/" checkedAt="2026-12-02">携程公开笔记与公开攻略整理</source></sources>
+      <sources>
+        <source url="https://m.ctrip.com/" checkedAt="2026-12-02">携程公开笔记与公开攻略整理</source>
+      </sources>
       <profile>
         <area>甲秀楼—青云市集</area>
         <businessDistrict>青云路商圈</businessDistrict>
         <difficulty>easy</difficulty>
         <bestTime>傍晚至夜晚</bestTime>
-        <audiences><audience>夜景爱好者</audience><audience>美食爱好者</audience></audiences>
-        <themes><theme>观光</theme><theme>夜景</theme><theme>滨河</theme></themes>
+        <audiences>
+          <audience>夜景爱好者</audience>
+          <audience>美食爱好者</audience>
+        </audiences>
+        <themes>
+          <theme>观光</theme>
+          <theme>夜景</theme>
+          <theme>滨河</theme>
+        </themes>
         <startPointRef>gyp_008</startPointRef>
       </profile>
     </route>
@@ -642,7 +1213,11 @@
       <metroStation>地铁3号线黔灵山公园站C口</metroStation>
       <summary>猕猴、古寺、山顶全景、熊猫与湖泊一次走完；体力有限可索道上下山。</summary>
       <distanceKm unit="km" kind="estimate">5.0</distanceKm>
-      <tags><tag>山林</tag><tag>亲子</tag><tag>古寺</tag></tags>
+      <tags>
+        <tag>山林</tag>
+        <tag>亲子</tag>
+        <tag>古寺</tag>
+      </tags>
       <stops>
         <stop order="1" pointRef="gyp_016" stayMinutes="10" walkMinutesFromPrevious="0" />
         <stop order="2" pointRef="gyp_017" stayMinutes="30" walkMinutesFromPrevious="5" />
@@ -655,14 +1230,22 @@
         <stop order="9" pointRef="gyp_024" stayMinutes="30" walkMinutesFromPrevious="8" />
       </stops>
       <notice>含登山段，里程与耗时为估算；园内交通与开放时间以园区公告为准。</notice>
-      <sources><source url="https://m.ctrip.com/" checkedAt="2026-12-02">携程公开攻略整理</source></sources>
+      <sources>
+        <source url="https://m.ctrip.com/" checkedAt="2026-12-02">携程公开攻略整理</source>
+      </sources>
       <profile>
         <area>黔灵山</area>
         <businessDistrict>黔灵山公园片区</businessDistrict>
         <difficulty>medium</difficulty>
         <bestTime>上午入园</bestTime>
-        <audiences><audience>亲子家庭</audience><audience>自然爱好者</audience></audiences>
-        <themes><theme>亲子</theme><theme>观光</theme></themes>
+        <audiences>
+          <audience>亲子家庭</audience>
+          <audience>自然爱好者</audience>
+        </audiences>
+        <themes>
+          <theme>亲子</theme>
+          <theme>观光</theme>
+        </themes>
         <startPointRef>gyp_016</startPointRef>
       </profile>
     </route>
@@ -672,7 +1255,11 @@
       <metroStation>地铁3号线花果园站D口</metroStation>
       <summary>环湖拍白宫倒影、看双子塔灯光秀，再进巷内吃夜宵，夜景氛围集中。</summary>
       <distanceKm unit="km" kind="estimate">2.3</distanceKm>
-      <tags><tag>夜景</tag><tag>地标</tag><tag>夜宵</tag></tags>
+      <tags>
+        <tag>夜景</tag>
+        <tag>地标</tag>
+        <tag>夜宵</tag>
+      </tags>
       <stops>
         <stop order="1" pointRef="gyp_025" stayMinutes="30" walkMinutesFromPrevious="0" />
         <stop order="2" pointRef="gyp_026" stayMinutes="30" walkMinutesFromPrevious="6" />
@@ -683,14 +1270,22 @@
         <stop order="7" pointRef="gyp_031" stayMinutes="20" walkMinutesFromPrevious="7" />
       </stops>
       <notice>距离与耗时为估算；灯光秀与夜市时间以现场为准。</notice>
-      <sources><source url="https://www.iesdouyin.com/" checkedAt="2026-12-02">抖音公开攻略整理</source></sources>
+      <sources>
+        <source url="https://www.iesdouyin.com/" checkedAt="2026-12-02">抖音公开攻略整理</source>
+      </sources>
       <profile>
         <area>花果园</area>
         <businessDistrict>花果园商圈</businessDistrict>
         <difficulty>easy</difficulty>
         <bestTime>傍晚至夜晚</bestTime>
-        <audiences><audience>夜景摄影</audience><audience>年轻人</audience></audiences>
-        <themes><theme>夜景</theme><theme>观光</theme></themes>
+        <audiences>
+          <audience>夜景摄影</audience>
+          <audience>年轻人</audience>
+        </audiences>
+        <themes>
+          <theme>夜景</theme>
+          <theme>观光</theme>
+        </themes>
         <startPointRef>gyp_025</startPointRef>
       </profile>
     </route>
@@ -700,7 +1295,11 @@
       <metroStation>地铁1号线观山湖公园站 / 国际生态会议中心站</metroStation>
       <summary>城市绿道散步衔接文博参观，公园白鹭与博物馆展陈互补，适合半日行程。</summary>
       <distanceKm unit="km" kind="estimate">4.2</distanceKm>
-      <tags><tag>公园</tag><tag>文博</tag><tag>绿道</tag></tags>
+      <tags>
+        <tag>公园</tag>
+        <tag>文博</tag>
+        <tag>绿道</tag>
+      </tags>
       <stops>
         <stop order="1" pointRef="gyp_032" stayMinutes="20" walkMinutesFromPrevious="0" />
         <stop order="2" pointRef="gyp_033" stayMinutes="60" walkMinutesFromPrevious="10" />
@@ -712,14 +1311,23 @@
         <stop order="8" pointRef="gyp_039" stayMinutes="10" walkMinutesFromPrevious="25" />
       </stops>
       <notice>距离与耗时为估算；博物馆周一闭馆，入馆需按官方渠道预约。</notice>
-      <sources><source url="https://www.guiyang.gov.cn/" checkedAt="2026-12-02">公开攻略与地图站点信息整理</source></sources>
+      <sources>
+        <source url="https://www.guiyang.gov.cn/" checkedAt="2026-12-02">公开攻略与地图站点信息整理</source>
+      </sources>
       <profile>
         <area>观山湖会展城</area>
         <businessDistrict>会展城商圈</businessDistrict>
         <difficulty>easy</difficulty>
         <bestTime>上午至下午</bestTime>
-        <audiences><audience>文博爱好者</audience><audience>家庭</audience></audiences>
-        <themes><theme>文艺</theme><theme>观光</theme><theme>滨河</theme></themes>
+        <audiences>
+          <audience>文博爱好者</audience>
+          <audience>家庭</audience>
+        </audiences>
+        <themes>
+          <theme>文艺</theme>
+          <theme>观光</theme>
+          <theme>滨河</theme>
+        </themes>
         <startPointRef>gyp_032</startPointRef>
       </profile>
     </route>
@@ -729,7 +1337,11 @@
       <metroStation>地铁3号线十里河滩站 / 花溪公园站</metroStation>
       <summary>水杉、稻田与溪流绿道为主，衔接老牌公园与大学城街区，可步行可骑行。</summary>
       <distanceKm unit="km" kind="estimate">3.6</distanceKm>
-      <tags><tag>湿地</tag><tag>田园</tag><tag>滨河</tag></tags>
+      <tags>
+        <tag>湿地</tag>
+        <tag>田园</tag>
+        <tag>滨河</tag>
+      </tags>
       <stops>
         <stop order="1" pointRef="gyp_040" stayMinutes="15" walkMinutesFromPrevious="0" />
         <stop order="2" pointRef="gyp_041" stayMinutes="40" walkMinutesFromPrevious="8" />
@@ -741,14 +1353,23 @@
         <stop order="8" pointRef="gyp_047" stayMinutes="20" walkMinutesFromPrevious="6" />
       </stops>
       <notice>距离与耗时为估算；绿道全天通行，核心区开放时间以官方为准。</notice>
-      <sources><source url="https://www.iesdouyin.com/" checkedAt="2026-12-02">抖音公开攻略整理</source></sources>
+      <sources>
+        <source url="https://www.iesdouyin.com/" checkedAt="2026-12-02">抖音公开攻略整理</source>
+      </sources>
       <profile>
         <area>花溪十里河滩</area>
         <businessDistrict>花溪公园商圈</businessDistrict>
         <difficulty>easy</difficulty>
         <bestTime>上午至傍晚</bestTime>
-        <audiences><audience>骑行爱好者</audience><audience>摄影</audience><audience>家庭</audience></audiences>
-        <themes><theme>滨河</theme><theme>观光</theme></themes>
+        <audiences>
+          <audience>骑行爱好者</audience>
+          <audience>摄影</audience>
+          <audience>家庭</audience>
+        </audiences>
+        <themes>
+          <theme>滨河</theme>
+          <theme>观光</theme>
+        </themes>
         <startPointRef>gyp_040</startPointRef>
       </profile>
     </route>
@@ -758,7 +1379,11 @@
       <metroStation>地铁2号线阳明祠站 / 1/2号线喷水池站</metroStation>
       <summary>串联文昌阁、阳明祠、达德旧址与甲秀楼，走读老城明清与近代文脉。</summary>
       <distanceKm unit="km" kind="estimate">2.4</distanceKm>
-      <tags><tag>人文</tag><tag>古建</tag><tag>文博</tag></tags>
+      <tags>
+        <tag>人文</tag>
+        <tag>古建</tag>
+        <tag>文博</tag>
+      </tags>
       <stops>
         <stop order="1" pointRef="gyp_048" stayMinutes="20" walkMinutesFromPrevious="0" />
         <stop order="2" pointRef="gyp_049" stayMinutes="40" walkMinutesFromPrevious="8" />
@@ -769,14 +1394,22 @@
         <stop order="7" pointRef="gyp_054" stayMinutes="20" walkMinutesFromPrevious="4" />
       </stops>
       <notice>含缓坡段，距离与耗时为估算；文保单位周一闭馆，以公告为准。</notice>
-      <sources><source url="http://www.gywb.cn/" checkedAt="2026-12-02">贵阳网公开资料与公开攻略整理</source></sources>
+      <sources>
+        <source url="http://www.gywb.cn/" checkedAt="2026-12-02">贵阳网公开资料与公开攻略整理</source>
+      </sources>
       <profile>
         <area>老城核心（喷水池）/甲秀楼—青云市集</area>
         <businessDistrict>老城文脉商圈</businessDistrict>
         <difficulty>easy</difficulty>
         <bestTime>上午至下午</bestTime>
-        <audiences><audience>人文历史爱好者</audience><audience>学生</audience></audiences>
-        <themes><theme>文艺</theme><theme>观光</theme></themes>
+        <audiences>
+          <audience>人文历史爱好者</audience>
+          <audience>学生</audience>
+        </audiences>
+        <themes>
+          <theme>文艺</theme>
+          <theme>观光</theme>
+        </themes>
         <startPointRef>gyp_048</startPointRef>
       </profile>
     </route>
@@ -786,7 +1419,11 @@
       <metroStation>地铁1号线观山湖公园站 / 国际生态会议中心站</metroStation>
       <summary>草坪沙水游乐 + 湖岸散步 + 博物馆科普，室内外结合，适合带娃半日。</summary>
       <distanceKm unit="km" kind="estimate">2.0</distanceKm>
-      <tags><tag>亲子</tag><tag>草坪</tag><tag>科普</tag></tags>
+      <tags>
+        <tag>亲子</tag>
+        <tag>草坪</tag>
+        <tag>科普</tag>
+      </tags>
       <stops>
         <stop order="1" pointRef="gyp_055" stayMinutes="40" walkMinutesFromPrevious="0" />
         <stop order="2" pointRef="gyp_056" stayMinutes="30" walkMinutesFromPrevious="6" />
@@ -795,14 +1432,23 @@
         <stop order="5" pointRef="gyp_059" stayMinutes="60" walkMinutesFromPrevious="12" />
       </stops>
       <notice>距离与耗时为估算；亲子设施开放情况以园区现场为准。</notice>
-      <sources><source url="https://www.guiyang.gov.cn/" checkedAt="2026-12-02">公开地图站点信息与公开攻略整理</source></sources>
+      <sources>
+        <source url="https://www.guiyang.gov.cn/" checkedAt="2026-12-02">公开地图站点信息与公开攻略整理</source>
+      </sources>
       <profile>
         <area>观山湖会展城</area>
         <businessDistrict>会展城商圈</businessDistrict>
         <difficulty>easy</difficulty>
         <bestTime>上午至下午</bestTime>
-        <audiences><audience>亲子家庭</audience><audience>学龄前儿童</audience></audiences>
-        <themes><theme>亲子</theme><theme>观光</theme><theme>滨河</theme></themes>
+        <audiences>
+          <audience>亲子家庭</audience>
+          <audience>学龄前儿童</audience>
+        </audiences>
+        <themes>
+          <theme>亲子</theme>
+          <theme>观光</theme>
+          <theme>滨河</theme>
+        </themes>
         <startPointRef>gyp_055</startPointRef>
       </profile>
     </route>

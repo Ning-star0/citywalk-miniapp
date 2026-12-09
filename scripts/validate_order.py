@@ -4,7 +4,8 @@ import xml.etree.ElementTree as ET
 import os, sys
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-root = ET.parse(os.path.join(BASE, "citywalk.xml")).getroot()
+ROOT = os.path.dirname(BASE)
+root = ET.parse(os.path.join(ROOT, "data", "source", "citywalk.xml")).getroot()
 
 point_order = ["name","category","address","description","coordinates","notice","sources","photoTags"]
 route_order = ["name","district","metroStation","summary","distanceKm","tags","stops","notice","sources","profile"]
