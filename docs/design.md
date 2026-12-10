@@ -2,7 +2,7 @@
 
 D只负责设计，不承担WXSS、组件JavaScript或页面业务编码。
 
-v1 交付包见 [design/README.md](design/README.md)：六页原型、状态板、截图与 [设计规范](design/spec-v1.md)。验收框按实际完成勾选，D03 走查未做前不勾。
+v1.1 交付包见 [design/README.md](design/README.md)：当前规范、[第一轮视觉复核](design/review/2026-12-10-visual-review.md)、9:16 分享卡与分享面板；v1 原型为历史稿。验收框按实际完成勾选，D03 第二轮未做前不勾。
 
 ## 交付
 - [ ] 首页、列表、详情、地图、打卡、我的六类页面原型。

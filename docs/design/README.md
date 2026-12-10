@@ -1,42 +1,48 @@
-# D · 设计交付（v1）
+# D · 设计交付
 
-角色 D 的设计工作区。**只放设计材料，不放 WXSS / 组件 JS / 页面业务代码**；通用页面由 E 实现，地图外观由 C 实现。
+角色 D 的设计工作区。只放设计材料，不放 WXSS / 组件 JS / 页面业务代码。
 
-## 这一版有什么
+**当前基准**：`preview/e-pr7-pr9` `f64d563`（PR #18）。`prototype/` 与 `spec-v1.md` 是 12-06 的 v1 历史稿，保留对照；v1.1 之后以本页与 `spec-v1.1.md` 为准。
+
+## 交付索引
 
 | 文件 | 说明 |
 |---|---|
-| [spec-v1.md](spec-v1.md) | 视觉基础（颜色/字号/间距/圆角）、组件清单与状态、六页说明、状态矩阵、交接与未完成项 |
-| [prototype/index.html](prototype/index.html) | 六页可滚动原型：首页、路线列表、详情、地图、打卡、我的；按 F 编号标注功能点 |
-| [prototype/states.html](prototype/states.html) | 8 个通用状态：加载、空结果、错误、草案、缺封面、缺坐标、权限拒绝、未实现/保存失败 |
-| [prototype/style.css](prototype/style.css) | 原型样式；色值与 `miniprogram/styles/tokens.wxss` 对齐，新增值见 spec §2.1 |
-| [prototype/shots/](prototype/shots/) | 六页单屏（750×1624）、六页总览（2440×950）、状态板（2608×1240） |
+| [spec-v1.1.md](spec-v1.1.md) | 当前 token、字号/触控、六片区、状态、浮层与分享卡规则 |
+| [review/2026-12-10-visual-review.md](review/2026-12-10-visual-review.md) | 第一轮视觉复核：六页 + 精灵 + 分享卡 + 小屏静态审查，问题 R01–R15 |
+| [review/assets/](review/assets/) | 复核用原生截图（来源/日期见 assets/README） |
+| [share-card/README.md](share-card/README.md) | 9:16 旅程卡、无照片版、分享面板、收藏星标规范 |
+| [share-card/share-card-9x16.png](share-card/share-card-9x16.png) | 主稿 1080×1920 |
+| [share-card/share-card-9x16-no-photo.png](share-card/share-card-9x16-no-photo.png) | 无照片品牌版 |
+| [share-card/share-panel-375.png](share-card/share-panel-375.png) | 分享面板 375×812 |
+| [prototype/](prototype/) | v1 六页低保真原型（历史），当前实页以联调版为准 |
+| [spec-v1.md](spec-v1.md) | v1 规范（历史），冲突处以 v1.1 为准 |
+
+## 状态（对应 D01–D03）
+
+| 任务 | 状态 | 说明 |
+|---|---|---|
+| D01 六页原型与交互 | 第一版已交，待修订 | v1 为历史；当前六页由 E 实现，D 以复核问题表交接 |
+| D02 视觉规范与素材 | v1.1 已交，待落地 | token/组件/分享卡/小屏规则；正式封面与图标素材仍缺 |
+| D03 两轮视觉走查 | 第一轮完成，第二轮待做 | 第一轮基于 12-08 原生截图 + `f64d563` 代码；320 原生截图、修复后复查未做 |
+
+功能覆盖：六页主流程、六片区、收藏、打卡记录/上传/进度/旅程卡、地图、我的、精灵、分享面板。**入口或版式存在不等于功能完成**，以 `docs/feature-matrix.md` 与实机结果为准。
 
 ## 怎么看
 
-- 直接双击 `prototype/index.html`，横向查看六页；页面内可上下滚动。
-- 单屏截图模式：`prototype/index.html?screen=home`（可选 `home` / `routes` / `detail` / `map` / `checkins` / `mine`）。
-- 状态板：`prototype/states.html`。
-- 原型里的文案、数据都来自当前仓库（3 个点位、2 条 draft 路线），**不是已核验数据**。
-
-## 对应任务与功能
-
-| 任务 | 本版覆盖 | 还缺 |
-|---|---|---|
-| D01 六页原型与交互 | 六页主流程、加载/空/错误/草案/权限/未实现状态 | 收藏星标、分享面板、部分交互细节 |
-| D02 视觉规范与素材 | 颜色/字号/间距/圆角、组件清单、缺图与缺坐标样式 | 正式封面与图标素材、素材来源记录 |
-| D03 两轮视觉走查 | 走查清单口径（spec §5、§7） | 等 C03/E03 可运行页面后做真实截图与复查 |
-
-功能点覆盖：F1.1–F1.5、F2.1–F2.7、F3.1–F3.7、F4.1–F4.7、F5.1–F5.5、F6.1–F6.4 的视觉与交互位。**入口或版式存在不等于功能完成**，状态按 `docs/feature-matrix.md` 的实际实现为准。
+- 复核报告先看 §5 问题表；分享卡看 PNG/SVG；规范看 v1.1。
+- v1 原型：浏览器打开 `prototype/index.html`；单屏 `?screen=home|routes|detail|map|checkins|mine`。
+- 320 小屏：v1.1 §2 有换算规则；复核报告 §4 有静态审查，**尚无 320 原生截图**。
 
 ## 边界
 
-- 不修改 `miniprogram/` 下的业务代码；原型 HTML/CSS 仅用于设计评审与截图，不并入小程序包。
-- 不改 `docs/interfaces.md` 的导出名、字段或缓存键；需要改契约先提 Issue 给 E。
-- 不写“已核验”“已完成”或虚构的走查记录；未实现项保持“待实现”。
+- 不修改 `miniprogram/` 业务代码；原型 HTML/CSS 仅用于设计评审。
+- 不改 `docs/interfaces.md` 的导出名、字段、缓存键；需要改契约先提 Issue 给 E。
+- 不写“已核验/已完成”，不伪造走查记录；未实现项保持待实现。
 
 ## 下一步
 
-1. 本目录不参与小程序编译；提交前在 WSL 或 CI 跑一次 `npm run check`，PR 里写实际结果。
-2. 在 Issue 认领并贴出 `prototype/shots/overview.png` 与本 README。
-3. 等 C/E 页面可运行后，按 spec §8 做第一轮走查，问题登记到 `docs/evidence/`，修复后复查。
+1. E/C 修复核 R01/R03/R04/R05/R09/R12，D 复查。
+2. F/E 补 320×568 与上传失败/相册拒绝截图，D 更新复核报告第二轮。
+3. 正式封面/图标素材与来源补齐；二维码由 A 提供后替换占位。
+4. 提交本人设计 PR（Refs #14），PR 里写明改了什么、怎么验证、未完成项。
