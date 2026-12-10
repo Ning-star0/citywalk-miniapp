@@ -10,7 +10,7 @@ function restore() {
     if(!raw)return {ok:true,code:'SEED',message:'使用随包数据'};
     const cached=envelope(raw),check=validate(cached.catalog);
     if(!check.ok)return {...check,message:'缓存数据异常，使用随包数据'};
-    if(cached.catalog.updatedAt<repo.snapshot().updatedAt)return {ok:true,code:'SEED',message:'随包数据较新'};
+    if(cached.catalog.updatedAt<repo.updatedAt())return {ok:true,code:'SEED',message:'随包数据较新'};
     return repo.replace(cached.catalog);
   } catch (_) { return http.fail('STORAGE_ERROR','缓存读取失败，使用随包数据'); }
 }
@@ -34,7 +34,7 @@ async function refresh() {
     catch (_) { return http.fail('INVALID_DATA','数据不是有效JSON，已保留当前数据'); }
     const checked=validate(next);
     if(!checked.ok)return checked;
-    if(next.updatedAt<repo.snapshot().updatedAt)return http.fail('STALE_DATA','在线数据日期较旧，已保留当前数据');
+    if(next.updatedAt<repo.updatedAt())return http.fail('STALE_DATA','在线数据日期较旧，已保留当前数据');
     const etag=(response.header||{}).ETag||(response.header||{}).etag||'';
     try { wx.setStorageSync(KEY,{catalog:next,etag:typeof etag==='string'?etag:'',fetchedAt:new Date().toISOString()}); }
     catch (_) { return http.fail('STORAGE_ERROR','更新未保存，已保留当前数据'); }

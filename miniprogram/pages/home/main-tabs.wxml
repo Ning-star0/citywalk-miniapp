@@ -8,7 +8,7 @@
     <view class="main-tabs__indicator" style="transform:translateX({{initialIndex * 100}}%)"><view/></view>
     <button class="main-tabs__tab {{index === current ? 'main-tabs__tab--active' : ''}}" wx:for="{{tabs}}" wx:key="id"
       data-id="{{item.id}}" bindtap="selectTab" role="tab" aria-selected="{{index === current}}" hover-class="motion-press">
-      <image src="/assets/icons/{{item.icon}}{{index === current ? '-active' : ''}}.png"/>
+      <view class="main-tabs__icon"><image src="/assets/icons/{{item.icon}}.png"/><image class="main-tabs__on" src="/assets/icons/{{item.icon}}-active.png"/></view>
       <text>{{item.label}}</text>
     </button>
   </view>

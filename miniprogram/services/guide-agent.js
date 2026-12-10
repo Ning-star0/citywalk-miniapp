@@ -5,11 +5,20 @@ const {token}=require('../features/photos/index.js');
 const tools=['recommend','route','resume','records','live','help','identity','outside'];
 const {THEMES}=require('../contracts/constants');
 
+let nameGeneration=-1,names=[];
+function catalogNames(){
+ const version=repo.generation();
+ if(nameGeneration!==version){
+  const data=repo.snapshot();
+  names=[...data.routes.map(r=>r.name),...data.points.map(p=>p.name)].sort((a,b)=>b.length-a.length);
+  nameGeneration=version;
+ }
+ return names;
+}
 function fallback(q,previous=''){
   const explicit=/[第前]([一二三123])条/.exec(q);
   const pick=explicit?({'一':1,'二':2,'三':3}[explicit[1]]||Number(explicit[1])):0;
-  const matches=repo.snapshot();
-  const key=[...matches.routes.map(r=>r.name),...matches.points.map(p=>p.name)].sort((a,b)=>b.length-a.length).find(k=>q.includes(k))
+  const key=catalogNames().find(k=>q.includes(k))
     ||['喷水池','甲秀楼','花溪','黔灵山','观山湖','南明河','太平路','花果园'].find(k=>q.includes(k))||'';
   let scope=/没去|没走|没打卡|未去|未打卡/.test(q)?'unvisited':/收藏/.test(q)?'favorites':/打卡|去过/.test(q)?'visited':/浏览|看过/.test(q)?'browsed':'all';
   let intent;
@@ -36,12 +45,13 @@ function valid(p){
     Number.isInteger(p.pick)&&p.pick>=0&&p.pick<=3&&Number.isInteger(p.minutes)&&p.minutes>=0&&p.minutes<=1440&&
     typeof p.keyword==='string'&&p.keyword.length<=40;
 }
-async function online(question,previous,session){
+async function online(question,previous,session,ctx={}){
+ const stale=()=>ctx.current&&!ctx.current();
  const base=config.apiBaseUrl+'/guide';
  const status=await http.request({url:base+'/status',method:'GET',timeout:3500});
- if(!status.ok||status.response.statusCode!==200||http.body(status.response).data?.available!==true)return null;
+ if(stale()||!status.ok||status.response.statusCode!==200||http.body(status.response).data?.available!==true)return null;
  const signed=account.current();
- const auth=signed?{ok:true,data:signed}:await token();if(!auth.ok)return null;
+ const auth=signed?{ok:true,data:signed}:await token();if(stale()||!auth.ok)return null;
  // No client records, coordinates, photos, page route ID or prior answers leave the phone.
  const got=await http.request({url:base,method:'POST',data:{question,previous,session},header:{Authorization:'Bearer '+auth.data.token}});
  if(got.ok&&got.response.statusCode===401&&signed)account.clearIf(signed.token);
@@ -53,10 +63,10 @@ async function answer(question,ctx={},planner=online){
  const q=String(question||'').trim().slice(0,280);
  if(!q)return {text:'先说说你想怎么逛。',routes:[]};
  let plan=null;
- try{plan=await planner(q,ctx.previous||'',ctx.session);}catch(_){}
+ try{plan=await planner(q,ctx.previous||'',ctx.session,ctx);}catch(_){}
  if(ctx.current && !ctx.current())return null;
  const chosen=valid(plan)?plan:fallback(q,ctx.previous);
  const result=execute(chosen,{...ctx,query:q});
- return {...result,mode:valid(plan)?'在线推荐':'在线暂不可用 · 本机查询'};
+ return {...result,resume:result.needsConsent?()=>execute(chosen,{...ctx,personal:true,query:q}):null,mode:valid(plan)?'在线推荐':'在线暂不可用 · 本机查询'};
 }
 module.exports={answer,valid,fallback};

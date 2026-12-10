@@ -202,7 +202,7 @@ function mapPage() {
   const {createRequire}=require('node:module');
   const file=path.join(__dirname,'../miniprogram/pages/map/map.js');let definition;
   vm.runInNewContext(fs.readFileSync(file,'utf8'),{require:createRequire(file),Page:value=>{definition=value;},wx:{getLocation(){throw Error('标记展示不应请求定位');}}},{filename:file});
-  const instance={data:JSON.parse(JSON.stringify(definition.data)),setData(value){Object.assign(this.data,value);}};
+  const instance={data:JSON.parse(JSON.stringify(definition.data)),setData(value){require('./view-patch.cjs')(this.data,value);}};
   for(const[key,value]of Object.entries(definition))if(typeof value==='function')instance[key]=value.bind(instance);
   return instance;
 }

@@ -1,10 +1,10 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const {withMotion}=require('../miniprogram/services/motion');
-test('页面返回重复播放淡入，同时保留业务生命周期、参数和数据',()=>{
+test('首次进入轻量过渡，返回保留画面，生命周期仍正常执行',()=>{
  let calls=0;const d=withMotion({data:{value:4},onShow(v){calls++;this.setData({value:v});return 'shown';}});
  const p={...d,data:{...d.data},setData(v){Object.assign(this.data,v);}};
  assert.equal(p.onShow(5),'shown');assert.equal(p.data.value,5);const first=p.data.motionClass;
- p.onShow(6);assert.notEqual(p.data.motionClass,first);assert.equal(calls,2);
+ p.onShow(6);assert.equal(first,'motion-page-enter');assert.equal(p.data.motionClass,'');assert.equal(calls,2);
 });
 function component(){let d,n=0;const timers=new Map(),events=[],navigations=[];
  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../miniprogram/components/city-guide/city-guide.js'),'utf8'),{

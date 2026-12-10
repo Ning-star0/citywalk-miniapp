@@ -13,7 +13,7 @@ let values,wx,app,navigations,locationCalls;
 beforeEach(()=>{
  values=new Map();app={globalData:{}};navigations=[];locationCalls=0;
  wx={getStorageSync:k=>values.has(k)?copy(values.get(k)):'',setStorageSync:(k,v)=>values.set(k,copy(v)),
- navigateTo:o=>navigations.push(o.url),switchTab:o=>navigations.push(o.url),showToast(){},
+ navigateTo:o=>{navigations.push(o.url);o.complete?.({errMsg:"navigateTo:ok"});},switchTab:o=>navigations.push(o.url),showToast(){},
  getLocation:o=>{locationCalls++;o.fail({errMsg:'deny'});o.complete();}};
  global.wx=wx;
  assert.equal(repo.replace(fixture).ok,true);
@@ -26,7 +26,7 @@ function page(name){
  } else {
   vm.runInNewContext(fs.readFileSync(file,'utf8'),{require:createRequire(file),Page:d=>{def=d;},wx,getApp:()=>app},{filename:file});
  }
- const instance={data:copy(def.data),triggerEvent(name,{id}){if(name==='tabselect') navigations.push('/pages/'+id+'/'+id);},setData(p){Object.assign(this.data,p);}};
+ const instance={data:copy(def.data),triggerEvent(name,{id}){if(name==='tabselect') navigations.push('/pages/'+id+'/'+id);},setData(p){require('./view-patch.cjs')(this.data,p);}};
  for(const[k,v]of Object.entries(def))if(typeof v==='function')instance[k]=v.bind(instance);
  return instance;
 }

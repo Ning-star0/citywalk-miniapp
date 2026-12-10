@@ -15,14 +15,15 @@ Page(withMotion({
     if (options.point && this.data.stops.some(stop => stop.pointId === options.point)) this.select(options.point);
   },
   loadRoute(id) {
-    this.navigationAttempt = null;
+    this.navigationAttempt = null;this.overviewCamera=null;
     const result = id ? maps.routeView(id) : maps.allPointsView();
     if (!result.ok) { this.setData({ legIndex: 0, leg: null, tripFinished: false, mapIncludePoints: [], view: null, stops: [], selected: null, start: null, end: null, navBusy: false, mapFailed: false, orderLine: [], message: result.message }); return; }
     const route = id ? repo.detail(id) : null, stops = route ? route.stops : [];
     const endpoint = stop => stop ? { name: stop.point.name, mapped: result.data.markers.some(m => m.pointId === stop.pointId) } : null;
     const orderLine = []; // 用户已确认真实底图+微信地图规划，页面不绘制顺序示意线。
+    this.overviewCamera={center:result.data.center,points:result.data.includePoints,bounds:viewportPoints(result.data.includePoints)};
     const index = walkPosition.restore(id, stops);
-    this.setData({ legIndex: index, leg: maps.walkingLeg(stops, index), tripFinished: !!stops.length && index === stops.length, mapIncludePoints: viewportPoints(result.data.includePoints), view: result.data, stops, selected: null, message: '', scale: 14, navBusy: false, guideOpen: false, mapFailed: false, orderLine,
+    this.setData({ focused:false,legIndex: index, leg: maps.walkingLeg(stops, index), tripFinished: !!stops.length && index === stops.length, mapIncludePoints: this.overviewCamera.bounds, view: result.data, stops, selected: null, message: '', scale: 14, navBusy: false, guideOpen: false, mapFailed: false, orderLine,
       routeIndex: Math.max(0, this.data.routes.findIndex(r => r.id === id)), start: endpoint(stops[0]), end: endpoint(stops[stops.length - 1]) });
   },
   onMetroTap(e) {
@@ -40,7 +41,8 @@ Page(withMotion({
   changeRoute(e) {
     const index = Number(e.detail.value);
     if (!Number.isInteger(index) || index < 0 || index >= this.data.routes.length) return;
-    this.loadRoute(this.data.routes[index].id);
+    if(index===this.data.routeIndex&&!this.data.mapFailed)return;
+    this.setData({station:'',metroRoutes:null});this.loadRoute(this.data.routes[index].id);
   },
   onMarkerTap(e) {
     const marker = this.data.view && this.data.view.markers.find(m => m.id === e.detail.markerId);
@@ -54,8 +56,12 @@ Page(withMotion({
   },
   overview() {
     if (!this.data.view) return;
-    const full = this.data.view.routeId ? maps.routeView(this.data.view.routeId) : maps.allPointsView();
-    if (full.ok) this.setData({view: full.data, selected: null, scale: 14, mapIncludePoints: viewportPoints(full.data.includePoints), message: ''});
+    this.setData({...this.cameraPatch(null),selected:null,message:''});
+  },
+  cameraPatch(point) {
+    const home=this.overviewCamera;
+    if(!home)return {};
+    return {'view.center':point||home.center,'view.includePoints':point?[]:home.points,mapIncludePoints:point?[]:home.bounds,scale:point?16:14,focused:!!point};
   },
   checkinHere(e) {
     const {view, selected, leg} = this.data;
@@ -70,7 +76,7 @@ Page(withMotion({
       this.setData({ selected: data, message: '该点位暂缺可展示的线上坐标' }, afterRender); return;
     }
     // 清空初始全路线边界，让中心切换到选中点；未落图点不改变地图位置。
-    this.setData({ mapIncludePoints: [], selected: data, view: { ...view, center: { ...data.coordinates }, includePoints: [] }, scale: 16, message: '' }, afterRender);
+    this.setData({ ...this.cameraPatch(data.coordinates),selected:data, message: '' }, afterRender);
   },
   restartWalk() {
     if (this.data.navBusy) return;
@@ -83,8 +89,9 @@ Page(withMotion({
     const {stops, view} = this.data;
     if (!view?.routeId || index < 0 || index > stops.length) return;
     const stored = walkPosition.save(view.routeId, stops, index);
-    this.overview();
-    this.setData({legIndex: index, leg: maps.walkingLeg(stops, index), tripFinished: index === stops.length,
+    const leg=maps.walkingLeg(stops,index);
+    const coord=leg?.available?stops[index].point.coordinates:null;
+    this.setData({...this.cameraPatch(coord?{latitude:coord.latitude,longitude:coord.longitude}:null),selected:null,legIndex:index,leg, tripFinished: index === stops.length,
       message: stored ? '' : '本次进度已更新，暂时无法保存到本机'});
   },
   nextLeg() {

@@ -7,3 +7,7 @@
 .main-tabs__tab{flex:1;min-width:0;height:98rpx;margin:0;padding:10rpx 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5rpx;line-height:1.2;font-size:21rpx;color:#64766e;background:transparent}
 .main-tabs__tab--active{color:var(--color-primary);font-weight:650}
 .main-tabs__tab image{display:block;width:43rpx;height:43rpx}
+
+.main-tabs__icon{position:relative;width:43rpx;height:43rpx}.main-tabs__icon image{position:absolute;inset:0;transition:opacity 140ms ease-out}
+.main-tabs__icon .main-tabs__on,.main-tabs__tab--active .main-tabs__icon image{opacity:0}.main-tabs__tab--active .main-tabs__icon .main-tabs__on{opacity:1}
+@media(prefers-reduced-motion:reduce){.main-tabs__icon image{transition:none}}

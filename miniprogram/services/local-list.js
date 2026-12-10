@@ -9,6 +9,6 @@ function read(key,valid,label){
  }catch(e){if(e.code==='STORAGE_ERROR')throw e;throw error(label+'读取失败');}
 }
 function write(key,rows,label){
- try{wx.setStorageSync(key,copy(rows));}catch(_){throw error(label+'未保存，请检查存储空间');}
+ try{wx.setStorageSync(key,copy(rows));require('./main-tabs').invalidatePanels();}catch(_){throw error(label+'未保存，请检查存储空间');}
 }
 module.exports={read,write,error};

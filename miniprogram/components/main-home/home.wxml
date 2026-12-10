@@ -8,7 +8,7 @@
   <button class="discovery-cta" hover-class="motion-press" bindtap="routes">浏览路线 <text>→</text></button>
  </view>
  <view class="home__body">
-  <view class="searchbar"><icon type="search" size="16" color="#819183"/><input class="searchbar__input" value="{{keyword}}" placeholder="搜索路线或地点" placeholder-class="searchbar__ph" confirm-type="search" bindinput="search" bindconfirm="search"/><view wx:if="{{keyword}}" class="searchbar__clear" catchtap="clearKeyword">✕</view></view>
+  <view class="searchbar"><icon type="search" size="16" color="#819183"/><input class="searchbar__input" value="{{keyword}}" placeholder="搜索路线或地点" placeholder-class="searchbar__ph" confirm-type="search" bindinput="search" bindconfirm="submitSearch"/><view wx:if="{{keyword}}" class="searchbar__clear" catchtap="clearKeyword">✕</view></view>
   <block wx:if="{{!keyword}}">
   <view class="theme-grid"><button hover-class="motion-press" hover-stay-time="80" class="theme-entry" wx:for="{{themes}}" wx:key="value" data-value="{{item.value}}" bindtap="themeSelect"><view class="theme-icon"><image src="{{item.icon}}"/></view><text>{{item.value}}</text></button></view>
   <view class="section__head"><view class="section__title">探索片区</view><button class="map-link" bindtap="openMap"><image src="/assets/icons/route-active.png"/>城市地图</button></view>

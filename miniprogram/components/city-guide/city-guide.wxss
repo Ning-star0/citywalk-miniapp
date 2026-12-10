@@ -2,15 +2,16 @@
 
 .guide-sheet{overflow:hidden}.guide-content{width:100%;min-width:0;flex-shrink:1;box-sizing:border-box}.guide-suggestions{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.guide-suggestions button{min-width:0;box-sizing:border-box}.guide-reply,.guide-query{box-sizing:border-box;overflow-wrap:anywhere}
 
-@keyframes guide-veil-in{from{opacity:0}to{opacity:1}}
-@keyframes guide-veil-out{from{opacity:1}to{opacity:0}}
+@keyframes guide-veil-in{from{background-color:rgba(15,36,27,0)}to{background-color:rgba(15,36,27,.45)}}
+@keyframes guide-veil-out{from{background-color:rgba(15,36,27,.45)}to{background-color:rgba(15,36,27,0)}}
 @keyframes guide-sheet-in{from{transform:translateY(48rpx);opacity:.4}to{transform:translateY(0);opacity:1}}
 @keyframes guide-sheet-out{from{transform:translateY(0);opacity:1}to{transform:translateY(48rpx);opacity:0}}
 .guide-mask{animation:guide-veil-in 180ms ease-out}.guide-sheet{animation:guide-sheet-in 260ms cubic-bezier(.2,.8,.2,1)}
 .guide-mask--closing{animation:guide-veil-out 200ms ease-in both}.guide-mask--closing .guide-sheet{animation:guide-sheet-out 200ms ease-in both;pointer-events:none}
 .guide-launcher,.guide-close,.guide-suggestions button,.guide-action,.guide-input button{transition:transform 120ms ease,background-color 180ms ease,opacity 160ms ease}
-.motion-press{transform:scale(.96);opacity:.8}.guide-route{animation:guide-veil-in 180ms ease-out}
-@media(prefers-reduced-motion:reduce){.guide-mask,.guide-sheet,.guide-mask--closing,.guide-mask--closing .guide-sheet,.guide-route{animation:none}.guide-launcher,.guide-close,.guide-suggestions button,.guide-action,.guide-input button{transition:none}.motion-press{transform:none}}
+.motion-press{transform:scale(.96);opacity:.8}.guide-reply{animation:guide-answer-in 150ms ease-out}
+@keyframes guide-answer-in{from{opacity:.8}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.guide-reply,.guide-mask,.guide-sheet,.guide-mask--closing,.guide-mask--closing .guide-sheet,.guide-route{animation:none}.guide-launcher,.guide-close,.guide-suggestions button,.guide-action,.guide-input button{transition:none}.motion-press{transform:none}}
 
 .guide-launcher{min-height:70rpx;height:70rpx;padding:0 17rpx;justify-content:center;border-radius:40rpx;right:20rpx}
 .guide-launcher--raised{bottom:calc(112rpx + env(safe-area-inset-bottom))}
@@ -22,3 +23,8 @@
 .guide-status,.guide-prior{padding:12rpx 0;color:#50685e;font-size:25rpx;white-space:pre-line}
 .guide-reply>text{white-space:pre-line}
 .guide-route>text{display:block}
+
+.guide-drag{width:100%;transition:transform 170ms cubic-bezier(.2,.7,.2,1)}.guide-grip{display:flex;align-items:center;justify-content:center;height:48rpx;margin:-12rpx 0 6rpx}.guide-grip .guide-handle{margin:0}.guide-content{flex:1 1 auto;min-height:0}.guide-foot,.guide-head,.guide-grip{flex-shrink:0}
+@media(prefers-reduced-motion:reduce){.guide-drag{transition:none}}
+
+.guide-content--welcome{height:282rpx;max-height:38vh}

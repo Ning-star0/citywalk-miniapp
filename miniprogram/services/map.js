@@ -43,7 +43,7 @@ function allPointsView() {
     unmappedCount: points.length - markers.length, orderHint: null, polyline: [], routePlanningImplemented: false } };
 }
 function pointDetail(pointId) {
-  const point = catalog.pointById[pointId];
+  const point = catalog.point(pointId);
   if (!point) return { ok: false, code: 'INVALID_POINT', message: '点位不存在或已下架' };
   return { ok: true, code: 'OK', data: { pointId: point.id, name: point.name, category: point.category, address: point.address,
     description: point.description, notice: point.notice, status: point.status,
@@ -58,7 +58,7 @@ function routesByMetro(station, {includeDrafts=false}={}) {
 }
 
 function openPoint(id) {
- const point = catalog.pointById[id];
+ const point = catalog.point(id);
  if (!mappable(point)) return Promise.resolve({ok:false,code:'INVALID_POINT',message:'点位或坐标尚未核对，暂不能打开导航'});
  if (typeof wx === 'undefined' || typeof wx.openLocation !== 'function') return Promise.resolve({ok:false,code:'NOT_SUPPORTED',message:'请在微信中打开地点与路线规划'});
  return new Promise(resolve=>{

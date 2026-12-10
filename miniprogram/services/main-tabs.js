@@ -19,9 +19,8 @@ function mainPage(initialTab) {
     onShow() {
       // The controller refreshes on activation. Refresh it again when returning
       // from a detail page, where favorites, check-ins or history may have changed.
-      invalidatePanels();
       const active = this.selectComponent('#main-' + tabs[this.data.current].id);
-      if (active) active.activate();
+      if (active && active.panelReady) active.activate(tabs[this.data.current].id !== 'mine');
     },
     selectTab(e) {
       this.showMainTab(e.detail?.id || e.currentTarget.dataset.id);
@@ -49,9 +48,13 @@ function tabPanel({ data, onLoad, onShow, onUnload, ...methods }, pendingKey) {
       attached() {
         if (onLoad) onLoad.call(this);
         this.panelReady = true;
-        this.activate();
+        if(this.properties && this.properties.active===false){
+          // Keep the native swiper mounted. Fill neighbouring panels after the first paint.
+          this.warmTimer=setTimeout(()=>{this.warmTimer=null;if(this.panelReady && !(pendingKey&&getApp().globalData[pendingKey]))this.activate(true);},100);
+        }else this.activate(true);
       },
       detached() {
+        this.panelReady=false;if(this.warmTimer){clearTimeout(this.warmTimer);this.warmTimer=null;}
         if (onUnload) onUnload.call(this);
       }
     },

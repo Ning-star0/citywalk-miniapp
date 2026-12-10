@@ -91,8 +91,7 @@ function countByArea(routes) {
 // Tab 列表：6个固定片区 + 全部（+ 存在未归档数据时才出现未归档）
 // 计数只跟关键词联动，不跟片区联动，否则选中一个片区后其他片区全变 0，像没数据。
 function areaTabs(routes, { keyword = '', withUnknown = true } = {}) {
-  const indexed = buildIndex(routes);
-  const matched = filterRoutes({ list: indexed, area: ALL, keyword });
+  const matched = keyword ? filterRoutes({ list: buildIndex(routes), area: ALL, keyword }) : routes || [];
   const dict = groupByArea(matched);
   const tabs = [{ key: ALL, label: '全部', id: 'tab-0', count: matched.length }];
   AREA_ORDER.forEach((area, index) => {

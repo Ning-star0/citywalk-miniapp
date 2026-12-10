@@ -45,7 +45,7 @@ function execute(plan,ctx={}) {
   if(intent==='outside')return simple('我能帮你查贵阳路线、沿途站点和本机旅行记录。你想从哪个片区出发？');
   if(intent==='help')return require('./guide').answer(ctx.query||'地图',{routeId:ctx.routeId});
   const needs=plan.personal || ['records','resume'].includes(intent) || (plan.scope && plan.scope!=='all');
-  if(needs&&!ctx.personal)return simple('这需要查看本机记录。打开下方「参考我的记录」后再问一次，或直接告诉我想去的地点。');
+  if(needs&&!ctx.personal)return {...simple('打开下方「参考我的记录」，即可查看本次结果。'),needsConsent:true};
   let p=null;
   if(ctx.personal && ['recommend','records','resume'].includes(intent)){
     try{p=profile(rows);}catch(_){return simple('本机记录暂时无法读取。可以关闭「参考我的记录」，继续按主题找路线。');}

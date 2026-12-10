@@ -10,14 +10,14 @@ function confirmRemoval(title, content) {
 }
 Page(withMotion({
  data:{route:null,tasks:[],progress:null,message:'',busy:false, operation:'', expandedId:'', feedbackId:'', posterVisible:false,posterPath:'',cover:'',progressPercent:0},
- onLoad(options){this.alive=true;this.id=options.id;this.refresh();
+ onLoad(options){this.alive=true;this.justLoaded=true;this.id=options.id;this.refresh();
   const target=this.data.tasks.find(task=>task.pointId===options.point);
   const first=target || this.data.tasks.find(task=>!task.completed) || this.data.tasks[0];
   this.setData({expandedId:first?.pointId || ''});
   this.scrollOnReady=target?.pointId;
   this.showShareOnReady=!target && options.section==='share';
  },
- onShow(){if(this.id){this.refresh();this.cleanup();}},
+ onShow(){if(this.id){if(!this.justLoaded)this.refresh();this.justLoaded=false;this.cleanup();}},
  onReady(){
   if(this.showShareOnReady) wx.pageScrollTo({selector:'#journey-card',duration:0});
   else if(this.scrollOnReady) wx.pageScrollTo({selector:'#stop-'+this.scrollOnReady,offsetTop:-12,duration:0});
@@ -29,12 +29,14 @@ Page(withMotion({
  onUnload(){this.alive=false;},
  refresh(){
   const route=repo.detail(this.id);
-  const result=route?checkins.progress(this.id):null;
-  const done=new Set(result&&result.ok?result.data.pointIds:[]);
-  let records=[];try{records=checkins.list();}catch(_){}
-  this.setData({route,cover:coverOf(route),progressPercent:result&&result.ok&&result.data.total?Math.round(result.data.completed/result.data.total*100):0,progress:result&&result.ok?result.data:null,
-   tasks:route?route.stops.map(s=>{const record=records.find(r=>r.routeId===route.id&&r.pointId===s.pointId);return {order:s.order,pointId:s.pointId,name:s.point.name,photoTags:s.point.photoTags||[],photoIds:record&&record.photoIds||[],completed:done.has(s.pointId)};}):[]});
-  if(result&&!result.ok)this.setData({message:result.message});
+  let records=[],error='';
+  try{records=checkins.list().filter(r=>r.routeId===this.id);}catch(e){error=e.message;}
+  const byPoint=new Map(records.map(r=>[r.pointId,r]));
+  const done=new Set(route?route.stops.filter(s=>byPoint.has(s.pointId)).map(s=>s.pointId):[]);
+  const progress=route&&!error?{completed:done.size,total:route.stops.length,pointIds:[...done]}:null;
+  this.setData({route:route?{id:route.id,name:route.name}:null,cover:coverOf(route),progressPercent:progress?.total?Math.round(progress.completed/progress.total*100):0,progress,...(error?{message:error}:{}),
+   tasks:route?route.stops.map(s=>{const record=byPoint.get(s.pointId);return {order:s.order,pointId:s.pointId,name:s.point.name,photoTags:s.point.photoTags||[],photoIds:record&&record.photoIds||[],completed:done.has(s.pointId)};}):[]});
+
  },
  async record(e){
   if(this.data.busy)return;
