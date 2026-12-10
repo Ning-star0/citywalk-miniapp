@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920" role="img" aria-label="贵阳城市微旅 9:16 打卡分享卡 无照片版">
+  <defs>
+    <linearGradient id="fallback" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b6350"/>
+      <stop offset="1" stop-color="#0d3a2e"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset=".55" stop-color="#071f18" stop-opacity="0"/>
+      <stop offset="1" stop-color="#071f18" stop-opacity=".72"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="#f5f5ef"/>
+  <rect width="1080" height="1120" fill="url(#fallback)"/>
+
+  <g fill="none" stroke="#cfe0c7" stroke-opacity=".16" stroke-width="2">
+    <path d="M-20 180 C 220 90, 360 280, 620 190 S 900 60, 1120 150"/>
+    <path d="M-20 290 C 240 200, 380 390, 640 300 S 920 170, 1120 260"/>
+    <path d="M-20 400 C 260 310, 400 500, 660 410 S 940 280, 1120 370"/>
+    <path d="M-20 510 C 280 420, 420 610, 680 520 S 960 390, 1120 480"/>
+    <path d="M-20 620 C 300 530, 440 720, 700 630 S 980 500, 1120 590"/>
+  </g>
+
+  <g transform="translate(64,64)">
+    <rect width="82" height="82" rx="22" fill="#f5f5ef" fill-opacity=".14" stroke="#ffffff" stroke-opacity=".45"/>
+    <path d="M20 52 C 30 30, 40 62, 50 40 S 64 30, 64 30" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="20" cy="52" r="6" fill="#fff"/><circle cx="64" cy="30" r="6" fill="#fff"/>
+  </g>
+  <text x="168" y="100" fill="#ffffff" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="34" font-weight="600" letter-spacing="3">贵阳 · 微旅</text>
+  <text x="168" y="138" fill="#ffffff" fill-opacity=".72" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="21" letter-spacing="4">GUIYANG CITYWALK</text>
+
+  <g transform="translate(816,72)">
+    <rect width="200" height="46" rx="23" fill="#f7f2e6" fill-opacity=".94"/>
+    <text x="100" y="31" text-anchor="middle" fill="#7e6c47" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="23">资料整理中</text>
+  </g>
+
+  <text x="72" y="420" fill="#ffffff" fill-opacity=".55" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="26" letter-spacing="8">NO PHOTO · BRAND EDITION</text>
+  <text x="72" y="560" fill="#ffffff" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="112" font-weight="650" letter-spacing="4">漫步贵阳</text>
+  <text x="76" y="620" fill="#ffffff" fill-opacity=".78" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="34" letter-spacing="2">把周末留给城市的街巷</text>
+  <rect y="720" width="1080" height="400" fill="url(#fade)"/>
+
+  <text x="72" y="830" fill="#ffffff" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="84" font-weight="650" letter-spacing="1">南明河古建夜市线</text>
+  <text x="72" y="892" fill="#ffffff" fill-opacity=".86" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="33">甲秀楼—青云市集 · 8 个沿途点位</text>
+  <g transform="translate(72,930)">
+    <rect width="330" height="66" rx="33" fill="#d9e8b8"/>
+    <text x="36" y="44" fill="#103f36" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="32" font-weight="650">已记录 1 / 8 站</text>
+  </g>
+  <text x="72" y="1082" fill="#ffffff" fill-opacity=".82" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="27">河滨公园 · 2026-12-08 · 本人记录到访</text>
+
+  <g font-family="PingFang SC, Microsoft YaHei, sans-serif">
+    <text x="72" y="1246" fill="#183e35" font-size="56" font-weight="650">1.9</text>
+    <text x="186" y="1246" fill="#183e35" font-size="26">公里 · 估算</text>
+    <line x1="360" y1="1180" x2="360" y2="1280" stroke="#dfe5d8" stroke-width="2"/>
+    <text x="416" y="1246" fill="#183e35" font-size="56" font-weight="650">5</text>
+    <text x="466" y="1246" fill="#183e35" font-size="26">小时 13 分 · 含停留</text>
+    <line x1="760" y1="1180" x2="760" y2="1280" stroke="#dfe5d8" stroke-width="2"/>
+    <text x="816" y="1246" fill="#183e35" font-size="56" font-weight="650">8</text>
+    <text x="856" y="1246" fill="#183e35" font-size="26">个点位</text>
+    <line x1="72" y1="1318" x2="1008" y2="1318" stroke="#e4e8df" stroke-width="2"/>
+    <text x="72" y="1372" fill="#78837b" font-size="24" letter-spacing="2">本次足迹</text>
+    <text x="72" y="1432" fill="#183e35" font-size="38" font-weight="600">河滨公园 · 停留约 30 分钟</text>
+    <text x="72" y="1478" fill="#78837b" font-size="25">还有 7 个点位待记录，点开小程序继续走</text>
+    <line x1="72" y1="1524" x2="1008" y2="1524" stroke="#e4e8df" stroke-width="2"/>
+  </g>
+
+  <g transform="translate(72,1592)">
+    <rect width="180" height="180" rx="20" fill="#ffffff" stroke="#c9d6cc" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="90" y="86" text-anchor="middle" fill="#8a9e92" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22">小程序码</text>
+    <text x="90" y="118" text-anchor="middle" fill="#8a9e92" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18">待 A 提供体验版</text>
+  </g>
+  <g font-family="PingFang SC, Microsoft YaHei, sans-serif">
+    <text x="286" y="1646" fill="#183e35" font-size="30" font-weight="600">扫码打开「贵阳城市微旅」</text>
+    <text x="286" y="1692" fill="#78837b" font-size="23">看完整路线、沿途照片与本人足迹</text>
+    <text x="286" y="1742" fill="#87652e" font-size="23">路线资料整理中，距离与耗时为估算</text>
+  </g>
+  <line x1="72" y1="1838" x2="1008" y2="1838" stroke="#dfe5d8" stroke-width="2"/>
+  <text x="72" y="1884" fill="#8a9e92" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="21" letter-spacing="4">GUIYANG · CITYWALK</text>
+  <text x="1008" y="1884" text-anchor="end" fill="#8a9e92" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="21">本人记录 · 非实时位置</text>
+</svg>
+

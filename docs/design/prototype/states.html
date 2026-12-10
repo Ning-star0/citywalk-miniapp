@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>贵阳城市微旅 · 状态板 v1（D）</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { background: #e8ede7; }
+  .states { width: 1304px; margin: 0 auto; padding: 24px 28px 30px; }
+  .states-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+  .states-head h1 { font-size: 19px; font-weight: 650; }
+  .states-head span { font-size: 12px; color: #63796c; }
+  .grid { display: grid; grid-template-columns: repeat(4, 300px); gap: 16px; }
+  .stile { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; box-shadow: var(--shadow); display: flex; flex-direction: column; min-height: 232px; }
+  .st-label { display: flex; align-items: baseline; gap: 6px; margin-bottom: 10px; }
+  .st-label b { font-size: 12.5px; font-weight: 650; }
+  .st-label .fno { margin-left: auto; }
+  .st-note { font-size: 9.5px; color: #7b8f83; line-height: 1.55; margin-top: auto; padding-top: 9px; }
+  .skeleton { background: #f3f6f2; border: 1px solid #e8eee8; border-radius: 10px; padding: 10px; }
+  .sk-line { height: 8px; border-radius: 4px; background: #e3ebe4; margin-bottom: 7px; }
+  .sk-line.w60 { width: 60%; } .sk-line.w85 { width: 85%; } .sk-line.w40 { width: 40%; }
+  .sk-cover { height: 52px; border-radius: 8px; background: #e9f0e9; margin-bottom: 8px; }
+  .empty-mini { border: 1px dashed #cad9ce; border-radius: 10px; background: #fbfdfa; padding: 16px 10px; text-align: center; color: #7b9084; font-size: 11px; }
+  .empty-mini b { display: block; color: #4d6559; font-size: 12px; margin-bottom: 4px; }
+  .mini-btn { display: inline-block; margin-top: 8px; background: var(--soft); color: var(--primary); font-size: 10px; font-weight: 600; padding: 5px 10px; border-radius: 6px; }
+  .err-mini { background: var(--danger-bg); border: 1px solid #ecc9bf; border-radius: 10px; padding: 11px; color: var(--danger); font-size: 10.5px; line-height: 1.55; }
+  .err-mini b { display: block; font-size: 12px; margin-bottom: 3px; }
+  .map-mini { height: 96px; border-radius: 9px; border: 1px solid #d8e6da; background: repeating-linear-gradient(45deg,#e9f0e8 0 8px,#e2ebe2 8px 16px); position: relative; display: flex; align-items: center; justify-content: center; color: #7b9084; font-size: 9.5px; text-align: center; padding: 8px; }
+  .toast-mini { background: #2f3a34; color: #fff; border-radius: 8px; font-size: 10.5px; padding: 9px 11px; line-height: 1.5; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+  .toast-mini.warn { background: #7a4d18; }
+  .tag-mini { display: inline-flex; gap: 4px; align-items: center; font-size: 9px; color: var(--draft); background: var(--draft-bg); border-radius: 4px; padding: 2px 5px; }
+  .perm { background: #fff7e8; border: 1px solid #edd9b4; border-radius: 10px; padding: 11px; font-size: 10.5px; color: #7c5a25; line-height: 1.55; }
+  .perm b { display: block; font-size: 12px; margin-bottom: 3px; color: #6a4a18; }
+  .perm .row { display: flex; gap: 6px; margin-top: 8px; }
+  .perm .b1 { flex: 1; text-align: center; background: #fff; border: 1px solid #e4cfa8; color: #7c5a25; border-radius: 6px; padding: 5px; font-size: 10px; }
+  .perm .b2 { flex: 1; text-align: center; background: #176c5a; color: #fff; border-radius: 6px; padding: 5px; font-size: 10px; }
+  .cover-mini { width: 130px; height: 74px; border-radius: 8px; background: repeating-linear-gradient(135deg,#e3ede5 0 7px,#dae8de 7px 14px); display: flex; align-items: center; justify-content: center; color: #6e8c7b; font-size: 9.5px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="states">
+  <div class="states-head">
+    <h1>状态板 · 加载 / 空 / 错误 / 草案 / 缺失能力</h1>
+    <span>D · v1 · 所有页面共用；实现由 E / C 完成</span>
+  </div>
+  <div class="grid">
+
+    <div class="stile">
+      <div class="st-label"><b>01 加载中</b><span class="fno">全局</span></div>
+      <div class="skeleton">
+        <div class="sk-cover"></div>
+        <div class="sk-line w60"></div>
+        <div class="sk-line w85"></div>
+        <div class="sk-line w40"></div>
+      </div>
+      <div class="st-note">首屏与列表用骨架屏，不用空白页；超过 1.5s 给“正在加载”文字，不用假数据占位。</div>
+    </div>
+
+    <div class="stile">
+      <div class="st-label"><b>02 空结果</b><span class="fno">F2.2–F2.7</span></div>
+      <div class="empty-mini"><b>没有匹配路线</b>请更换筛选条件<span class="mini-btn">重置筛选</span></div>
+      <div class="st-note">保留用户已选条件，提供一键重置；不显示空白页，也不推荐“猜你喜欢”假数据。</div>
+    </div>
+
+    <div class="stile">
+      <div class="st-label"><b>03 错误</b><span class="fno">全局</span></div>
+      <div class="err-mini"><b>网络异常</b>已保留本机数据，可继续浏览。<span class="mini-btn" style="background:#fff;color:#b4472f">重试</span></div>
+      <div class="st-note">Result.code 驱动文案；NETWORK_ERROR / STORAGE_ERROR 分开写，不能只弹“失败”。</div>
+    </div>
+
+    <div class="stile">
+      <div class="st-label"><b>04 草案</b><span class="fno">F2.1 F3.1</span></div>
+      <div class="rcard" style="margin:0;padding:8px">
+        <div class="cover" style="width:64px;height:64px"><span class="badge draft">草案</span>封面待补</div>
+        <div class="rc-body">
+          <div class="rc-title" style="font-size:11.5px">贵阳老城漫步</div>
+          <div class="rc-meta" style="font-size:9.5px">云岩 · 2.4 km · 约 85 分钟</div>
+          <div class="rc-tags"><span class="chip xs">文化</span><span class="chip xs ghost">难度待定</span></div>
+        </div>
+      </div>
+      <div class="st-note">草案角标 + 页面级提示同时在；草案不做“已核验”措辞，导航按钮禁用。</div>
+    </div>
+
+    <div class="stile">
+      <div class="st-label"><b>05 缺封面</b><span class="fno">F2.1</span></div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <div class="cover-mini">封面待补<br>（不用假图片）</div>
+        <div style="font-size:10px;color:#6e8478;line-height:1.6">用斜纹占位 + 明确文案；<br>有图时 3:2 裁切，<br>缺图不塌陷。</div>
+      </div>
+      <div class="st-note">缺图状态是设计交付的一部分；B 供图前保持占位，不接外链占位图。</div>
+    </div>
+
+    <div class="stile">
+      <div class="st-label"><b>06 缺坐标 / 地图空态</b><span class="fno">F4.1 F4.3</span></div>
+      <div class="map-mini">暂无已核验坐标<br>地图模块已预留，不编造位置</div>
+      <div class="st-note">列表照常展示文字点位；“导航”按钮禁用并说明原因，不用直线假充路线。</div>
+    </div>
+
+    <div class="stile">
+      <div class="st-label"><b>07 定位 / 相册拒绝</b><span class="fno">F1.4 F4.2 F5.2</span></div>
+      <div class="perm"><b>需要位置权限</b>用于展示附近路线；拒绝后仍可浏览全部路线。<div class="row"><span class="b1">先不开启</span><span class="b2">去设置</span></div></div>
+      <div class="st-note">权限只在用户点击后请求；拒绝不阻断主流程，文案说明影响范围。</div>
+    </div>
+
+    <div class="stile">
+      <div class="st-label"><b>08 未实现 / 保存失败</b><span class="fno">F5.3 F5.4</span></div>
+      <div class="toast-mini warn">打卡保存未实现（NOT_IMPLEMENTED）</div>
+      <div class="toast-mini" style="margin-top:8px">保存失败，记录仍在，请重试</div>
+      <div class="st-note">“未实现”和“失败”分开：前者不产生记录，后者保留记录并提供重试；都不显示成功。</div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
