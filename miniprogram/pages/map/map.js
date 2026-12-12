@@ -5,7 +5,6 @@ const {viewportPoints,overviewFrame}=require('../../services/map-viewport');
 const { noticeOf } = require('../../services/route-presentation');
 const maps = require('../../services/map'), repo = require('../../services/catalog'), config = require('../../config');
 Page(withMotion({
-  openGuide(){this.selectComponent('#city-guide')?.open();},
   data: { previewStop:null, legIndex: 0, leg: null, tripFinished: false, mapIncludePoints: [], view: null, stops: [], selected: null, message: '', routes: [], routeIndex: 0, start: null, end: null, scale: 14, navBusy: false, guideOpen: false, mapFailed: false, orderLine: [], metros: [], station: '', metroRoutes: null, includeDrafts: config.includeDrafts },
   onLoad(options = {}) {
     this.cameraSequence = 0;
@@ -13,14 +12,14 @@ Page(withMotion({
     const direct = options.id && repo.detail(options.id);
     if (direct && !routes.some(r => r.id === direct.id)) routes.push({ id: direct.id, name: direct.name });
     const metros = repo.facets({ includeDrafts: config.includeDrafts }).metros.filter(m => m !== '全部');
-    this.setData({ routes, metros });
-    this.loadRoute(options.id || '', options.point);
+    this.loadRoute(options.id || '', options.point, {routes, metros});
   },
-  loadRoute(id, pointId) {
+  loadRoute(id, pointId, patch = {}) {
+    const routes = patch.routes || this.data.routes;
     this.cameraSequence++;
     this.navigationAttempt = null;this.overviewCamera=null;
     const result = id ? maps.routeView(id) : maps.allPointsView();
-    if (!result.ok) { this.setData({ legIndex: 0, leg: null, tripFinished: false, mapIncludePoints: [], view: null, stops: [], selected: null, start: null, end: null, navBusy: false, mapFailed: false, orderLine: [], message: result.message }); return; }
+    if (!result.ok) { this.setData({ ...patch, previewStop:null, focused:false, legIndex: 0, leg: null, tripFinished: false, mapIncludePoints: [], view: null, stops: [], selected: null, start: null, end: null, navBusy: false, mapFailed: false, orderLine: [], message: result.message }); return; }
     const route = id ? repo.detail(id) : null, stops = route ? route.stops : [];
     const endpoint = stop => stop ? { name: stop.point.name, mapped: result.data.markers.some(m => m.pointId === stop.pointId) } : null;
     const orderLine = []; // 用户已确认真实底图+微信地图规划，页面不绘制顺序示意线。
@@ -28,8 +27,8 @@ Page(withMotion({
     const frame = overviewFrame(bounds, result.data.center, wx.getWindowInfo?.());
     this.overviewCamera = {...frame, points, bounds};
     const index = walkPosition.restore(id, stops);
-    const next = { previewStop:null, focused:false,legIndex: index, leg: maps.walkingLeg(stops, index), tripFinished: !!stops.length && index === stops.length, mapIncludePoints: bounds, view: {...result.data, center:frame.center}, stops, selected: null, message: '', scale: frame.scale, navBusy: false, guideOpen: false, mapFailed: false, orderLine,
-      routeIndex: Math.max(0, this.data.routes.findIndex(r => r.id === id)), start: endpoint(stops[0]), end: endpoint(stops[stops.length - 1]) };
+    const next = { ...patch, previewStop:null, focused:false,legIndex: index, leg: maps.walkingLeg(stops, index), tripFinished: !!stops.length && index === stops.length, mapIncludePoints: bounds, view: {...result.data, center:frame.center}, stops, selected: null, message: '', scale: frame.scale, navBusy: false, guideOpen: false, mapFailed: false, orderLine,
+      routeIndex: Math.max(0, routes.findIndex(r => r.id === id)), start: endpoint(stops[0]), end: endpoint(stops[stops.length - 1]) };
     // Open deep links directly at the requested stop, without a full-route zoom first.
     if (pointId && stops.some(stop => stop.pointId === pointId)) {
       Object.assign(next, this.selectionPatch(pointId, next.view, true));
@@ -52,7 +51,7 @@ Page(withMotion({
     const index = Number(e.detail.value);
     if (!Number.isInteger(index) || index < 0 || index >= this.data.routes.length) return;
     if(index===this.data.routeIndex&&!this.data.mapFailed)return;
-    this.setData({station:'',metroRoutes:null});this.loadRoute(this.data.routes[index].id);
+    this.loadRoute(this.data.routes[index].id, null, {station:'',metroRoutes:null});
   },
   onMarkerTap(e) {
     if (this.data.guideOpen) return;
@@ -80,7 +79,8 @@ Page(withMotion({
       wx.createMapContext('route-map', this).includePoints({points, padding:[0,0,0,0]});
     });
   },
-  onUnload() { this.cameraSequence++; },
+  onHide() { this.cameraSequence++; },
+  onUnload() { this.cameraSequence++; this.navigationAttempt = null; },
   cameraPatch(point, initialView) {
     const home = this.overviewCamera;
     if (!home) return {};
@@ -96,8 +96,12 @@ Page(withMotion({
     if (view?.routeId && point) pushOnce(this, wx, '/pages/checkins/checkins?id=' + view.routeId + '&point=' + point);
   },
   select(pointId, afterRender) {
-    this.cameraSequence++;
-    this.setData(this.selectionPatch(pointId, this.data.view), afterRender);
+    const request = ++this.cameraSequence;
+    this.setData(this.selectionPatch(pointId, this.data.view), () => {
+      if (request === this.cameraSequence && !this.data.guideOpen && this.data.selected?.pointId === pointId) {
+        afterRender?.();
+      }
+    });
   },
   selectionPatch(pointId, view, initial = false) {
     const result = maps.pointDetail(pointId);
@@ -142,13 +146,11 @@ Page(withMotion({
     const attempt = {};
     this.navigationAttempt = attempt;
     this.setData({navBusy: true, message: ''});
-    try {
-      const result = await maps.openPoint(pointId);
-      if (this.navigationAttempt === attempt) this.setData({message: result.message});
-    } catch (_) {
-      if (this.navigationAttempt === attempt) this.setData({message: '地图未能打开，请稍后重试'});
-    } finally {
-      if (this.navigationAttempt === attempt) this.setData({navBusy: false});
-    }
+    let message;
+    try { message = (await maps.openPoint(pointId)).message; }
+    catch (_) { message = '地图未能打开，请稍后重试'; }
+    if (this.navigationAttempt !== attempt) return;
+    this.navigationAttempt = null;
+    this.setData({message, navBusy:false});
   }
 }));

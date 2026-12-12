@@ -1,6 +1,6 @@
 <wxs module="drag" src="./drag.wxs"/>
 <button wx:if="{{!embedded}}" hover-class="motion-press" hover-stay-time="80" class="guide-launcher {{raised?'guide-launcher--raised':''}}" bindtap="open" aria-label="打开微旅精灵"><image src="/assets/icons/ink-spirit.svg"/></button>
-<view class="guide-mask {{visible && !closing?'guide-mask--active':''}}" aria-hidden="{{!visible || closing}}" catchtap="close" catchtouchmove="stop">
+<view class="guide-mask {{visible && !closing?'guide-mask--active':''}} {{closing?'guide-mask--closing':''}}" aria-hidden="{{!visible || closing}}" catchtap="close" catchtouchmove="stop">
  <view class="guide-tray">
  <view class="guide-drag" wx:if="{{visible}}"><view class="guide-sheet" catchtap="stop" role="dialog" aria-label="微旅精灵">
  <view class="guide-grip" catchtouchstart="{{drag.start}}" catchtouchmove="{{drag.move}}" catchtouchend="{{drag.end}}" catchtouchcancel="{{drag.cancel}}"><view class="guide-handle"></view></view><view class="guide-head"><view class="guide-avatar"><image src="/assets/icons/ink-spirit.svg"/></view><view class="guide-heading"><view>微旅精灵</view></view><button hover-class="motion-press" hover-stay-time="80" class="guide-close" bindtap="close" aria-label="关闭助手">✕</button></view>

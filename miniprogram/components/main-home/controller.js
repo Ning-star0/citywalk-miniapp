@@ -1,6 +1,5 @@
 const {pushOnce}=require('../../services/navigation');
-// E统筹业务、组件与公共服务；D只交设计；C只负责地图。
-// 首页 = 片区 Tab 入口 + 推荐分块流（离我最近 / 老城必逛 / 夜景美食）。
+const {focusInspiration, revealActiveTab} = require('../../services/scroll-anchor');
 const repo = require('../../services/catalog'), config = require('../../config'), discover = require('../../services/discover');
 const { ALL, AREA_ORDER, matchArea } = require('../../contracts/areas');
 const { THEMES } = require('../../contracts/constants');
@@ -15,68 +14,86 @@ module.exports = (wx, getApp) => ({
   data: {
     city: '', version: '', routeCount: 0, pointCount: 0,
     keyword: '', area: ALL, areas: [], activeTabId: 'tab-0',
-    mode: 'browse', sections: [], results: [], areaEntries: [], themes: [], weekend: [], favoriteMessage: '',
+    mode: 'browse', sections: [], areaCards: [], areaEmpty:false, results: [], areaEntries: [], themes: [], weekend: [], favoriteMessage: '',
     jumpTarget: '', locating: false, hasData: true, locationMessage: '点击定位查看附近片区'
   },
   onLoad() {
     this.nearest = null;
   },
   onShow() {
-    this.refresh();
+    this.refresh(undefined, {}, true);
   },
-  onUnload() { this.unloaded = true; cancel(this.timer); cancel(this.jumpTimer); },
-  refresh(afterRender, changes = {}) {
-    const state = {...this.data, ...changes};
-    const generation=repo.generation();
-    let extra={};
-    if(this.directoryGeneration!==generation){
-      const meta=repo.metadata();
-      const rows=repo.list({includeDrafts:config.includeDrafts});
-      this.directoryGeneration=generation;
-      this.index=discover.buildIndex(rows);
-      this.areaTabs=discover.areaTabs(rows);
-      this.weekendRows=rows.filter(r=>r.status==='verified').sort((a,b)=>a.totalMinutes-b.totalMinutes||a.id.localeCompare(b.id)).slice(0,2);
-      extra={city:meta.city,version:meta.datasetVersion,routeCount:meta.routeCount,pointCount:meta.pointCount,hasData:rows.length>0,
-        areaEntries:this.areaTabs.filter(t=>AREA_ORDER.includes(t.key)).map((t,i)=>({...t,photo:areaPhoto(t.key)?.path||'',shortLabel:['老城烟火','南明河畔','黔灵山林','花果园','观山湖畔','花溪漫游'][i]})),
-        themes:THEMES.map(value=>({value,icon:themeIcon(value)}))};
+  interruptJump() {
+    this.jumpTicket = (this.jumpTicket || 0) + 1;
+    cancel(this.jumpTimer);
+    this.jumpTimer = null;
+  },
+  onDeactivate() { this.interruptJump(); },
+  onUnload() {
+    this.unloaded = true;
+    this.interruptJump();
+    cancel(this.timer);
+  },
+  // All six areas reuse one small set of local cards, keyed by route ID.
+  // Filtering them must not evict the recommendations or read storage.
+  directory(generation) {
+    const rows = repo.list({includeDrafts:config.includeDrafts});
+    const areas = discover.areaTabs(rows);
+    this.directoryGeneration = generation;
+    this.index = discover.buildIndex(rows);
+    this.areaTabs = areas;
+    this.weekendRows = rows.filter(r => r.status === 'verified')
+      .sort((a,b) => a.totalMinutes-b.totalMinutes || a.id.localeCompare(b.id)).slice(0,2);
+    this.areaRows = rows.map(row => {
+      const membership = {};
+      for (const tab of areas) {
+        if (tab.key !== ALL && matchArea(row.profile?.area,tab.key)) membership[tab.id] = true;
+      }
+      return membership;
+    });
+    const labels = ['老城烟火','南明河畔','黔灵山林','花果园','观山湖畔','花溪漫游'];
+    const meta = repo.metadata();
+    return {
+      city:meta.city, version:meta.datasetVersion, routeCount:meta.routeCount,
+      pointCount:meta.pointCount, hasData:rows.length>0,
+      areaEntries:areas.filter(t=>AREA_ORDER.includes(t.key)).map((t,i)=>({
+        ...t, photo:areaPhoto(t.key)?.path || '', shortLabel:labels[i]
+      })),
+      themes:THEMES.map(value=>({value,icon:themeIcon(value)}))
+    };
+  },
+  refresh(afterRender, changes = {}, readSaved = false) {
+    const generation = repo.generation();
+    const rebuild = generation !== this.directoryGeneration;
+    const patch = {...changes, ...(rebuild ? this.directory(generation) : {})};
+    if (readSaved || rebuild) {
+      let saved = [], favoriteMessage = '';
+      try { saved = favorites.list({strict:true}); } catch (error) { favoriteMessage = error.message; }
+      patch.favoriteMessage = favoriteMessage;
+      this.saved = saved;
+      patch.weekend = cards(this.weekendRows,saved);
+      patch.areaCards = cards(this.index,saved).map((row,i)=>({...row, within:this.areaRows[i]}));
     }
-    let saved=[],favoriteMessage='';
-    try{saved=favorites.list({strict:true});}catch(e){favoriteMessage=e.message;}
-    const base={...changes,...extra,favoriteMessage};
-    if(this.weekendRows.length || this.data.weekend.length)base.weekend=cards(this.weekendRows,saved);
-    const keyword = String(state.keyword || '').trim();
-    if (keyword) cancel(this.jumpTimer);
-    if (!keyword && this.data.mode === 'search') {
-      // Cover and directory unfold for 245ms. Only taps during that window need to wait.
-      this.directoryReadyAt = Date.now() + 270;
+    if (rebuild || readSaved || this.sectionLocation !== this.nearest) {
+      this.sectionLocation = this.nearest;
+      patch.sections = discover.buildSections(this.index,{nearest:this.nearest})
+        .map(section=>({...section,list:cards(section.list,this.saved)}));
     }
-    let area = state.area || ALL;
-    const indexed = this.index;
-    // 点位名、商圈和同义词统一由目录服务检索，Tab计数也复用同一结果。
-    const matched = keyword ? repo.list({ includeDrafts:config.includeDrafts,keyword }) : null;
-    const areas = keyword ? discover.areaTabs(matched) : this.areaTabs;
-    const current = areas.find(tab => tab.key === area) || areas[0];
-    area = current.key;
-
-    if (keyword) {
-      this.setData({
-        ...base,mode: 'search',
-        area,
-        areas,
-        activeTabId: current.id,
-        results: cards(matched.filter(r=>matchArea(r.profile?.area,area)), saved),
-        sections: []
-      }, afterRender);
-      return;
-    }
-    // 选中具体片区时，直接给该片区全量路线，不再叠加三个推荐块（否则同一张卡出现两次）
-    const areaRows=area===ALL?[]:discover.filterRoutes({list:indexed,area});
-    const sections = area === ALL
-      ? discover.buildSections(indexed, { nearest: this.nearest })
-      : (areaRows.length
-        ? [{ key: 'area', title: area, sub: '该片区全部路线', list: areaRows }]
-        : []);
-    this.setData({ ...base,mode: 'browse', area, areas, activeTabId: current.id, sections: sections.map(section => ({ ...section, list: cards(section.list, saved) })), results: [] }, afterRender);
+    const keyword = String(changes.keyword ?? this.data.keyword).trim();
+    if (keyword) this.interruptJump();
+    if (!keyword && this.data.mode === 'search') this.directoryReadyAt = Date.now()+270;
+    const matches = keyword ? repo.list({includeDrafts:config.includeDrafts,keyword}) : null;
+    const areas = matches ? discover.areaTabs(matches) : this.areaTabs;
+    const value = changes.area ?? this.data.area;
+    const tab = areas.find(item=>item.key === value) || areas[0];
+    if (rebuild || keyword || this.data.mode === 'search') patch.areas = areas;
+    if (matches) {
+      patch.results = cards(matches.filter(r=>matchArea(r.profile?.area,tab.key)),this.saved);
+    } else if (this.data.results.length) patch.results = [];
+    this.setData({
+      ...patch, mode:keyword ? 'search' : 'browse',
+      area:tab.key, activeTabId:tab.id, areaEmpty:!tab.count
+    },afterRender);
   },
   locate() {
     if (this.data.locating) return;
@@ -101,6 +118,7 @@ module.exports = (wx, getApp) => ({
     });
   },
   search(e) {
+    this.interruptJump();
     const keyword = e.detail.value;
     cancel(this.timer);
     // Move the header and show the first results in the same render.
@@ -123,23 +141,23 @@ module.exports = (wx, getApp) => ({
     const area = e.currentTarget.dataset.value;
     if (!area || area === this.data.area) return;
     cancel(this.timer);
-    this.refresh(undefined, {area, jumpTarget:''});
+    this.interruptJump();
+    this.refresh(() => revealActiveTab(this,wx), {area, jumpTarget:''});
   },
   exploreArea(e) {
     const area = e.currentTarget.dataset.value;
     if (!this.data.areaEntries.some(entry => entry.key === area)) return;
     cancel(this.timer);
-    cancel(this.jumpTimer);
-    this.refresh(() => {
-      const scroll = () => {
-        if (!this.unloaded && this.data.area === area && this.data.mode === 'browse') {
-          this.setData({jumpTarget:'route-inspiration'});
-        }
-      };
-      const remaining = (this.directoryReadyAt || 0) - Date.now();
-      if (remaining > 0) this.jumpTimer = delay(scroll, remaining);
-      else scroll();
-    }, {area, keyword:'', jumpTarget:''});
+    this.interruptJump();
+    const ticket = this.jumpTicket;
+    const scroll = () => {
+      if (this.jumpTicket !== ticket || this.unloaded) return;
+      const wait = (this.directoryReadyAt || 0) - Date.now();
+      if (wait > 0) this.jumpTimer = delay(() => focusInspiration(this,ticket,wx),wait);
+      else focusInspiration(this,ticket,wx);
+    };
+    if (this.data.area === area && !this.data.keyword && !this.data.jumpTarget) scroll();
+    else this.refresh(scroll,{area,keyword:'',jumpTarget:''});
   },
   // 兼容旧入口：商圈标签跳转到路线库
   district(e) {
@@ -150,6 +168,8 @@ module.exports = (wx, getApp) => ({
   favorite(e) {
     try {
       const saved = favorites.toggle(e.detail.id);
+      this.saved = this.saved.filter(id => id !== e.detail.id);
+      if (saved) this.saved.push(e.detail.id);
       markFavorite(this,e.detail.id,saved);
       wx.showToast({title: saved ? '已收藏路线' : '已取消收藏', icon: 'none'});
     }

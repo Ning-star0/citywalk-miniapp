@@ -1,12 +1,23 @@
-<view class="main-tabs">
-  <swiper class="main-tabs__viewport" duration="{{duration}}" current="{{current}}" easing-function="easeInOutCubic" circular="{{false}}" bindchange="onSwiperChange" bindtransition="{{indicator.track}}" bindanimationfinish="{{indicator.finish}}">
-    <swiper-item class="main-tabs__first" aria-hidden="{{current !== 0}}"><main-home id="main-home" active="{{current === 0}}" bind:tabselect="selectTab"/></swiper-item>
-    <swiper-item aria-hidden="{{current !== 1}}"><main-routes id="main-routes" active="{{current === 1}}"/></swiper-item>
-    <swiper-item aria-hidden="{{current !== 2}}"><main-mine id="main-mine" active="{{current === 2}}" bind:tabselect="selectTab"/></swiper-item>
-  </swiper>
+<view class="main-tabs {{across?'main-tabs--across':''}}">
+  <view class="main-tabs__viewport" data-current="{{current}}" data-serial="{{serial}}"
+    prop="{{[serial, current]}}" change:prop="{{indicator.sync}}"
+    bindtouchstart="{{indicator.start}}" bindtouchmove="{{indicator.move}}"
+    bindtouchend="{{indicator.end}}" bindtouchcancel="{{indicator.cancel}}">
+    <view class="main-tabs__track" style="transform:translate3d({{-current * 100}}%,0,0)">
+      <view class="main-tabs__panel main-tabs__first" aria-hidden="{{current !== 0}}">
+        <main-home id="main-home" active="{{current === 0}}" bind:tabselect="selectTab"/>
+      </view>
+      <view class="main-tabs__panel" aria-hidden="{{current !== 1}}">
+        <main-routes id="main-routes" active="{{current === 1}}"/>
+      </view>
+      <view class="main-tabs__panel" aria-hidden="{{current !== 2}}">
+        <main-mine id="main-mine" active="{{current === 2}}" bind:tabselect="selectTab"/>
+      </view>
+    </view>
+  </view>
   <view class="main-tabs__bar">
    <view class="main-tabs__rail" role="tablist" aria-label="主导航">
-    <view class="main-tabs__indicator" style="transform:translateX({{initialIndex * 100}}%)"><view/></view>
+    <view class="main-tabs__indicator" style="transform:translate3d({{current * 100}}%,0,0)"><view/></view>
     <button class="main-tabs__tab {{index === current ? 'main-tabs__tab--active' : ''}}" wx:for="{{tabs}}" wx:key="id"
       data-id="{{item.id}}" bindtap="selectTab" role="tab" aria-selected="{{index === current}}" hover-class="none">
       <view class="main-tabs__icon"><image src="/assets/icons/{{item.icon}}.png"/><image class="main-tabs__on" src="/assets/icons/{{item.icon}}-active.png"/></view>

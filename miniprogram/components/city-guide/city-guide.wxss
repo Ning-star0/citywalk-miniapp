@@ -5,6 +5,7 @@
 /* A persistent outer tray allows the transition to reverse from any position.
    The grip moves only the inner sheet. */
 .guide-mask{visibility:hidden;pointer-events:none;background:rgba(15,36,27,0);transition:background-color 200ms ease,visibility 0s 200ms}
+.guide-mask--closing{pointer-events:auto}
 .guide-mask--active{visibility:visible;pointer-events:auto;background:rgba(15,36,27,.45);transition:background-color 220ms ease,visibility 0s}
 .guide-tray{width:100%;transform:translateY(100%);transition:transform 200ms cubic-bezier(.4,0,.75,.52)}
 .guide-mask--active .guide-tray{transform:translateY(0);transition:transform 270ms cubic-bezier(.2,.75,.23,1)}

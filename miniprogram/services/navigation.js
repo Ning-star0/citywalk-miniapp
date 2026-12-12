@@ -1,8 +1,20 @@
-// Share one pending page transition per component. Native completion releases it on success or failure.
-function pushOnce(owner,wx,url) {
- if(owner.pendingNavigation)return;
- const request={url,complete(){if(owner.pendingNavigation===request)owner.pendingNavigation=null;}};
- owner.pendingNavigation=request;
- try{wx.navigateTo(request);}catch(e){request.complete();throw e;}
+// A native completion may arrive after a new page has been shown or after a
+// failed request was retried. Only the request that owns the lock may clear it.
+function pushOnce(owner, wx, url) {
+  if (owner.pendingNavigation || owner.pageHidden || owner.pageDisposed) return;
+  const release = () => {
+    if (owner.pendingNavigation === request) owner.pendingNavigation = null;
+  };
+  const request = {url, fail:release, complete:release};
+  owner.pendingNavigation = request;
+  try { wx.navigateTo(request); }
+  catch (error) { release(); throw error; }
 }
-module.exports={pushOnce};
+
+function shareRoute(route) {
+  return route
+    ? {title:route.name, path:'/pages/detail/detail?id=' + encodeURIComponent(route.id)}
+    : {title:'贵阳城市微旅', path:'/pages/home/home'};
+}
+
+module.exports = {pushOnce, shareRoute};

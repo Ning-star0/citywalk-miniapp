@@ -11,35 +11,38 @@ const tabs = [
   { id: 'mine', label: '我的', icon: 'user' }
 ];
 
+// Taps and completed drags use one navigation command. Animation frames stay in
+// the view layer. A late gesture cannot override a newer tap or deep link.
 function mainPage(initialTab) {
   const initialIndex = Math.max(0, tabs.findIndex(tab => tab.id === initialTab));
   return {
-    data: { tabs, current: initialIndex, initialIndex, duration: 285 },
-    onSwiperChange({detail}) {
-      // Programmatic changes were already applied on tap. Ignore their echoes.
-      const index = detail.current;
-      if (detail.source === 'touch' && tabs[index] && index !== this.data.current) this.setData({current:index, duration:285});
-    },
+    data: { tabs, current:initialIndex, serial:0, across:false },
     onShow() {
-      // The controller refreshes on activation. Refresh it again when returning
-      // from a detail page, where favorites, check-ins or history may have changed.
-      const active = this.selectComponent('#main-' + tabs[this.data.current].id);
-      if (active && active.panelReady) active.activate(true);
+      this.prepareTab(this.data.current);
+    },
+    onHide() {
+      this.selectComponent('#main-' + tabs[this.data.current].id)?.onDeactivate?.();
+    },
+    prepareTab(index) {
+      const target = this.selectComponent('#main-' + tabs[index].id);
+      if (target && target.panelReady) target.activate(true);
     },
     openGuide() { this.selectComponent('#city-guide')?.open(); },
     selectTab(e) {
       this.showMainTab(e.detail?.id || e.currentTarget.dataset.id);
     },
+    commitSwipe({from, to, serial}) {
+      if (serial !== this.data.serial || from !== this.data.current) return;
+      if (!Number.isInteger(to) || !tabs[to] || to === from) return;
+      if (Math.abs(to-from) > 1 && !this.data.across) return;
+      this.showMainTab(tabs[to].id);
+    },
     showMainTab(id) {
       const current = tabs.findIndex(tab => tab.id === id);
       if (current < 0) return;
-      // Resolve a new filter or a changed journal before the destination slides in.
-      const target = this.selectComponent && this.selectComponent('#main-' + id);
-      if (target && target.panelReady) target.activate(true);
-      if (current !== this.data.current) {
-        const duration = Math.abs(current - this.data.current) === 2 ? 385 : 285;
-        this.setData({duration, current});
-      }
+      this.prepareTab(current);
+      const across = Math.abs(current - this.data.current) === 2;
+      this.setData({current, across, serial:this.data.serial + 1});
     }
   };
 }
@@ -51,7 +54,9 @@ function tabPanel({ data, onLoad, onShow, onUnload, ...methods }, pendingKey) {
     data,
     observers: {
       active(active) {
-        if (active && this.panelReady) this.activate(true);
+        if (!this.panelReady) return;
+        if (active) this.activate(true);
+        else this.onDeactivate?.();
       }
     },
     lifetimes: {
@@ -72,6 +77,8 @@ function tabPanel({ data, onLoad, onShow, onUnload, ...methods }, pendingKey) {
     },
     methods: {
       ...methods,
+      // Nested horizontal scroll views own their initial touch.
+      keepHorizontal() {},
       activate(reuse = false) {
         const pending = pendingKey && getApp().globalData[pendingKey];
         const version = pendingKey === 'pendingMineTab' ? journalRevision : revision;

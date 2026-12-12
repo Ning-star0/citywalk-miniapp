@@ -19,7 +19,7 @@ const cards=(routes,ids=[])=>routes.map(r=>card(r,ids.includes(r.id)));
 function markFavorite(panel,id,saved) {
  const patch={};
  const scan=(list,key)=>(list||[]).forEach((r,i)=>{if(r.id===id&&r.saved!==saved)patch[key+'['+i+'].saved']=saved;});
- scan(panel.data.results,'results');scan(panel.data.weekend,'weekend');
+ scan(panel.data.results,'results');scan(panel.data.areaCards,'areaCards');scan(panel.data.weekend,'weekend');
  (panel.data.sections||[]).forEach((s,i)=>scan(s.list,'sections['+i+'].list'));
  if(panel.data.favoriteMessage)patch.favoriteMessage='';
  if(Object.keys(patch).length)panel.setData(patch);

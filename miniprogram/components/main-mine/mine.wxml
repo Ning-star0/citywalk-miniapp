@@ -1,4 +1,4 @@
-<scroll-view class="main-tab-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+<scroll-view class="main-tab-scroll" scroll-y enhanced bounces="{{false}}" show-scrollbar="{{false}}">
 <view class="page mine-page">
  <view class="profile-row">
   <image class="journal-photo" src="/assets/photos/huaxi-wetland.jpg" mode="aspectFill" aria-label="花溪湿地步道"/>

@@ -1,3 +1,4 @@
+const {revealActiveTab} = require('../../services/scroll-anchor');
 const {pushOnce}=require('../../services/navigation');
 // E统筹业务、组件与公共服务；D只交设计；C只负责地图。
 // 片区 Tab 与关键词是两个独立条件：先按片区剪枝，再在所选片区内做二次搜索。
@@ -35,7 +36,7 @@ module.exports = (wx, getApp) => ({
     }
     this.refresh();
   },
-  onUnload() { cancel(this.timer); },
+  onUnload() { this.unloaded = true; cancel(this.timer); },
   refresh(changes = {}) {
     const state = {...this.data, ...changes};
     const includeDrafts = state.includeDrafts;
@@ -68,6 +69,7 @@ module.exports = (wx, getApp) => ({
       maxMinutes: state.maxMinutes,
       sortBy: state.sortBy
     }), saved);
+    const reveal = current.id !== this.data.activeTabId;
     this.setData({
       ...changes, activeFilters, favoriteMessage, ready:true,
       // Retain the last chips inside the clipped row until it has folded.
@@ -77,7 +79,7 @@ module.exports = (wx, getApp) => ({
       area: current.key,
       activeTabId: current.id,
       results, allDraft: results.length > 0 && results.every(row => row.status === 'draft')
-    });
+    }, reveal ? () => revealActiveTab(this,wx) : undefined);
   },
   search(e) {
     this.setData({ keyword: e.detail.value });

@@ -1,4 +1,4 @@
-<scroll-view class="main-tab-scroll" scroll-y enhanced show-scrollbar="{{false}}" scroll-with-animation scroll-into-view="{{jumpTarget}}">
+<scroll-view class="main-tab-scroll" scroll-y enhanced bounces="{{false}}" show-scrollbar="{{false}}" bindtouchstart="interruptJump" scroll-with-animation scroll-into-view="{{jumpTarget}}">
 <view class="home {{mode==='search'?'home--search':''}}">
 
  <view class="cover-slot" aria-hidden="{{mode==='search'}}">
@@ -21,16 +21,38 @@
   <view class="section__head"><view class="section__title">探索片区</view><button class="text-button locate" bindtap="locate" loading="{{locating}}" disabled="{{locating}}"><image src="/assets/icons/compass-active.png"/>附近</button></view>
   <view class="muted location-note" wx:if="{{locationMessage !== '点击定位查看附近片区'}}">{{locationMessage}}</view><view class="area-grid"><button hover-class="motion-press" hover-stay-time="80" wx:for="{{areaEntries}}" wx:key="key" class="area-entry" data-value="{{item.key}}" bindtap="exploreArea"><image wx:if="{{item.photo}}" src="{{item.photo}}" mode="aspectFill"/><view class="area-entry__shade"></view><view class="area-entry__body"><text class="area-entry__name">{{item.shortLabel}}</text></view></button></view>
   </view></view>
-  <view class="{{mode==='browse' && area!=='全部'?'inspiration-focus':''}}">
+  <view class="inspiration-focus">
   <view id="route-inspiration" class="section__head"><view><view class="section__title">{{mode==='search'?'搜索结果':'路线灵感'}}</view></view><text class="text-button" bindtap="routes">{{keyword || area!=='全部'?'在路线库查看':'全部路线'}} →</text></view>
-  <scroll-view class="areatabs" scroll-x enhanced show-scrollbar="{{false}}" scroll-with-animation scroll-into-view="{{activeTabId}}" enable-flex><view class="areatabs__track"><view wx:for="{{areas}}" wx:key="key" id="{{item.id}}" class="areatab {{area===item.key?'areatab--on':''}}" data-value="{{item.key}}" bindtap="areaSelect"><text class="areatab__label">{{item.label}}</text></view></view></scroll-view>
+  <scroll-view class="areatabs" scroll-x catchtouchstart="keepHorizontal" enhanced show-scrollbar="{{false}}"  enable-flex><view class="areatabs__track"><view wx:for="{{areas}}" wx:key="key" id="{{item.id}}" class="areatab {{area===item.key?'areatab--on':''}}" data-value="{{item.key}}" bindtap="areaSelect"><text class="areatab__label">{{item.label}}</text></view></view></scroll-view>
   <view class="favorite-message" wx:if="{{favoriteMessage}}" aria-live="polite">{{favoriteMessage}}</view>
-  <block wx:if="{{mode==='search'}}"><route-card wx:for="{{results}}" wx:key="id" route="{{item}}" saved="{{item.saved}}" bind:open="open" bind:favorite="favorite"/><view class="empty" wx:if="{{!results.length}}"><view class="empty-title">没有找到相关路线</view><button class="text-button" bindtap="clearKeyword">清除搜索</button></view></block>
-  <block wx:else>
-   <block wx:if="{{weekend.length && area==='全部'}}"><view class="section__head"><text class="section__title">周末精选</text></view><route-card wx:for="{{weekend}}" wx:key="id" route="{{item}}" saved="{{item.saved}}" bind:open="open" bind:favorite="favorite"/></block>
-   <view class="section" wx:for="{{sections}}" wx:for-item="sec" wx:key="key"><view wx:if="{{area==='全部' && sections.length>1}}" class="row section-label"><text>{{sec.title}}</text></view><block wx:if="{{area!=='全部'}}"><route-card wx:for="{{sec.list}}" wx:key="id" route="{{item}}" saved="{{item.saved}}" bind:open="open" bind:favorite="favorite"/></block><scroll-view wx:else class="hscroll" scroll-x enhanced show-scrollbar="{{false}}"><view class="hscroll__track"><route-card class="gridcard" variant="grid" wx:for="{{sec.list}}" wx:key="id" route="{{item}}" saved="{{item.saved}}" bind:open="open" bind:favorite="favorite"/></view></scroll-view></view>
-   <view class="empty" wx:if="{{!sections.length}}">{{hasData?'这个片区的路线还在整理，看看其他方向吧。':'路线暂不可用，请稍后再试。'}}</view>
-  </block>
+  <view wx:if="{{mode==='search'}}">
+   <route-card wx:for="{{results}}" wx:key="id" route="{{item}}" saved="{{item.saved}}" bind:open="open" bind:favorite="favorite"/>
+   <view class="empty" wx:if="{{!results.length}}">
+    <view class="empty-title">没有找到相关路线</view>
+    <button class="text-button" bindtap="clearKeyword">清除搜索</button>
+   </view>
+  </view>
+  <view hidden="{{mode!=='browse' || area!=='全部'}}">
+   <block wx:if="{{weekend.length}}">
+    <view class="section__head"><text class="section__title">周末精选</text></view>
+    <route-card wx:for="{{weekend}}" wx:key="id" route="{{item}}" saved="{{item.saved}}" bind:open="open" bind:favorite="favorite"/>
+   </block>
+   <view class="section" wx:for="{{sections}}" wx:for-item="sec" wx:key="key">
+    <view wx:if="{{sections.length>1}}" class="row section-label"><text>{{sec.title}}</text></view>
+    <scroll-view class="hscroll" scroll-x catchtouchstart="keepHorizontal" enhanced show-scrollbar="{{false}}">
+     <view class="hscroll__track">
+      <route-card class="gridcard" variant="grid" wx:for="{{sec.list}}" wx:key="id" route="{{item}}" saved="{{item.saved}}" bind:open="open" bind:favorite="favorite"/>
+     </view>
+    </scroll-view>
+   </view>
+   <view class="empty" wx:if="{{!hasData}}">路线暂不可用，请稍后再试。</view>
+  </view>
+  <view hidden="{{mode!=='browse' || area==='全部'}}">
+   <view wx:for="{{areaCards}}" wx:key="id" hidden="{{!item.within[activeTabId]}}">
+    <route-card variant="area" route="{{item}}" saved="{{item.saved}}" bind:open="open" bind:favorite="favorite"/>
+   </view>
+   <view class="empty" wx:if="{{areaEmpty}}">这个片区的路线还在整理，看看其他方向吧。</view>
+  </view>
   <view class="editorial-note">距离和耗时为估算，出发前请核对开放情况。</view>
   </view>
  </view>

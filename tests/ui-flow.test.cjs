@@ -25,13 +25,14 @@ function page(name){
 }
 const selected=value=>({currentTarget:{dataset:{value}}});
 const favorite=id=>({detail:{id}});
+const inArea=home=>home.data.areaCards.filter(row=>row.within[home.data.activeTabId]);
 test('首页固定六片区含空入口，未登记片区仍有Tab，精选不混入草案',()=>{
  const next=copy(fixture);next.routes[0].profile={area:'测试新片区',themes:['夜景'],audiences:[]};assert.equal(repo.replace(next).ok,true);
  const home=page('home');home.onShow();
  assert.deepEqual(copy(home.data.areaEntries.map(x=>x.key)),AREA_ORDER);
  assert.ok(home.data.areaEntries.some(x=>x.count===0));assert.ok(home.data.areas.some(x=>x.key==='测试新片区'));
  assert.equal(home.data.weekend.length,0);
- home.areaSelect(selected('测试新片区'));assert.equal(home.data.area,'测试新片区');assert.equal(home.data.sections[0].list.length,1);
+ home.areaSelect(selected('测试新片区'));assert.equal(home.data.area,'测试新片区');assert.equal(inArea(home).length,1);
 });
 test('点击探索片区清除旧关键词，渲染片区路线后滚到路线灵感',()=>{
  assert.equal(repo.replace(initial).ok,true);
@@ -41,7 +42,7 @@ test('点击探索片区清除旧关键词，渲染片区路线后滚到路线�
  home.setData=(patch,done)=>{
   setData.call(home,patch,done);
   if(patch.jumpTarget==='route-inspiration'){
-   calls++;assert.equal(home.data.area,area.key);assert.equal(home.data.keyword,'');assert.ok(home.data.sections[0].list.length>0);
+   calls++;assert.equal(home.data.area,area.key);assert.equal(home.data.keyword,'');assert.ok(inArea(home).length>0);
   }
  };
  home.exploreArea(selected(area.key));home.exploreArea(selected(area.key));assert.equal(calls,2);
@@ -142,4 +143,84 @@ test('打卡页首次渲染直接展开指定站点，未命中路由才展示�
  assert.equal(p.data.ready,true);
  p.expand({currentTarget:{dataset:{id:point}}});
  assert.equal(p.data.expandedId,'');
+});
+
+test('探索片区保留卡片，选区不读缓存，收藏同步到隐藏分区',()=>{
+ repo.replace(initial);
+ const home=page('home');home.onLoad();home.onShow();
+ const {areaCards,sections}=home.data;
+ const read=wx.getStorageSync;
+ let reads=0;
+ wx.getStorageSync=k=>{reads++;return read(k);};
+ for(const area of home.data.areaEntries){
+  home.exploreArea(selected(area.key));
+  assert.equal(inArea(home).length,area.count);
+  assert.equal(home.data.areaCards,areaCards);
+  assert.equal(home.data.sections,sections);
+ }
+ assert.equal(reads,0);
+ const id=inArea(home)[0].id;
+ home.areaSelect(selected('全部'));
+ home.favorite(favorite(id));
+ assert.equal(home.data.areaCards.find(row=>row.id===id).saved,true);
+ home.exploreArea(selected(home.data.areaEntries.at(-1).key));
+ assert.equal(inArea(home).find(row=>row.id===id).saved,true);
+ home.favorite(favorite(id));
+ assert.equal(home.data.areaCards.find(row=>row.id===id).saved,false);
+});
+
+test('片区锚点相对容器计算，距离决定时长，滚动受内容边界限制',()=>{
+ const {verticalTarget}=require('../miniprogram/services/scroll-anchor');
+ const viewport={top:44,height:600};
+ const near=verticalTarget({scrollTop:500},viewport,{top:76});
+ assert.equal(near.top,520);
+ const far=verticalTarget({scrollTop:40,scrollHeight:1650},viewport,{top:1456});
+ assert.equal(far.top,1050);
+ assert.equal(far.animated,true);
+ assert.ok(far.duration>near.duration && far.duration<=540);
+ assert.equal(verticalTarget({scrollTop:10},viewport,{top:21}).top,0);
+});
+
+test('只执行最后一次探索，触摸、切页、搜索、卸载均能取消待执行定位',()=>{
+ repo.replace(initial);
+ const home=page('home');home.onLoad();home.onShow();
+ const pending=[],vertical=[],horizontal=[];
+ const q={in(panel){assert.equal(panel,home);return q;},select(){return q;},node(){},scrollOffset(){},boundingClientRect(){},exec(cb){pending.push(cb);}};
+ wx.createSelectorQuery=()=>q;
+ const measure=()=>pending.shift()([
+  {node:{scrollTo:t=>vertical.push(t)}},{scrollTop:60},{top:40,height:570},{top:450},
+  {node:{scrollTo:t=>horizontal.push(t)}},{scrollLeft:10},{left:20,right:340},{left:310,right:390}
+ ]);
+ const explore=i=>home.exploreArea(selected(home.data.areaEntries[i].key));
+ explore(0);explore(5);measure();assert.equal(vertical.length,0);
+ measure();assert.equal(vertical[0].top,458);assert.equal(horizontal[0].left,76);
+ explore(5);measure();assert.equal(vertical.length,2);
+ explore(0);home.interruptJump();measure();
+ explore(0);home.onDeactivate();measure();
+ explore(0);home.search({detail:{value:'甲秀楼'}});measure();
+ home.clearKeyword();home.directoryReadyAt=0;
+ explore(0);home.onUnload();measure();
+ assert.equal(vertical.length,2);assert.equal(horizontal.length,2);
+});
+
+test('花溪切回老城时，标签栏在前一次动画尚未结束时就改向，已完整可见则保持静止',()=>{
+ const {revealActiveTab}=require('../miniprogram/services/scroll-anchor');
+ const panel={data:{activeTabId:'tab-6'}}, lefts=[];
+ const q={in(){return q;},select(){return q;},node(){},scrollOffset(){},boundingClientRect(){},exec(cb){this.cb=cb;}};
+ wx.createSelectorQuery=()=>q;
+ const measure=(left,label)=>q.cb([{node:{scrollTo:t=>lefts.push(t.left)}},{scrollLeft:left},{left:17,right:373},label]);
+ revealActiveTab(panel,wx);
+ measure(0,{left:520,right:647});
+ panel.data.activeTabId='tab-1';
+ revealActiveTab(panel,wx);
+ measure(12,{left:52,right:178});
+ assert.deepEqual(lefts,[290,0]);
+ revealActiveTab(panel,wx);
+ measure(0,{left:64,right:190});
+ assert.equal(lefts.length,2);
+ panel.data.activeTabId='tab-6';
+ revealActiveTab(panel,wx);
+ panel.data.activeTabId='tab-1';
+ measure(0,{left:520,right:647});
+ assert.equal(lefts.length,2);
 });
