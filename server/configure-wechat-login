@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+set +x
+[[ $(id -u) == 0 ]] || { echo '请用 sudo 运行'; exit 1; }
+read -r -s -p '输入城市微旅小程序的 AppSecret（不回显）: ' secret </dev/tty
+printf '\n'
+[[ "$secret" =~ ^[A-Za-z0-9]{32}$ ]] || { echo 'AppSecret 格式不正确，未修改配置'; exit 1; }
+umask 077
+install -d -m 700 /etc/citywalk
+tmp=$(mktemp /etc/citywalk/wechat.env.XXXXXX)
+trap 'rm -f "$tmp"' EXIT
+printf 'CITYWALK_WECHAT_SECRET=%s\n' "$secret" > "$tmp"
+unset secret
+mv -f "$tmp" /etc/citywalk/wechat.env
+systemctl restart citywalk
+echo '已加载微信登录配置，请在手机上完成一次登录。'

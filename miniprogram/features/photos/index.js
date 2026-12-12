@@ -110,4 +110,4 @@ async function download(pid){
   catch(_){resolve(fail('NETWORK_ERROR','当前环境无法下载照片'));}
  });
 }
-module.exports={implemented:true,upload,download,remove,drainGarbage};
+module.exports={implemented:true,token,upload,download,remove,drainGarbage};

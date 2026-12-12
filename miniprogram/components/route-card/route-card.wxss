@@ -1,1 +1,30 @@
-.card{display:flex;gap:22rpx;background:var(--color-surface,#fff);border:1rpx solid var(--color-line,#e0e8e0);border-radius:var(--radius-card,20rpx);padding:22rpx;margin:20rpx 0;overflow:hidden}.cover{position:relative;flex:0 0 146rpx;width:146rpx;height:164rpx;border-radius:14rpx;overflow:hidden;background:var(--color-primary-soft,#e7f0e6)}.cover__image{width:100%;height:100%;display:block}.cover__empty{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,#e4eee5 0,#e4eee5 12rpx,#dce9df 12rpx,#dce9df 24rpx);font-size:23rpx;color:var(--color-muted,#71867b);padding-top:20rpx}.status{position:absolute;left:8rpx;top:8rpx;background:var(--color-primary,#176c5a);color:#fff;font-size:19rpx;line-height:1.5;border-radius:6rpx;padding:4rpx 8rpx}.status--draft{background:var(--color-draft-bg,#fff0d9);color:var(--color-draft-text,#94662a)}.content{flex:1;min-width:0}.title-row{display:flex;align-items:flex-start;gap:8rpx}.name{flex:1;min-width:0;font-size:30rpx;font-weight:600;line-height:1.5}.favorite{flex:0 0 88rpx;min-width:88rpx;min-height:88rpx;margin:-12rpx -12rpx -12rpx 0;padding:0;background:transparent;line-height:88rpx;color:#647d70;font-size:38rpx}.favorite::after{border:0}.favorite--on{color:var(--color-primary,#176c5a)}.area{font-size:22rpx;color:var(--color-primary,#176c5a);margin:4rpx 0}.meta{font-size:23rpx;color:var(--color-muted,#71867b);line-height:1.7}.tags{display:flex;flex-wrap:wrap;gap:8rpx;margin:10rpx 0}.tag{font-size:21rpx;padding:2rpx 10rpx;border-radius:6rpx;color:var(--color-primary,#176c5a);background:var(--color-primary-soft,#e7f0e6)}.tag--soft{background:#f1f5ef;color:#526d5f}.metro{font-size:22rpx;line-height:1.6;color:var(--color-muted,#71867b)}.card--grid{display:block;margin:0;padding:0}.card--grid .cover{width:100%;height:190rpx;border-radius:0}.card--grid .content{padding:18rpx}.card--grid .name{font-size:29rpx}.card--grid .metro{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+:host{display:block}
+.route-card{display:block;color:#162f2a;margin:18rpx 0 38rpx;transition:transform 130ms ease-out}
+.cover{width:100%;height:328rpx;overflow:hidden;border-radius:22rpx;background:#edf0e9;position:relative}
+.cover__image{display:block;width:100%;height:100%}
+.content{padding:20rpx 0 0;min-width:0;flex:1}
+.title-row{display:flex;align-items:center;gap:6rpx}
+.name{flex:1;min-width:0;font-weight:650;font-size:33rpx;line-height:1.4;overflow-wrap:anywhere}
+.favorite{margin:-16rpx -14rpx -16rpx 0;flex:none;background:transparent;width:74rpx;height:76rpx;padding:0;display:flex;justify-content:center;align-items:center;border-radius:50%}
+.favorite image{width:39rpx;height:39rpx}
+.favorite::after{border:0}
+.meta,.card-footer{display:flex;align-items:center;flex-wrap:wrap;font-size:25rpx;line-height:1.5;gap:0;margin-top:12rpx}
+.meta{font-variant-numeric:tabular-nums;color:#294e43}
+.meta text+text:before{content:"";display:inline-block;width:5rpx;height:5rpx;background:#90a299;vertical-align:middle;margin:0 14rpx 5rpx;border-radius:50%}
+.card-footer{justify-content:space-between;gap:6rpx;color:#60726e;font-size:22rpx}
+.draft-note{font-size:21rpx;color:#966035}
+.route-card--list{display:flex;align-items:center;gap:24rpx;margin:0;padding:27rpx 0;border-bottom:1rpx solid #e3e4d9}
+.route-card--list .cover{width:194rpx;height:178rpx;flex:none;border-radius:18rpx}
+.route-card--list .content{padding:0}.route-card--list .name{font-size:30rpx}
+.route-card--list .meta{font-size:24rpx;flex-wrap:wrap;margin-top:16rpx}
+.route-card--list .card-footer{margin-top:16rpx}
+.route-card--grid{margin:0}.route-card--grid .cover{height:304rpx}
+.motion-card-press{transform:scale(.983)}.motion-press{transform:scale(.965)}.favorite{transition:transform 125ms ease-out}
+@media(max-width:355px){.route-card--list .cover{width:162rpx}.route-card--list .meta{font-size:23rpx}.route-card--list .name{font-size:29rpx}.meta text+text:before{margin:0 10rpx 4rpx}}
+@media(prefers-reduced-motion:reduce){.route-card,.favorite{transition:none}.motion-card-press,.motion-press{transform:none}}
+.save-mark{position:relative;width:39rpx;height:39rpx}
+.save-mark image{position:absolute;inset:0;transition:opacity 150ms ease,transform 180ms ease}
+.save-mark .save-mark__active{opacity:0;transform:scale(.82)}
+.save-mark--on image{opacity:0}
+.save-mark--on .save-mark__active{opacity:1;transform:scale(1)}
+@media(prefers-reduced-motion:reduce){.save-mark image{transition:none}}

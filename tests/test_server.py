@@ -4,6 +4,8 @@ import json
 import tempfile
 import threading
 import unittest
+import os
+from unittest.mock import patch
 from pathlib import Path
 
 from PIL import Image
@@ -64,6 +66,51 @@ class ServerTests(unittest.TestCase):
         data, mime = multipart(file if file is not None else image_bytes(), **kwargs)
         status, _, body = self.call('POST', '/photos', data, token, {'Content-Type': mime})
         return status, json.loads(body)
+
+    def test_wechat_login_session_logout_and_credential_separation(self):
+        headers={'Content-Type':'application/json'}
+        with patch('server.app.wechat_auth.exchange',return_value='wx:test'):
+            st,_,raw=self.call('POST','/auth/wechat',b'{"code":"wxcode"}',headers=headers)
+        self.assertEqual(st,201); session=json.loads(raw)['data']; t=session['token']
+        self.assertEqual(set(session),{'token','expiresAt'})
+        self.assertEqual(self.call('GET','/auth/session',token=t)[0],200)
+        device=self.session()
+        self.assertEqual(self.call('GET','/auth/session',token=device)[0],401)
+        self.assertEqual(self.call('GET','/photos/photo_'+'0'*32,token=t)[0],401)
+        with self.store.connect() as con:
+            self.assertNotEqual(con.execute('SELECT token_hash FROM wx_sessions').fetchone()[0],t)
+        with patch.dict(os.environ,CITYWALK_AGENT_KEY='test-only'),patch('server.app.guide_agent.plan',return_value={'intent':'identity'}):
+            self.assertEqual(self.call('POST','/guide',b'{"question":"hi","previous":"","session":"walk-test"}',t,headers)[0],200)
+        self.assertEqual(self.call('DELETE','/auth/session',token=t)[0],200)
+        self.assertEqual(self.call('GET','/auth/session',token=t)[0],401)
+        with patch('server.app.wechat_auth.exchange',return_value='wx:test'):
+            st,_,raw=self.call('POST','/auth/wechat',b'{"code":"newcode"}',headers=headers)
+        with self.store.connect() as con:con.execute('UPDATE wx_sessions SET expires=0')
+        self.assertEqual(self.call('GET','/auth/session',token=json.loads(raw)['data']['token'])[0],401)
+
+    def test_guide_http_privacy_auth_and_deferred_key(self):
+        token=self.session()
+        req={'session':'walk-session-1','question':'夜景','previous':''}
+        def ask(body,who=token):
+            return self.call('POST','/guide',json.dumps(body).encode(),who,{'Content-Type':'application/json'})[0]
+        with patch.dict(os.environ,CITYWALK_AGENT_KEY=''):
+            self.assertFalse(json.loads(self.call('GET','/guide/status')[2])['data']['available'])
+            self.assertEqual(ask(req,None),401)
+            self.assertEqual(ask({**req,'photoIds':[]}),400)
+            self.assertEqual(ask(req),503)
+        with patch.dict(os.environ,CITYWALK_AGENT_KEY='test-only'), patch('server.app.guide_agent.plan', return_value={'intent':'recommend'}) as plan:
+            self.assertTrue(json.loads(self.call('GET','/guide/status')[2])['data']['available'])
+            self.assertEqual(ask(req),200)
+            plan.assert_called_once_with(req)
+
+    def test_guide_daily_caps_persist_and_rollback(self):
+        for _ in range(16): self.store.spend_guide_turn('testA')
+        restored=Store(self.store.root,self.store.catalog_path)
+        with self.assertRaises(Problem): restored.spend_guide_turn('testA')
+        with restored.connect() as con:
+            self.assertEqual(con.execute("SELECT n FROM guide_usage WHERE bucket='all'").fetchone()[0],16)
+            con.execute("UPDATE guide_usage SET n=120 WHERE bucket='all'")
+        with self.assertRaises(Problem): restored.spend_guide_turn('testB')
 
     def test_catalog_etag_health_and_unavailable(self):
         status, headers, raw = self.call('GET', '/catalog')

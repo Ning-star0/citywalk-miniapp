@@ -13,7 +13,7 @@ let values,wx,app,navigations,locationCalls;
 beforeEach(()=>{
  values=new Map();app={globalData:{}};navigations=[];locationCalls=0;
  wx={getStorageSync:k=>values.has(k)?copy(values.get(k)):'',setStorageSync:(k,v)=>values.set(k,copy(v)),
- navigateTo:o=>navigations.push(o.url),switchTab:o=>navigations.push(o.url),showToast(){},
+ navigateTo:o=>{navigations.push(o.url);o.complete?.({errMsg:"navigateTo:ok"});},switchTab:o=>navigations.push(o.url),showToast(){},
  getLocation:o=>{locationCalls++;o.fail({errMsg:'deny'});o.complete();}};
  global.wx=wx;
  assert.equal(repo.replace(fixture).ok,true);
@@ -21,8 +21,12 @@ beforeEach(()=>{
 afterEach(()=>{repo.replace(dataset);delete global.wx;});
 function page(name){
  const file=path.join(__dirname,'../miniprogram/pages',name,name+'.js');let def;
- vm.runInNewContext(fs.readFileSync(file,'utf8'),{require:createRequire(file),Page:d=>{def=d;},wx,getApp:()=>app},{filename:file});
- const instance={data:copy(def.data),setData(p){Object.assign(this.data,p);}};
+ if (['home','routes','mine'].includes(name)) {
+  def = require('../miniprogram/components/main-' + name + '/controller')(wx, () => app);
+ } else {
+  vm.runInNewContext(fs.readFileSync(file,'utf8'),{require:createRequire(file),Page:d=>{def=d;},wx,getApp:()=>app},{filename:file});
+ }
+ const instance={data:copy(def.data),triggerEvent(name,{id}){if(name==='tabselect') navigations.push('/pages/'+id+'/'+id);},setData(p){require('./view-patch.cjs')(this.data,p);}};
  for(const[k,v]of Object.entries(def))if(typeof v==='function')instance[k]=v.bind(instance);
  return instance;
 }
@@ -96,4 +100,20 @@ test('单站名可查询包含多线路/多站/出口描述的路线，保留旧
  assert.equal(repo.list({includeDrafts:true,metroStation:'阳明祠站'}).length,1);
  assert.ok(repo.facets({includeDrafts:true}).metros.includes('阳明祠站'));
  assert.equal(repo.list({includeDrafts:true,metroStation:next.routes[0].metroStation}).length,1);
+});
+
+test('从打卡记录返回对应点位，放弃删除照片或取消打卡时仍保留原记录',async()=>{
+ const routeId='gyr_001',pointId='gyp_002',photoId='photo_'+'a'.repeat(32);
+ assert.equal(checkins.attachPhoto({routeId,pointId,photoId}).ok,true);
+ const mine=page('mine'); mine.onShow();
+ mine.openRecord({currentTarget:{dataset:{id:routeId,point:pointId}}});
+ assert.equal(navigations.pop(),'/pages/checkins/checkins?id=gyr_001&point=gyp_002');
+ const tasks=page('checkins'); tasks.onLoad({id:routeId,point:pointId});
+ assert.equal(tasks.data.expandedId,pointId);
+ let confirms=0;
+ wx.showModal=({success})=>{confirms++;success({confirm:false});};
+ await tasks.record(event(pointId));
+ await tasks.removePhoto({currentTarget:{dataset:{id:pointId,photo:photoId}}});
+ assert.equal(confirms,2); assert.equal(tasks.data.busy,false);
+ assert.deepEqual(checkins.list()[0].photoIds,[photoId]); assert.deepEqual(checkins.garbage(),[]);
 });

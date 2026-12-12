@@ -7,7 +7,7 @@ function networkFailure(error,fallback='网络请求失败，请检查连接后�
 }
 function request(options){
  return new Promise(resolve=>{
-  try{wx.request({...options,timeout:20000,success:response=>resolve({ok:true,response}),fail:error=>resolve(networkFailure(error))});}
+  try{wx.request({timeout:20000,...options,success:response=>resolve({ok:true,response}),fail:error=>resolve(networkFailure(error))});}
   catch(_){resolve(fail('NETWORK_ERROR','当前环境无法发起网络请求'));}
  });
 }

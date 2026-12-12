@@ -117,3 +117,11 @@ test('带照片的卡片经授权下载后按实际尺寸裁切，照片读取�
  wx.downloadFile=o=>o.fail({});
  const fallback=await cards.generate('gyr_001',{});assert.equal(fallback.ok,true);assert.match(fallback.message,/照片暂不可读取/);
 });
+
+
+test('新版随包日期较新时，旧目录缓存不覆盖新路线也不清理设备照片凭证',()=>{
+ const seed=copy(fixture);seed.datasetVersion='integration-seed';seed.updatedAt='2026-12-07';assert.equal(repo.replace(seed).ok,true);
+ const old=copy(fixture);old.updatedAt='2026-12-06';values.set(KEY.catalog,{catalog:old,etag:'old-etag'});values.set(KEY.photoToken,credential);
+ assert.equal(update.restore().code,'SEED');assert.equal(repo.metadata().datasetVersion,'integration-seed');
+ assert.equal(values.get(KEY.photoToken),credential);assert.deepEqual(values.get(KEY.catalog).catalog,old);
+});

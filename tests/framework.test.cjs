@@ -48,7 +48,7 @@ test('草案地图不伪造坐标和步行线路',async()=>{
  assert.equal((await maps.openPoint('gyp_001')).code,'INVALID_POINT');
  assert.equal(maps.routeView('bad').code,'INVALID_ROUTE');
 });
-test('导航尚未实现时，即使坐标有效也不假报成功',async()=>{
+test('缺少微信地图接口时不伪报地点打开成功',async()=>{
  const next=copy(original),point=next.points[0];
  point.status='verified';point.coordinates={system:'gcj02',latitude:26.5,longitude:106.7};
  point.sources=[{title:'单元测试虚构来源，不是真实核验',url:'https://example.com/test',checkedAt:'2026-12-02'}];
@@ -56,7 +56,7 @@ test('导航尚未实现时，即使坐标有效也不假报成功',async()=>{
  const map=maps.routeView('gyr_001');
  assert.equal(map.data.markers[0].pointId,'gyp_001');
  assert.ok(fs.existsSync(path.join(__dirname,'../miniprogram'+map.data.markers[0].iconPath)));
- assert.equal((await maps.openPoint('gyp_001')).code,'NOT_IMPLEMENTED');
+ assert.equal((await maps.openPoint('gyp_001')).code,'NOT_SUPPORTED');
 });
 test('更新无法读取缓存时不写数据、不假报成功',async()=>{
  const update=require('../miniprogram/features/update');
@@ -70,8 +70,12 @@ function page(name){
  const values=new Map();
  const app={globalData:{}},wx={getStorageSync:k=>values.has(k)?copy(values.get(k)):'',setStorageSync:(k,v)=>values.set(k,copy(v)),navigateTo(){},switchTab(){},showToast(){}};
  global.wx=wx;let def;
- vm.runInNewContext(fs.readFileSync(file,'utf8'),{require:createRequire(file),Page:d=>{def=d;},wx,getApp:()=>app},{filename:file});
- const instance={data:copy(def.data),setData(patch){Object.assign(this.data,patch);}};
+ if (['home','routes','mine'].includes(name)) {
+  def = require('../miniprogram/components/main-' + name + '/controller')(wx, () => app);
+ } else {
+  vm.runInNewContext(fs.readFileSync(file,'utf8'),{require:createRequire(file),Page:d=>{def=d;},wx,getApp:()=>app},{filename:file});
+ }
+ const instance={data:copy(def.data),triggerEvent(){},setData(patch){Object.assign(this.data,patch);}};
  for(const [key,value]of Object.entries(def))if(typeof value==='function')instance[key]=value.bind(instance);
  return {instance,app,wx};
 }
@@ -133,7 +137,7 @@ test('路线卡片保留open事件，页面依赖均已声明',()=>{
  let event;component.methods.open.call({data:{route:{id:'gyr_001'}},triggerEvent:(name,data)=>{event={name,data};}});
  assert.equal(event.name,'open');assert.equal(event.data.id,'gyr_001');
  for(const name of ['home','routes','mine']){
-  const config=JSON.parse(fs.readFileSync(path.join(root,'pages',name,name+'.json'),'utf8'));
+  const config=JSON.parse(fs.readFileSync(path.join(root,'components','main-'+name,name+'.json'),'utf8'));
   assert.equal(config.usingComponents['route-card'],'/components/route-card/route-card');
  }
 });

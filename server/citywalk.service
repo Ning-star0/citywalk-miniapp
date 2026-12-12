@@ -5,6 +5,8 @@ After=network.target
 [Service]
 User=citywalk
 Group=citywalk
+EnvironmentFile=-/etc/citywalk/agent.env
+EnvironmentFile=-/etc/citywalk/wechat.env
 WorkingDirectory=/opt/citywalk/current
 ExecStart=/opt/citywalk/venv/bin/python /opt/citywalk/current/app.py --host 127.0.0.1 --port 8793 --data-dir /var/lib/citywalk --catalog /var/lib/citywalk/catalog.json
 Restart=on-failure

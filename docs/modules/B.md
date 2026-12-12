@@ -5,7 +5,7 @@ A组织分工，E维护架构与公共接口。C只负责地图，D只负责设�
 
 ## [B01][B] 点位与来源数据填充
 ### 认领
-角色B待认领。请评论角色与GitHub用户名。
+角色B已认领：@dist-hex。
 
 ### 修改范围
 data/source/citywalk.xml、docs/data-review.md
@@ -26,7 +26,7 @@ A组织分工，E审公共接口；不直接推main。不把架构负责人E写�
 
 ## [B02][B] 路线、路段与耗时填充
 ### 认领
-角色B待认领。请评论角色与GitHub用户名。
+角色B已认领：@dist-hex。
 
 ### 修改范围
 data/source/citywalk.xml
@@ -47,7 +47,7 @@ A组织分工，E审公共接口；不直接推main。不把架构负责人E写�
 
 ## [B03][B] 质量审校与生成物提交
 ### 认领
-角色B待认领。请评论角色与GitHub用户名。
+角色B已认领：@dist-hex。
 
 ### 修改范围
 data/generated/、miniprogram/data/、核验表

@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# On the Citywalk host, set the subscription key without command history or echo.
+set -euo pipefail
+set +x
+[[ $(id -u) == 0 ]] || { echo '请在服务器上用 sudo 运行。'; exit 1; }
+read -r -s -p '请输入微旅精灵套餐 API Key（不回显）: ' key </dev/tty
+printf '\n'
+[[ "$key" =~ ^[A-Za-z0-9._~-]{16,256}$ ]] || { echo '密钥为空或格式无效，未更改配置。'; exit 1; }
+umask 077
+install -d -m 700 /etc/citywalk
+tmp=$(mktemp /etc/citywalk/agent.env.XXXXXX)
+trap 'rm -f "$tmp"' EXIT
+printf 'CITYWALK_AGENT_KEY=%s\n' "$key" >"$tmp"
+unset key
+mv -f "$tmp" /etc/citywalk/agent.env
+systemctl restart citywalk
+echo '配置已保存。请用体验账号提问，确认实际套餐可用。'

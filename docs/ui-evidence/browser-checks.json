@@ -1,0 +1,44 @@
+[
+  {
+    "page": "home",
+    "width": 375,
+    "screen": 375,
+    "viewport": 375,
+    "errors": []
+  },
+  {
+    "page": "routes",
+    "width": 375,
+    "screen": 375,
+    "viewport": 375,
+    "errors": []
+  },
+  {
+    "page": "detail",
+    "width": 375,
+    "screen": 375,
+    "viewport": 375,
+    "errors": []
+  },
+  {
+    "page": "map",
+    "width": 375,
+    "screen": 375,
+    "viewport": 375,
+    "errors": []
+  },
+  {
+    "page": "checkins",
+    "width": 375,
+    "screen": 375,
+    "viewport": 375,
+    "errors": []
+  },
+  {
+    "page": "mine",
+    "width": 375,
+    "screen": 375,
+    "viewport": 375,
+    "errors": []
+  }
+]

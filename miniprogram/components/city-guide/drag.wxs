@@ -1,0 +1,41 @@
+// Only the grip owns the drag. The conversation retains native vertical scrolling.
+function start(e, owner) {
+  var s = owner.getState();
+  var touches = e.touches;
+  s.drag = touches && touches.length === 1;
+  if (s.drag) {
+    s.y = touches[0].clientY;
+    s.dy = 0;
+  }
+}
+function cancel(e, owner) {
+  var s = owner.getState();
+  var el = owner.selectComponent('.guide-drag');
+  s.drag = false;
+  s.dy = 0;
+  if (el) el.setStyle({transition: '', transform: 'translateY(0)'});
+}
+function move(e, owner) {
+  var s = owner.getState();
+  if (!s.drag) return;
+  if (!e.touches || e.touches.length !== 1) {
+    cancel(e, owner);
+    return;
+  }
+  s.dy = Math.max(0, e.touches[0].clientY - s.y);
+  var el = owner.selectComponent('.guide-drag');
+  if (el) el.setStyle({transition: 'none', transform: 'translateY(' + Math.min(s.dy,180) + 'px)'});
+}
+function end(e, owner) {
+  var s = owner.getState();
+  if (!s.drag) return;
+  var dy = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientY - s.y : s.dy;
+  if (dy < 68) {
+    cancel(e, owner);
+    return;
+  }
+  s.drag = false;
+  // Leave the drag at release position. The tray owns the remaining exit.
+  owner.callMethod('dismissGesture', {});
+}
+module.exports = {start: start, move: move, end: end, cancel: cancel};

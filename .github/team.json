@@ -6,11 +6,11 @@
     },
     "B": {
       "name": "数据",
-      "github": null
+      "github": "dist-hex"
     },
     "C": {
       "name": "地图（仅地图）",
-      "github": null
+      "github": "HZD2022"
     },
     "D": {
       "name": "设计（不编码）",
@@ -26,5 +26,5 @@
     }
   },
   "unclaimedImplementation": [],
-  "note": "A（Chen-322）组织与业务验收；C只负责地图；D只负责设计；E（Ning-star0）负责整体架构并统筹非地图开发；F（AvenBai）负责测试/文档/演示。A/F按用户最新确认登记。"
+  "note": "A/F按用户确认登记；B/C按Issue认领登记。C只地图、D只设计、E维护架构与非地图开发。"
 }

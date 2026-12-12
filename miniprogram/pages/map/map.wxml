@@ -1,8 +1,35 @@
-<view class="page"><view class="title">{{view?view.name:'路线地图'}}</view>
-  <map wx:if="{{view.center}}" style="width:100%;height:620rpx" latitude="{{view.center.latitude}}" longitude="{{view.center.longitude}}" markers="{{view.markers}}" polyline="{{view.polyline}}" scale="14"/>
-  <view class="card empty" wx:else>暂无已核验坐标，地图模块已预留。</view>
-  <view class="notice">步行路径规划待实现，不将点位直线当作实际步行路线。</view>
-  <view class="card" wx:for="{{stops}}" wx:key="order"><view class="name">{{item.order}} · {{item.point.name}}</view><view class="muted">{{item.point.address}}</view>
-    <button class="button secondary" data-id="{{item.point.id}}" bindtap="navigate" disabled="{{item.point.status!=='verified'||!item.point.coordinates}}">导航到此点位</button></view>
-  <view class="muted" aria-live="polite">{{message}}</view>
-</view>
+<view class="page route-map {{motionClass}}">
+
+ <picker wx:if="{{routes.length}}" range="{{routes}}" range-key="name" value="{{routeIndex}}" bindchange="changeRoute"><view class="route-picker"><image src="/assets/icons/route-active.png"/><text>{{routes[routeIndex].name}}</text><text>切换 ▾</text></view></picker>
+ <block wx:if="{{view}}">
+ <view class="map-message" wx:if="{{message}}" aria-live="polite">{{message}}</view>
+ <view class="map-canvas-wrap {{guideOpen?'map-canvas-wrap--paused':''}}"><map wx:if="{{view.center && !mapFailed}}" id="route-map" class="map-canvas" latitude="{{view.center.latitude}}" longitude="{{view.center.longitude}}" include-points="{{mapIncludePoints}}" markers="{{view.markers}}" polyline="{{view.polyline}}" scale="{{scale}}" show-scale bindmarkertap="onMarkerTap" bindcallouttap="onMarkerTap" binderror="onMapError"/>
+ <view class="map-empty" wx:elif="{{mapFailed}}"><image src="/assets/icons/compass-active.png"/><view>地图暂时没有加载出来</view><text>检查网络后可重试，下面的点位资料仍可浏览。</text><button hover-class="motion-press" hover-stay-time="80" class="button secondary" bindtap="retryMap">重新加载</button></view>
+ <view class="map-empty" wx:elif="{{!view.center}}"><image src="/assets/icons/route-active.png"/><view>这条路线的坐标还在补充</view><text>可继续查看下方站点。</text></view>
+ </view>
+ <view class="map-info"><view><text>已标记 {{view.mappedCount}} / {{view.totalCount}}</text></view><button wx:if="{{selected || focused}}" class="text-button" bindtap="overview">返回全览</button><button class="ask-guide" bindtap="openGuide"><image src="/assets/icons/spark-active.png"/>问精灵</button></view>
+ <view id="selected-stop" aria-hidden="{{!selected}}" class="motion-collapse {{selected?'motion-collapse--open':''}}"><view class="motion-collapse__inner"><view class="selected-point" wx:if="{{previewStop}}"><view class="name">{{previewStop.name}}</view><view class="muted">{{previewStop.address}}</view><view class="selected-point__description">{{previewStop.description}}</view><view class="muted" wx:if="{{previewStop.noticeDisplay}}">{{previewStop.noticeDisplay}}</view><button hover-class="motion-press" hover-stay-time="80" class="button" data-id="{{previewStop.pointId}}" bindtap="navigate" disabled="{{!previewStop.coordinates || navBusy}}" loading="{{navBusy}}">{{previewStop.coordinates?'在微信地图打开 ↗':'坐标待补'}}</button><button wx:if="{{view.routeId}}" class="text-button" bindtap="checkinHere">在此打卡</button></view></view></view>
+ <view class="walk-panel" wx:if="{{leg || tripFinished}}">
+  <view class="row"><view class="name">步行导航</view><text class="walk-count" wx:if="{{leg}}">{{leg.order}} / {{stops.length}} 站</text></view>
+  <block wx:if="{{leg}}">
+   <view class="walk-leg"><text class="walk-origin">{{leg.origin}}</text><text class="walk-arrow">→</text><text class="walk-destination">{{leg.destination}}</text></view>
+   <view class="walk-actions">
+    <button class="button" hover-class="motion-press" disabled="{{!leg.available || navBusy}}" loading="{{navBusy}}" bindtap="openLeg">{{leg.available ? '微信导航' : '暂无导航坐标'}}</button>
+    <button class="button secondary" hover-class="motion-press" disabled="{{navBusy}}" bindtap="nextLeg">{{leg.last ? '已到达，结束' : '下一站 →'}}</button>
+   </view>
+   <view class="walk-tools">
+    <button wx:if="{{legIndex > 0}}" class="text-button" bindtap="previousLeg" disabled="{{navBusy}}">← 上一站</button>
+    <button class="text-button" bindtap="checkinHere" disabled="{{navBusy}}" data-target="leg">本站打卡</button>
+   </view>
+   <view class="muted walk-hint">在微信地图选择「步行」。</view>
+  </block>
+  <block wx:else><view class="walk-finished">行程结束</view><button class="button secondary" hover-class="motion-press" bindtap="restartWalk">重新开始</button></block>
+ </view>
+
+
+
+ <view class="section__head" wx:if="{{stops.length}}"><view class="section__title">沿途停留</view></view>
+ <view hover-class="motion-press" hover-stay-time="80" class="map-stop {{selected && selected.pointId===item.point.id?'map-stop--selected':''}}" wx:for="{{stops}}" wx:key="order" data-id="{{item.point.id}}" bindtap="onStopTap"><view class="map-stop__number">{{item.order}}</view><view class="map-stop__body"><view class="name">{{item.point.name}}</view><view class="muted">{{item.point.address}}</view><text class="map-stop__status">{{item.point.status!=='verified'||!item.point.coordinates?'位置待核对 · ':''}}停留约{{item.stayMinutes}}分钟</text></view><text class="map-stop__arrow">↗</text></view>
+ <view class="metro-panel" wx:if="{{metros.length}}"><view class="name">从地铁站出发</view><scroll-view scroll-x class="metro-chips"><view class="metro-chips__track"><text class="chip {{station===item?'active':''}}" wx:for="{{metros}}" wx:key="*this" data-station="{{item}}" bindtap="onMetroTap">{{item}}</text></view></scroll-view><view wx:if="{{station}}"><view class="muted" wx:if="{{!metroRoutes.length}}">暂时没有符合当前条件的路线。</view><view class="metro-result" wx:for="{{metroRoutes}}" wx:key="routeId" data-id="{{item.routeId}}" bindtap="openMetroRoute"><view>{{item.name}} ↗</view><text>{{item.totalMinutes}}分钟 · {{item.status==='draft'?'资料整理中':'线上资料已核对'}}</text></view></view></view>
+ </block><view class="map-message" wx:if="{{!view && message}}" aria-live="polite">{{message}}</view>
+</view><city-guide id="city-guide" embedded="{{true}}" route-id="{{view && view.routeId ? view.routeId : ''}}" bind:visibility="guideVisibility"/>
