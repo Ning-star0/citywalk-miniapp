@@ -3,7 +3,7 @@ const KEY='citywalk:wechat-session:v1',GUEST='citywalk:guest:v1';
 function stored(k){try{return wx.getStorageSync(k);}catch(_){return null;}}
 function valid(v){return !!v && typeof v.token==='string' && /^cw_[A-Za-z0-9_-]{43}$/.test(v.token) && Number.isSafeInteger(v.expiresAt) && v.expiresAt>Date.now();}
 function current(){const v=stored(KEY);return valid(v)?v:null;}
-function clearIf(token){try{if(stored(KEY)?.token===token){wx.removeStorageSync(KEY);require('./main-tabs').invalidatePanels();}}catch(_){}}
+function clearIf(token){try{if(stored(KEY)?.token===token){wx.removeStorageSync(KEY);require('./main-tabs').invalidatePanels('journal');}}catch(_){}}
 function guest(){return stored(GUEST)===true;}
 function rememberGuest(){try{wx.setStorageSync(GUEST,true);}catch(_){}}
 async function api(path,method,data,token){
@@ -19,7 +19,7 @@ async function login(){
  if(!r.ok)return r;
  if(r.status!==201 || !valid(r.data))return http.fail('INVALID_RESPONSE','无法确认登录结果，请重试');
  try{wx.setStorageSync(KEY,{token:r.data.token,expiresAt:r.data.expiresAt});}catch(_){await api('session','DELETE',undefined,r.data.token);return http.fail('STORAGE_ERROR','当前设备无法保存登录状态');}
- require('./main-tabs').invalidatePanels();return {ok:true};
+ require('./main-tabs').invalidatePanels('journal');return {ok:true};
 }
 async function verify(){
  const session=current();if(!session)return {ok:false};
@@ -33,6 +33,6 @@ async function logout(){
   if(!r.ok&&r.status!==401)return r;
   try{wx.removeStorageSync(KEY);}catch(_){return http.fail('STORAGE_ERROR','已退出服务器会话，请清理本机登录状态');}
  }
- rememberGuest();require('./main-tabs').invalidatePanels();return {ok:true};
+ rememberGuest();require('./main-tabs').invalidatePanels('journal');return {ok:true};
 }
 module.exports={current,guest,rememberGuest,login,verify,logout,clearIf};

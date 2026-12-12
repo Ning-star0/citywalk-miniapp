@@ -24,8 +24,9 @@ module.exports = (wx, getApp) => ({
   onShow() {
     this.refresh();
   },
-  onUnload() { this.unloaded = true; cancel(this.timer); },
-  refresh(afterRender) {
+  onUnload() { this.unloaded = true; cancel(this.timer); cancel(this.jumpTimer); },
+  refresh(afterRender, changes = {}) {
+    const state = {...this.data, ...changes};
     const generation=repo.generation();
     let extra={};
     if(this.directoryGeneration!==generation){
@@ -41,10 +42,15 @@ module.exports = (wx, getApp) => ({
     }
     let saved=[],favoriteMessage='';
     try{saved=favorites.list({strict:true});}catch(e){favoriteMessage=e.message;}
-    const base={...extra,favoriteMessage};
+    const base={...changes,...extra,favoriteMessage};
     if(this.weekendRows.length || this.data.weekend.length)base.weekend=cards(this.weekendRows,saved);
-    const keyword = String(this.data.keyword || '').trim();
-    let area = this.data.area || ALL;
+    const keyword = String(state.keyword || '').trim();
+    if (keyword) cancel(this.jumpTimer);
+    if (!keyword && this.data.mode === 'search') {
+      // Cover and directory unfold for 245ms. Only taps during that window need to wait.
+      this.directoryReadyAt = Date.now() + 270;
+    }
+    let area = state.area || ALL;
     const indexed = this.index;
     // 点位名、商圈和同义词统一由目录服务检索，Tab计数也复用同一结果。
     const matched = keyword ? repo.list({ includeDrafts:config.includeDrafts,keyword }) : null;
@@ -95,31 +101,45 @@ module.exports = (wx, getApp) => ({
     });
   },
   search(e) {
-    this.setData({ keyword: e.detail.value });
+    const keyword = e.detail.value;
     cancel(this.timer);
-    this.timer = delay(() => this.refresh(), 200);
+    // Move the header and show the first results in the same render.
+    if (Boolean(keyword.trim()) !== (this.data.mode === 'search')) {
+      this.refresh(undefined, {keyword, jumpTarget: ''});
+      return;
+    }
+    this.setData({keyword});
+    this.timer = delay(() => this.refresh(), 140);
   },
-  submitSearch(e){
-    cancel(this.timer);this.setData({keyword:e.detail.value});this.refresh();
+  submitSearch(e) {
+    cancel(this.timer);
+    this.refresh(undefined, {keyword: e.detail.value, jumpTarget: ''});
   },
   clearKeyword() {
     cancel(this.timer);
-    this.setData({ keyword: '' });
-    this.refresh();
+    this.refresh(undefined, {keyword:'', jumpTarget:''});
   },
   areaSelect(e) {
-    const value = e.currentTarget.dataset.value;
-    if (!value || value === this.data.area) return;
-    this.setData({ area: value });
-    this.refresh();
+    const area = e.currentTarget.dataset.value;
+    if (!area || area === this.data.area) return;
+    cancel(this.timer);
+    this.refresh(undefined, {area, jumpTarget:''});
   },
   exploreArea(e) {
     const area = e.currentTarget.dataset.value;
     if (!this.data.areaEntries.some(entry => entry.key === area)) return;
     cancel(this.timer);
-    // The area cards open that area's recommendations even if search had a keyword.
-    this.setData({area, keyword: '', jumpTarget: ''});
-    this.refresh(() => this.setData({jumpTarget: 'route-inspiration'}));
+    cancel(this.jumpTimer);
+    this.refresh(() => {
+      const scroll = () => {
+        if (!this.unloaded && this.data.area === area && this.data.mode === 'browse') {
+          this.setData({jumpTarget:'route-inspiration'});
+        }
+      };
+      const remaining = (this.directoryReadyAt || 0) - Date.now();
+      if (remaining > 0) this.jumpTimer = delay(scroll, remaining);
+      else scroll();
+    }, {area, keyword:'', jumpTarget:''});
   },
   // 兼容旧入口：商圈标签跳转到路线库
   district(e) {

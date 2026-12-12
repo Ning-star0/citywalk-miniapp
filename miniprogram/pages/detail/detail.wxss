@@ -38,3 +38,9 @@
 .dock-icon{display:flex;flex-direction:column;align-items:center;justify-content:center;width:82rpx;height:86rpx;padding:0;margin:0;flex:none;background:transparent;color:#32564c;font-size:21rpx;line-height:1.4}
 .dock-icon image{width:38rpx;height:38rpx;margin-bottom:6rpx}
 .message{padding:12rpx 0;color:#a34831}
+.save-mark{position:relative;width:39rpx;height:39rpx}
+.save-mark image{position:absolute;inset:0;transition:opacity 150ms ease,transform 180ms ease}
+.save-mark .save-mark__active{opacity:0;transform:scale(.82)}
+.save-mark--on image{opacity:0}
+.save-mark--on .save-mark__active{opacity:1;transform:scale(1)}
+@media(prefers-reduced-motion:reduce){.save-mark image{transition:none}}

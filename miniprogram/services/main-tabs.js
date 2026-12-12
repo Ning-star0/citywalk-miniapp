@@ -1,5 +1,9 @@
 let revision = 0;
-function invalidatePanels() { revision++; }
+let journalRevision = 0;
+function invalidatePanels(scope) {
+  if (scope !== 'journal') revision++;
+  journalRevision++;
+}
 
 const tabs = [
   { id: 'home', label: '发现', icon: 'compass' },
@@ -10,17 +14,17 @@ const tabs = [
 function mainPage(initialTab) {
   const initialIndex = Math.max(0, tabs.findIndex(tab => tab.id === initialTab));
   return {
-    data: { tabs, current: initialIndex, initialIndex },
+    data: { tabs, current: initialIndex, initialIndex, duration: 285 },
     onSwiperChange({detail}) {
       // Programmatic changes were already applied on tap. Ignore their echoes.
       const index = detail.current;
-      if (detail.source === 'touch' && tabs[index] && index !== this.data.current) this.setData({current:index});
+      if (detail.source === 'touch' && tabs[index] && index !== this.data.current) this.setData({current:index, duration:285});
     },
     onShow() {
       // The controller refreshes on activation. Refresh it again when returning
       // from a detail page, where favorites, check-ins or history may have changed.
       const active = this.selectComponent('#main-' + tabs[this.data.current].id);
-      if (active && active.panelReady) active.activate(tabs[this.data.current].id !== 'mine');
+      if (active && active.panelReady) active.activate(true);
     },
     openGuide() { this.selectComponent('#city-guide')?.open(); },
     selectTab(e) {
@@ -29,8 +33,13 @@ function mainPage(initialTab) {
     showMainTab(id) {
       const current = tabs.findIndex(tab => tab.id === id);
       if (current < 0) return;
-      if (current !== this.data.current) this.setData({current});
-      else this.selectComponent('#main-' + id)?.activate(true);
+      // Resolve a new filter or a changed journal before the destination slides in.
+      const target = this.selectComponent && this.selectComponent('#main-' + id);
+      if (target && target.panelReady) target.activate(true);
+      if (current !== this.data.current) {
+        const duration = Math.abs(current - this.data.current) === 2 ? 385 : 285;
+        this.setData({duration, current});
+      }
     }
   };
 }
@@ -49,13 +58,15 @@ function tabPanel({ data, onLoad, onShow, onUnload, ...methods }, pendingKey) {
       attached() {
         if (onLoad) onLoad.call(this);
         this.panelReady = true;
-        if(this.properties && this.properties.active===false){
-          // Keep the native swiper mounted. Fill neighbouring panels after the first paint.
-          this.warmTimer=setTimeout(()=>{this.warmTimer=null;if(this.panelReady && !(pendingKey&&getApp().globalData[pendingKey]))this.activate(true);},100);
-        }else this.activate(true);
+        // Keep all three panels populated for early swipes and two-tab jumps.
+        if (this.properties?.active === false && typeof wx !== 'undefined' && wx.nextTick) {
+          wx.nextTick(() => {
+            if (this.panelReady && !(pendingKey && getApp().globalData[pendingKey])) this.activate(true);
+          });
+        } else this.activate(true);
       },
       detached() {
-        this.panelReady=false;if(this.warmTimer){clearTimeout(this.warmTimer);this.warmTimer=null;}
+        this.panelReady = false;
         if (onUnload) onUnload.call(this);
       }
     },
@@ -63,9 +74,10 @@ function tabPanel({ data, onLoad, onShow, onUnload, ...methods }, pendingKey) {
       ...methods,
       activate(reuse = false) {
         const pending = pendingKey && getApp().globalData[pendingKey];
-        if (reuse && this.renderedRevision === revision && !pending) return;
+        const version = pendingKey === 'pendingMineTab' ? journalRevision : revision;
+        if (reuse && this.renderedRevision === version && !pending) return;
         onShow.call(this);
-        this.renderedRevision = revision;
+        this.renderedRevision = version;
       }
     }
   };

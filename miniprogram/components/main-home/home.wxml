@@ -1,25 +1,28 @@
 <scroll-view class="main-tab-scroll" scroll-y enhanced show-scrollbar="{{false}}" scroll-with-animation scroll-into-view="{{jumpTarget}}">
-<view class="home">
+<view class="home {{mode==='search'?'home--search':''}}">
 
- <view class="discovery-cover" wx:if="{{!keyword}}" bindtap="routes" role="button" aria-label="浏览贵阳路线">
+ <view class="cover-slot" aria-hidden="{{mode==='search'}}">
+ <view class="discovery-cover" bindtap="routes" role="button" aria-label="浏览贵阳路线">
   <image class="discovery-photo" src="/assets/photos/wenchang.jpg" mode="aspectFill" aria-label="贵阳文昌阁"/>
   <view class="discovery-shade"></view>
   <image class="lettering" mode="aspectFit" src="/assets/brand/guiyang.svg" aria-label="贵阳漫游"/>
   <view class="cover-link">浏览路线 <image src="/assets/icons/arrow-white.png"/></view>
  </view>
+ </view>
  <view class="home__body">
-  <view class="searchbar {{keyword?'searching':''}}">
+  <view class="searchbar">
    <icon type="search" size="17" color="#486158"/>
    <input class="searchbar__input" value="{{keyword}}" placeholder="搜路线、地铁站或地点" placeholder-class="searchbar__ph" confirm-type="search" bindinput="search" bindconfirm="submitSearch"/>
    <view wx:if="{{keyword}}" class="searchbar__clear" catchtap="clearKeyword" aria-label="清除搜索" role="button">×</view>
    <button wx:else class="map-link" bindtap="openMap" aria-label="城市地图" hover-class="motion-press"><image src="/assets/icons/ink-map.svg"/>地图</button>
   </view>
-  <block wx:if="{{!keyword}}">
+  <view class="motion-collapse directory {{mode==='browse'?'motion-collapse--open':''}}" aria-hidden="{{mode!=='browse'}}"><view class="motion-collapse__inner">
   <view class="theme-grid"><button hover-class="motion-press" hover-stay-time="80" class="theme-entry" wx:for="{{themes}}" wx:key="value" data-value="{{item.value}}" bindtap="themeSelect"><view class="theme-icon"><image src="{{item.icon}}"/></view><text>{{item.value}}</text></button></view>
   <view class="section__head"><view class="section__title">探索片区</view><button class="text-button locate" bindtap="locate" loading="{{locating}}" disabled="{{locating}}"><image src="/assets/icons/compass-active.png"/>附近</button></view>
-  <view class="muted location-note" wx:if="{{locationMessage !== '点击定位查看附近片区'}}">{{locationMessage}}</view><view class="area-grid"><button hover-class="motion-press" hover-stay-time="80" wx:for="{{areaEntries}}" wx:key="key" class="area-entry" data-value="{{item.key}}" bindtap="exploreArea"><image wx:if="{{item.photo}}" src="{{item.photo}}" mode="aspectFill" lazy-load/><view class="area-entry__shade"></view><view class="area-entry__body"><text class="area-entry__name">{{item.shortLabel}}</text></view></button></view>
-  </block>
-  <view id="route-inspiration" class="section__head"><view><view class="section__title">{{keyword?'搜索结果':'路线灵感'}}</view></view><text class="text-button" bindtap="routes">{{keyword || area!=='全部'?'在路线库查看':'全部路线'}} →</text></view>
+  <view class="muted location-note" wx:if="{{locationMessage !== '点击定位查看附近片区'}}">{{locationMessage}}</view><view class="area-grid"><button hover-class="motion-press" hover-stay-time="80" wx:for="{{areaEntries}}" wx:key="key" class="area-entry" data-value="{{item.key}}" bindtap="exploreArea"><image wx:if="{{item.photo}}" src="{{item.photo}}" mode="aspectFill"/><view class="area-entry__shade"></view><view class="area-entry__body"><text class="area-entry__name">{{item.shortLabel}}</text></view></button></view>
+  </view></view>
+  <view class="{{mode==='browse' && area!=='全部'?'inspiration-focus':''}}">
+  <view id="route-inspiration" class="section__head"><view><view class="section__title">{{mode==='search'?'搜索结果':'路线灵感'}}</view></view><text class="text-button" bindtap="routes">{{keyword || area!=='全部'?'在路线库查看':'全部路线'}} →</text></view>
   <scroll-view class="areatabs" scroll-x enhanced show-scrollbar="{{false}}" scroll-with-animation scroll-into-view="{{activeTabId}}" enable-flex><view class="areatabs__track"><view wx:for="{{areas}}" wx:key="key" id="{{item.id}}" class="areatab {{area===item.key?'areatab--on':''}}" data-value="{{item.key}}" bindtap="areaSelect"><text class="areatab__label">{{item.label}}</text></view></view></scroll-view>
   <view class="favorite-message" wx:if="{{favoriteMessage}}" aria-live="polite">{{favoriteMessage}}</view>
   <block wx:if="{{mode==='search'}}"><route-card wx:for="{{results}}" wx:key="id" route="{{item}}" saved="{{item.saved}}" bind:open="open" bind:favorite="favorite"/><view class="empty" wx:if="{{!results.length}}"><view class="empty-title">没有找到相关路线</view><button class="text-button" bindtap="clearKeyword">清除搜索</button></view></block>
@@ -29,6 +32,7 @@
    <view class="empty" wx:if="{{!sections.length}}">{{hasData?'这个片区的路线还在整理，看看其他方向吧。':'路线暂不可用，请稍后再试。'}}</view>
   </block>
   <view class="editorial-note">距离和耗时为估算，出发前请核对开放情况。</view>
+  </view>
  </view>
 </view>
 </scroll-view>

@@ -11,7 +11,7 @@ function component(){let d,n=0;const timers=new Map(),events=[],navigations=[];
  Component:v=>{d=v;},require:()=>({answer:()=>({text:'test'})}),setTimeout:fn=>{timers.set(++n,fn);return n;},clearTimeout:id=>timers.delete(id),wx:{navigateTo:o=>navigations.push(o)}});
  const p={data:{...d.data},setData(v){Object.assign(this.data,v);},triggerEvent(name,v){events.push(v.open);}};
  Object.entries(d.methods).forEach(([k,v])=>{p[k]=v.bind(p);});return {p,d,timers,events,navigations,tick(){for(const [k,fn]of [...timers]){timers.delete(k);fn();}}};}
-test('助手退场保留遮罩和地图隐藏到动画结束，重复关闭只执行一次跳转',()=>{
+test('助手退场保留遮罩和地图交互锁到动画结束，重复关闭只执行一次跳转',()=>{
  const c=component();c.p.open();c.p.openRoute({currentTarget:{dataset:{id:'gyr_002'}}});c.p.close();
  assert.equal(c.p.data.visible,true);assert.equal(c.p.data.closing,true);assert.deepEqual(c.events,[true]);assert.equal(c.navigations.length,0);
  c.tick();assert.equal(c.p.data.visible,false);assert.deepEqual(c.events,[true,false]);assert.equal(c.navigations.length,1);
@@ -37,4 +37,44 @@ test('底栏切换复用已渲染内容，收藏、资料更新或新筛选才�
   app.globalData.pendingFilter={theme:'夜景'};panel.activate(true);assert.equal(refreshes,3);
   panel.activate(true);assert.equal(refreshes,3);
  }finally{if(previous)global.getApp=previous;else delete global.getApp;}
+});
+
+test('仅更新浏览记录时，返回不重新绘制路线列表，足迹仍会刷新',()=>{
+ const {tabPanel,invalidatePanels}=require('../miniprogram/services/main-tabs');
+ const previous=global.getApp;
+ global.getApp=()=>({globalData:{}});
+ try{
+  const panels=['pendingFilter','pendingMineTab'].map(key=>{
+   const def=tabPanel({data:{},onShow(){this.calls++;}},key);
+   const p={...def.methods,calls:0};
+   def.lifetimes.attached.call(p);
+   return p;
+  });
+  invalidatePanels('journal');
+  panels.forEach(p=>p.activate(true));
+  assert.deepEqual(panels.map(p=>p.calls),[1,2]);
+  invalidatePanels();
+  panels.forEach(p=>p.activate(true));
+  assert.deepEqual(panels.map(p=>p.calls),[2,3]);
+ }finally{if(previous)global.getApp=previous;else delete global.getApp;}
+});
+
+test('自动登录校验成功后直接跳转，不短暂显示登录或账号管理按钮',async()=>{
+ const file=path.join(__dirname,'../miniprogram/pages/login/login.js');
+ let def,resolve,request;
+ const account={current:()=>({}),verify:()=>new Promise(r=>{resolve=r;})};
+ vm.runInNewContext(fs.readFileSync(file,'utf8'),{
+  Page:v=>{def=v;},require:()=>account,wx:{reLaunch:o=>{request=o;}}
+ });
+ const p={...def,data:{...def.data},setData(patch){Object.assign(this.data,patch);}};
+ const result=p.onLoad({});
+ assert.equal(p.data.checking,true);
+ assert.equal(p.data.ready,false);
+ resolve({ok:true});await result;
+ assert.equal(request.url,'/pages/home/home');
+ assert.equal(p.data.ready,false);
+ request.fail();
+ assert.equal(p.data.ready,true);
+ assert.equal(p.data.signed,true);
+ assert.equal(p.data.checking,false);
 });

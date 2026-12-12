@@ -100,3 +100,46 @@ test('域名拦截区别于超时和普通断网，不返回底层凭证',async(
  wx.uploadFile=o=>o.fail({errMsg:'uploadFile:fail url not in domain list'});const upload=await photos.upload({routeId:'gyr_001',pointId:'gyp_001'});assert.equal(upload.code,'DOMAIN_NOT_ALLOWED');assert.equal(checkins.list().length,0);
  wx.downloadFile=o=>o.fail({errMsg:'downloadFile:fail url not in domain list'});const download=await photos.download('photo_'+'1'.repeat(32));assert.equal(download.code,'DOMAIN_NOT_ALLOWED');assert.ok(!JSON.stringify(download).includes('a'.repeat(43)));
 });
+
+test('输入首个关键词、清空和选择片区各只提交一帧，保留最新输入',()=>{
+ const h=page('home');h.onLoad();h.onShow();
+ const apply=h.setData,states=[];
+ h.setData=(patch,done)=>{apply.call(h,patch,done);states.push(h.data.mode);};
+ h.search({detail:{value:fixture.routes[0].name}});
+ assert.equal(h.data.results[0].id,fixture.routes[0].id);
+ h.search({detail:{value:'尚未执行的检索'}});
+ h.clearKeyword();
+ h.areaSelect(selected(AREA_ORDER[0]));
+ assert.deepEqual(states,['search','search','browse','browse']);
+ assert.equal(h.data.keyword,'');
+ assert.equal(h.data.area,AREA_ORDER[0]);
+ h.onUnload();
+});
+
+test('从主题入口进入时一次提交筛选和结果，清空筛选后隐藏的标签不参与查询',()=>{
+ const routes=page('routes');routes.onShow();
+ routes.setData({filtersOpen:true});
+ const patches=[],apply=routes.setData;
+ routes.setData=patch=>{patches.push(patch);apply.call(routes,patch);};
+ app.globalData.pendingFilter={reset:true,keyword:fixture.routes[0].name,theme:'夜景'};
+ routes.onShow();
+ assert.equal(patches.length,1);
+ assert.ok(Array.isArray(patches[0].results));
+ assert.equal(patches[0].theme,'夜景');
+ assert.equal(routes.data.filtersOpen,false);
+ routes.reset();
+ assert.equal(routes.data.activeFilters.length,0);
+ assert.equal(routes.data.results.length,fixture.routes.length);
+});
+
+test('打卡页首次渲染直接展开指定站点，未命中路由才展示空状态',()=>{
+ const p=page('checkins'),frames=[],apply=p.setData;
+ p.setData=patch=>{apply.call(p,patch);frames.push(p.data.expandedId);};
+ assert.equal(p.data.ready,false);
+ const point=fixture.routes[0].stops[1].pointId;
+ p.onLoad({id:fixture.routes[0].id,point});
+ assert.deepEqual(frames,[point]);
+ assert.equal(p.data.ready,true);
+ p.expand({currentTarget:{dataset:{id:point}}});
+ assert.equal(p.data.expandedId,'');
+});

@@ -1,31 +1,40 @@
+const {pushOnce} = require('../../services/navigation');
 const walkPosition = require('../../services/walk-position');
 const {withMotion}=require('../../services/motion');
-const {viewportPoints}=require('../../services/map-viewport');
+const {viewportPoints,overviewFrame}=require('../../services/map-viewport');
 const { noticeOf } = require('../../services/route-presentation');
 const maps = require('../../services/map'), repo = require('../../services/catalog'), config = require('../../config');
 Page(withMotion({
   openGuide(){this.selectComponent('#city-guide')?.open();},
-  data: { legIndex: 0, leg: null, tripFinished: false, mapIncludePoints: [], view: null, stops: [], selected: null, message: '', routes: [], routeIndex: 0, start: null, end: null, scale: 14, navBusy: false, guideOpen: false, mapFailed: false, orderLine: [], metros: [], station: '', metroRoutes: null, includeDrafts: config.includeDrafts },
+  data: { previewStop:null, legIndex: 0, leg: null, tripFinished: false, mapIncludePoints: [], view: null, stops: [], selected: null, message: '', routes: [], routeIndex: 0, start: null, end: null, scale: 14, navBusy: false, guideOpen: false, mapFailed: false, orderLine: [], metros: [], station: '', metroRoutes: null, includeDrafts: config.includeDrafts },
   onLoad(options = {}) {
+    this.cameraSequence = 0;
     const routes = [{ id: '', name: '全部城市点位' }, ...repo.list({ includeDrafts: config.includeDrafts }).map(({ id, name }) => ({ id, name }))];
     const direct = options.id && repo.detail(options.id);
     if (direct && !routes.some(r => r.id === direct.id)) routes.push({ id: direct.id, name: direct.name });
     const metros = repo.facets({ includeDrafts: config.includeDrafts }).metros.filter(m => m !== '全部');
     this.setData({ routes, metros });
-    this.loadRoute(options.id || '');
-    if (options.point && this.data.stops.some(stop => stop.pointId === options.point)) this.select(options.point);
+    this.loadRoute(options.id || '', options.point);
   },
-  loadRoute(id) {
+  loadRoute(id, pointId) {
+    this.cameraSequence++;
     this.navigationAttempt = null;this.overviewCamera=null;
     const result = id ? maps.routeView(id) : maps.allPointsView();
     if (!result.ok) { this.setData({ legIndex: 0, leg: null, tripFinished: false, mapIncludePoints: [], view: null, stops: [], selected: null, start: null, end: null, navBusy: false, mapFailed: false, orderLine: [], message: result.message }); return; }
     const route = id ? repo.detail(id) : null, stops = route ? route.stops : [];
     const endpoint = stop => stop ? { name: stop.point.name, mapped: result.data.markers.some(m => m.pointId === stop.pointId) } : null;
     const orderLine = []; // 用户已确认真实底图+微信地图规划，页面不绘制顺序示意线。
-    this.overviewCamera={center:result.data.center,points:result.data.includePoints,bounds:viewportPoints(result.data.includePoints)};
+    const points = result.data.includePoints, bounds = viewportPoints(points);
+    const frame = overviewFrame(bounds, result.data.center, wx.getWindowInfo?.());
+    this.overviewCamera = {...frame, points, bounds};
     const index = walkPosition.restore(id, stops);
-    this.setData({ focused:false,legIndex: index, leg: maps.walkingLeg(stops, index), tripFinished: !!stops.length && index === stops.length, mapIncludePoints: this.overviewCamera.bounds, view: result.data, stops, selected: null, message: '', scale: 14, navBusy: false, guideOpen: false, mapFailed: false, orderLine,
-      routeIndex: Math.max(0, this.data.routes.findIndex(r => r.id === id)), start: endpoint(stops[0]), end: endpoint(stops[stops.length - 1]) });
+    const next = { previewStop:null, focused:false,legIndex: index, leg: maps.walkingLeg(stops, index), tripFinished: !!stops.length && index === stops.length, mapIncludePoints: bounds, view: {...result.data, center:frame.center}, stops, selected: null, message: '', scale: frame.scale, navBusy: false, guideOpen: false, mapFailed: false, orderLine,
+      routeIndex: Math.max(0, this.data.routes.findIndex(r => r.id === id)), start: endpoint(stops[0]), end: endpoint(stops[stops.length - 1]) };
+    // Open deep links directly at the requested stop, without a full-route zoom first.
+    if (pointId && stops.some(stop => stop.pointId === pointId)) {
+      Object.assign(next, this.selectionPatch(pointId, next.view, true));
+    }
+    this.updateCamera(next, !!this.data.view);
   },
   onMetroTap(e) {
     const station = e.currentTarget.dataset.station;
@@ -46,6 +55,7 @@ Page(withMotion({
     this.setData({station:'',metroRoutes:null});this.loadRoute(this.data.routes[index].id);
   },
   onMarkerTap(e) {
+    if (this.data.guideOpen) return;
     const marker = this.data.view && this.data.view.markers.find(m => m.id === e.detail.markerId);
     if (!marker) { this.setData({ selected: null, message: '未找到对应点位' }); return; }
     this.select(marker.pointId);
@@ -57,27 +67,49 @@ Page(withMotion({
   },
   overview() {
     if (!this.data.view) return;
-    this.setData({...this.cameraPatch(null),selected:null,message:''});
+    this.updateCamera({...this.cameraPatch(null),selected:null,message:''});
   },
-  cameraPatch(point) {
-    const home=this.overviewCamera;
-    if(!home)return {};
-    return {'view.center':point||home.center,'view.includePoints':point?[]:home.points,mapIncludePoints:point?[]:home.bounds,scale:point?16:14,focused:!!point};
+  updateCamera(patch, mounted = true) {
+    const request = ++this.cameraSequence;
+    this.setData(patch, () => {
+      if (!mounted || request !== this.cameraSequence || this.data.focused || this.data.mapFailed) return;
+      const points = this.overviewCamera?.bounds;
+      if (!points || points.length < 2 || typeof wx.createMapContext !== 'function') return;
+      // On return the scale attribute rounds to an integer. Native fitting keeps
+      // the fractional zoom and animates back to the original padded bounds.
+      wx.createMapContext('route-map', this).includePoints({points, padding:[0,0,0,0]});
+    });
+  },
+  onUnload() { this.cameraSequence++; },
+  cameraPatch(point, initialView) {
+    const home = this.overviewCamera;
+    if (!home) return {};
+    const center = point || home.center, includePoints = point ? [] : home.points;
+    const viewPatch = initialView
+      ? {view:{...initialView, center, includePoints}}
+      : {'view.center':center, 'view.includePoints':includePoints};
+    return {...viewPatch, mapIncludePoints:point ? [] : home.bounds, scale:point ? 16 : home.scale, focused:!!point};
   },
   checkinHere(e) {
     const {view, selected, leg} = this.data;
     const point = e.currentTarget.dataset.target === 'leg' ? leg?.pointId : selected?.pointId;
-    if (view?.routeId && point) wx.navigateTo({url: '/pages/checkins/checkins?id=' + view.routeId + '&point=' + point});
+    if (view?.routeId && point) pushOnce(this, wx, '/pages/checkins/checkins?id=' + view.routeId + '&point=' + point);
   },
   select(pointId, afterRender) {
+    this.cameraSequence++;
+    this.setData(this.selectionPatch(pointId, this.data.view), afterRender);
+  },
+  selectionPatch(pointId, view, initial = false) {
     const result = maps.pointDetail(pointId);
-    if (!result.ok) { this.setData({ selected: null, message: result.message }); return; }
-    const data = { ...result.data, noticeDisplay: noticeOf(result.data.notice) }, view = this.data.view;
+    if (!result.ok) return {selected:null, message:result.message};
+    const selected = {...result.data, noticeDisplay:noticeOf(result.data.notice)};
+    // The last visible card stays inside its clipping region while it folds away.
+    const content = {selected, previewStop:selected};
     if (!view || !view.markers.some(m => m.pointId === pointId)) {
-      this.setData({ selected: data, message: '该点位暂缺可展示的线上坐标' }, afterRender); return;
+      return {...content, message:'该点位暂缺可展示的线上坐标'};
     }
-    // 清空初始全路线边界，让中心切换到选中点；未落图点不改变地图位置。
-    this.setData({ ...this.cameraPatch(data.coordinates),selected:data, message: '' }, afterRender);
+    const camera = this.cameraPatch(selected.coordinates, initial ? view : null);
+    return {...camera, ...content, message:''};
   },
   restartWalk() {
     if (this.data.navBusy) return;
@@ -92,7 +124,7 @@ Page(withMotion({
     const stored = walkPosition.save(view.routeId, stops, index);
     const leg=maps.walkingLeg(stops,index);
     const coord=leg?.available?stops[index].point.coordinates:null;
-    this.setData({...this.cameraPatch(coord?{latitude:coord.latitude,longitude:coord.longitude}:null),selected:null,legIndex:index,leg, tripFinished: index === stops.length,
+    this.updateCamera({...this.cameraPatch(coord?{latitude:coord.latitude,longitude:coord.longitude}:null),selected:null,legIndex:index,leg, tripFinished: index === stops.length,
       message: stored ? '' : '本次进度已更新，暂时无法保存到本机'});
   },
   nextLeg() {

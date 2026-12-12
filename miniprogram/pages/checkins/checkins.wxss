@@ -13,13 +13,18 @@
 .progress-track{height:9rpx;border-radius:8rpx;background:rgba(255,255,255,.36);margin-top:18rpx;width:100%;overflow:hidden}
 .progress-track>view{height:100%;background:#ffdf93;border-radius:8rpx}
 .section__head{margin:22rpx 0 12rpx}
-.checkin-card{border-bottom:1rpx solid var(--color-line);overflow:hidden}
-.checkin-card--open{margin:10rpx 0;border:0;border-radius:22rpx;background:#e9f0ea}
-.task-head{display:flex;align-items:center;gap:18rpx;width:100%;margin:0;padding:25rpx 12rpx;line-height:1.5;background:transparent;text-align:left}
-.checkin-card--open .task-head{padding:24rpx}
+.checkin-card{border-bottom:1rpx solid var(--color-line);overflow:hidden;transition:background-color 220ms ease,border-color 220ms ease,border-radius 220ms ease}
+.checkin-card--open{border-color:transparent;border-radius:22rpx;background:#e9f0ea}
+.task-head{display:flex;align-items:center;gap:18rpx;width:100%;margin:0;padding:25rpx 24rpx;line-height:1.5;background:transparent;text-align:left}
+
 .checkin-number{display:flex;align-items:center;justify-content:center;flex:none;width:50rpx;height:50rpx;border-radius:50%;border:2rpx solid #b2c4b8;color:var(--color-primary);font-size:24rpx}
 .checkin-card--done .checkin-number,.checkin-card--open .checkin-number{color:white;background:var(--color-primary);border-color:var(--color-primary)}
 .task-name{flex:1;color:var(--color-text);font-size:29rpx;font-weight:600}
-.task-state,.task-toggle{font-size:23rpx;color:var(--color-primary)}.task-toggle{font-size:34rpx}
+.task-state,.task-toggle{font-size:23rpx;color:var(--color-primary)}.task-toggle{width:24rpx;height:24rpx;position:relative}
+.task-toggle::before,.task-toggle::after{content:"";position:absolute;top:50%;left:0;width:100%;height:3rpx;background:currentColor;border-radius:3rpx}
+.task-toggle::after{transform:rotate(90deg);transition:transform 210ms ease}
+.checkin-card--open .task-toggle::after{transform:rotate(0)}
+.checkin-number{transition:color 200ms ease,border-color 200ms ease,background-color 200ms ease}
+@media(prefers-reduced-motion:reduce){.checkin-number,.task-toggle::after,.checkin-card{transition:none}}
 .task-body{padding:0 24rpx 26rpx}.checkin-tags text,.checkin-actions .secondary{background:var(--color-bg)}
 .checkin-actions .button{font-size:26rpx}.share-story .text-button{margin:14rpx auto 0}

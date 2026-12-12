@@ -10,32 +10,35 @@ function confirmRemoval(title, content) {
 }
 Page(withMotion({
   openGuide(){this.selectComponent('#city-guide')?.open();},
- data:{route:null,tasks:[],progress:null,message:'',busy:false, operation:'', expandedId:'', feedbackId:'', posterVisible:false,posterPath:'',cover:'',progressPercent:0},
- onLoad(options){this.alive=true;this.justLoaded=true;this.id=options.id;this.refresh();
-  const target=this.data.tasks.find(task=>task.pointId===options.point);
-  const first=target || this.data.tasks.find(task=>!task.completed) || this.data.tasks[0];
-  this.setData({expandedId:first?.pointId || ''});
-  this.scrollOnReady=target?.pointId;
-  this.showShareOnReady=!target && options.section==='share';
+ data:{ready:false,route:null,tasks:[],progress:null,message:'',busy:false, operation:'', expandedId:'', feedbackId:'', posterVisible:false,posterPath:'',cover:'',progressPercent:0},
+ onLoad(options){this.alive=true;this.justLoaded=true;this.id=options.id;
+  this.refresh(options);
+  this.showShareOnReady=!this.scrollOnReady && options.section==='share';
  },
  onShow(){if(this.id){if(!this.justLoaded)this.refresh();this.justLoaded=false;this.cleanup();}},
  onReady(){
-  if(this.showShareOnReady) wx.pageScrollTo({selector:'#journey-card',duration:0});
-  else if(this.scrollOnReady) wx.pageScrollTo({selector:'#stop-'+this.scrollOnReady,offsetTop:-12,duration:0});
+  if(this.showShareOnReady) wx.pageScrollTo({selector:'#journey-card',duration:240});
+  else if(this.scrollOnReady) wx.pageScrollTo({selector:'#stop-'+this.scrollOnReady,offsetTop:-12,duration:240});
  },
  expand(e){
   const id=e.currentTarget.dataset.id;
   if(!this.data.busy)this.setData({expandedId:this.data.expandedId===id?'':id});
  },
  onUnload(){this.alive=false;},
- refresh(){
+ refresh(initial){
   const route=repo.detail(this.id);
   let records=[],error='';
   try{records=checkins.list().filter(r=>r.routeId===this.id);}catch(e){error=e.message;}
   const byPoint=new Map(records.map(r=>[r.pointId,r]));
   const done=new Set(route?route.stops.filter(s=>byPoint.has(s.pointId)).map(s=>s.pointId):[]);
   const progress=route&&!error?{completed:done.size,total:route.stops.length,pointIds:[...done]}:null;
-  this.setData({route:route?{id:route.id,name:route.name}:null,cover:coverOf(route),progressPercent:progress?.total?Math.round(progress.completed/progress.total*100):0,progress,...(error?{message:error}:{}),
+  const selection = {};
+  if(initial && route) {
+   const target = route.stops.find(s=>s.pointId===initial.point);
+   this.scrollOnReady = target?.pointId;
+   selection.expandedId = (target || route.stops.find(s=>!done.has(s.pointId)) || route.stops[0])?.pointId || '';
+  }
+  this.setData({...selection,ready:true,route:route?{id:route.id,name:route.name}:null,cover:coverOf(route),progressPercent:progress?.total?Math.round(progress.completed/progress.total*100):0,progress,...(error?{message:error}:{}),
    tasks:route?route.stops.map(s=>{const record=byPoint.get(s.pointId);return {order:s.order,pointId:s.pointId,name:s.point.name,photoTags:s.point.photoTags||[],photoIds:record&&record.photoIds||[],completed:done.has(s.pointId)};}):[]});
 
  },

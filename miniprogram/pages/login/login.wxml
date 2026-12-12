@@ -1,8 +1,12 @@
 <view class="welcome">
  <view class="cover"><image class="backdrop" src="/assets/photos/jiaxiu.jpg" mode="aspectFill" aria-label="甲秀楼与南明河"/><view class="shade"></view><image class="autograph" mode="aspectFit" src="/assets/brand/guiyang.svg" aria-label="贵阳漫游"/></view>
  <view class="panel">
+  <block wx:if="{{checking}}">
+   <button class="primary" disabled loading>正在验证登录状态</button>
+   <button class="quiet" hover-class="pressed" bindtap="browse">先逛逛</button>
+  </block>
+  <block wx:elif="{{ready}}">
   <view class="heading" wx:if="{{signed}}">我的账号</view>
-  <view wx:if="{{checking}}" class="hint">正在验证登录状态…</view>
   <view wx:if="{{message}}" class="message" aria-live="polite">{{message}}</view>
   <block wx:if="{{signed}}">
    <text class="hint">已通过微信登录，足迹保存在当前设备。</text>
@@ -14,6 +18,7 @@
    <button class="quiet" hover-class="pressed" disabled="{{busy}}" bindtap="browse">先逛逛</button>
   </block>
   <button class="privacy" hover-class="pressed" bindtap="togglePrivacy">登录与隐私</button>
-  <text class="explain" wx:if="{{privacy}}">登录仅用于验证微信身份，无需提供手机号、头像或昵称。收藏、打卡和浏览记录仍保存在当前设备，退出登录后保留。</text>
+  <view class="motion-collapse {{privacy?'motion-collapse--open':''}}" aria-hidden="{{!privacy}}"><view class="motion-collapse__inner"><text class="explain">登录仅用于验证微信身份，无需提供手机号、头像或昵称。收藏、打卡和浏览记录仍保存在当前设备，退出登录后保留。</text></view></view>
+  </block>
  </view>
 </view>

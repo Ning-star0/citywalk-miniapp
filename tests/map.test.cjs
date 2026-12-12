@@ -348,3 +348,38 @@ test('步行目标可以恢复、退回，路线重排后从首站开始',()=>{
   position.save('gyr_001',stops,0);assert.equal(position.restore('gyr_001',stops),0);
  } finally {global.wx=previous;}
 });
+
+test('从详情直达站点只提交一次地图视野，精灵打开时保留视野并拦截底图误触',()=>{
+  const page=mapPage(), cameras=[];
+  const apply=page.setData;
+  page.setData=patch=>{
+    apply.call(page,patch);
+    if(patch.view || patch['view.center']) cameras.push(page.data.view.center);
+  };
+  page.onLoad({id:'gyr_001',point:'gyp_002'});
+  assert.equal(cameras.length,1);
+  assert.equal(cameras[0].latitude,fixture.points[1].coordinates.latitude);
+  assert.equal(page.data.mapIncludePoints.length,0);
+  page.guideVisibility({detail:{open:true}});
+  page.onMarkerTap({detail:{markerId:0}});
+  assert.equal(page.data.selected.pointId,'gyp_002');
+  page.guideVisibility({detail:{open:false}});
+  assert.equal(cameras.length,1);
+  page.overview();
+  assert.equal(page.data.selected,null);
+  assert.equal(page.data.previewStop.pointId,'gyp_002');
+  assert.equal(page.data.mapIncludePoints.length,2);
+});
+
+test('全览根据实际视口恢复中心和缩放，适配窄屏和短屏，不改变点位',()=>{
+ const {viewportPoints,overviewFrame}=require('../miniprogram/services/map-viewport');
+ const points=[{latitude:26.579,longitude:106.710},{latitude:26.585,longitude:106.721}];
+ const bounds=viewportPoints(points),fallback=points[0];
+ const wide=overviewFrame(bounds,fallback,{windowWidth:390,windowHeight:753});
+ const narrow=overviewFrame(bounds,fallback,{windowWidth:320,windowHeight:640});
+ const short=overviewFrame(bounds,fallback,{windowWidth:390,windowHeight:480});
+ assert.ok(wide.scale>narrow.scale && wide.scale>short.scale);
+ assert.ok(wide.center.latitude>points[0].latitude && wide.center.latitude<points[1].latitude);
+ assert.equal(wide.center.longitude,(bounds[0].longitude+bounds[1].longitude)/2);
+ assert.deepEqual(overviewFrame([],fallback),{center:fallback,scale:14});
+});

@@ -1,17 +1,24 @@
 const { openMainTab } = require('../../services/main-tabs');
 const guide = require('../../services/guide-agent');
-const CLOSE_DURATION_MS = 200; // Keep in sync with the exit animation in city-guide.wxss.
+const CLOSE_DURATION_MS = 235; // Allow a frame after the 200ms exit before dropping the chat.
 Component({
  properties:{embedded:{type:Boolean,value:false},routeId:{type:String,value:''},raised:{type:Boolean,value:false}},
  data:{closing:false,visible:false,input:'',query:'',reply:'',routes:[],action:null,personal:false,busy:false,mode:'',history:[],anchor:'',suggestions:['推荐夜景路线','继续上次的路线','查看我的收藏']},
  lifetimes:{detached(){this.ticket=(this.ticket||0)+1;this.cancelClose();}},
- pageLifetimes:{hide(){this.resetChat();this.cancelClose();this.setData({visible:false,closing:false});this.triggerEvent('visibility',{open:false});}},
+ pageLifetimes:{
+  hide(){
+   if (!this.data.visible) return;
+   this.cancelClose();
+   this.resetChat({visible:false,closing:false});
+   this.triggerEvent('visibility',{open:false});
+  }
+ },
  methods:{
-  resetChat() {
+  resetChat(state = {}) {
    this.resumePlan=null;
    this.ticket=(this.ticket||0)+1;
    this.session='walk-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9);
-   this.setData({personal:false,busy:false,input:'',query:'',reply:'',action:null,routes:[],mode:'',history:[],anchor:''});
+   this.setData({personal:false,busy:false,input:'',query:'',reply:'',action:null,routes:[],mode:'',history:[],anchor:'',...state});
   },
   personalChange(e){
    const enabled=!!e.detail.value;
@@ -19,17 +26,16 @@ Component({
     const resume=this.resumePlan;this.resumePlan=null;
     const r=resume();this.setData({personal:true,reply:r.text,routes:r.routes||[],action:r.action||null});return;
    }
-   this.resetChat();
-   this.setData({personal:enabled});
+   this.resetChat({personal:enabled});
   },
   cancelClose() {
    if (this.closeTimer && typeof clearTimeout === 'function') clearTimeout(this.closeTimer);
    this.closeTimer = null;
   },
   open() {
+   if (this.data.visible && !this.data.closing) return;
    this.cancelClose();
-   this.resetChat();
-   this.setData({visible:true, closing:false});
+   this.resetChat({visible:true,closing:false});
    this.triggerEvent('visibility', {open:true});
   },
   close(after) {
@@ -38,8 +44,7 @@ Component({
    this.setData({closing:true});
    const finish = () => {
     this.closeTimer = null;
-    this.resetChat();
-    this.setData({visible:false, closing:false});
+    this.resetChat({visible:false,closing:false});
     this.triggerEvent('visibility', {open:false});
     if (typeof after === 'function') after();
    };

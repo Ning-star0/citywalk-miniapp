@@ -1,7 +1,7 @@
 <view hover-class="motion-card-press" hover-stay-time="80" wx:if="{{route}}" class="route-card {{variant==='grid'?'route-card--grid':variant==='list'?'route-card--list':''}}" bindtap="open" role="button" aria-label="{{route.name}}">
- <view class="cover" wx:if="{{cover && !coverFailed}}"><image class="cover__image" src="{{cover}}" mode="aspectFill" lazy-load binderror="coverError" aria-label="{{photoLabel || route.name}}"/></view>
+ <view class="cover" wx:if="{{cover && !coverFailed}}"><image class="cover__image" src="{{cover}}" mode="aspectFill" lazy-load="{{variant!=='list'}}" binderror="coverError" aria-label="{{photoLabel || route.name}}"/></view>
  <view class="content">
-  <view class="title-row"><view class="name">{{route.name}}</view><button hover-stop-propagation="{{true}}" hover-class="motion-press" hover-stay-time="80" class="favorite {{saved?'favorite--on':''}}" catchtap="favorite" aria-label="{{saved?'取消收藏':'收藏路线'}}" aria-pressed="{{saved}}"><image src="/assets/icons/bookmark{{saved?'-active':''}}.png"/></button></view>
+  <view class="title-row"><view class="name">{{route.name}}</view><button hover-stop-propagation="{{true}}" hover-class="motion-press" hover-stay-time="80" class="favorite {{saved?'favorite--on':''}}" catchtap="favorite" aria-label="{{saved?'取消收藏':'收藏路线'}}" aria-pressed="{{saved}}"><view class="save-mark {{saved?'save-mark--on':''}}" aria-hidden="true"><image src="/assets/icons/bookmark.png"/><image class="save-mark__active" src="/assets/icons/bookmark-active.png"/></view></button></view>
   <view class="meta"><text>{{route.distanceKm}} km</text><text>{{durationText}}</text><text>{{route.stopCount}} 站</text></view>
   <view class="card-footer"><text>{{difficulty}}{{themeText?' · '+themeText:''}}</text><text wx:if="{{draft && !groupedStatus}}" class="draft-note">待核对</text></view>
  </view>

@@ -9,4 +9,26 @@ function viewportPoints(points) {
  return [{latitude:Math.max(-90,south-y),longitude:Math.max(-180,west-x)},
   {latitude:Math.min(90,north+y*1.75),longitude:Math.min(180,east+x)}];
 }
-module.exports={viewportPoints};
+// The native map fits include-points when created, but may apply the explicit
+// scale last on later updates. Match both values to the same Web Mercator box.
+function overviewFrame(bounds, fallback, windowInfo) {
+ const frame = {center:fallback, scale:14};
+ const {windowWidth:w, windowHeight:h} = windowInfo || {};
+ if (!bounds || bounds.length !== 2 || !(w > 0 && h > 0)) return frame;
+ const [sw, ne] = bounds;
+ const project = lat => Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360));
+ const south = project(sw.latitude), north = project(ne.latitude);
+ const dx = (ne.longitude - sw.longitude) / 360, dy = (north - south) / (2 * Math.PI);
+ if (!(dx > 0 && dy > 0 && Number.isFinite(dy))) return frame;
+ // Matches .map-canvas-wrap: clamp(365rpx, 36vh, 630rpx).
+ const height = Math.min(630 * w / 750, Math.max(365 * w / 750, h * .36));
+ const zoom = Math.log2(Math.min(w / dx, height / dy) / 256);
+ return {
+  center: {
+   latitude: (2 * Math.atan(Math.exp((south + north) / 2)) - Math.PI / 2) * 180 / Math.PI,
+   longitude: (sw.longitude + ne.longitude) / 2
+  },
+  scale: Math.min(18, Math.max(3, Math.round(zoom * 100) / 100))
+ };
+}
+module.exports={viewportPoints,overviewFrame};

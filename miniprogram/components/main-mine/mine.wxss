@@ -7,11 +7,14 @@
 .journal-intro .title{font-size:53rpx;margin:0}
 .account-link{display:flex;align-items:center;gap:15rpx;color:#fff;background:rgba(23,48,38,.43);border:1rpx solid rgba(255,255,255,.55);border-radius:50rpx;padding:0 24rpx;margin:0;height:69rpx;font-size:25rpx;line-height:1}
 .account-link text{font-size:36rpx}
-.journal-tabs{display:flex;border-bottom:1rpx solid var(--color-line);margin-bottom:18rpx}
-.journal-tabs button{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:6rpx;padding:33rpx 0 25rpx;margin:0;border-radius:0;background:transparent;color:#68756e;font-size:25rpx;line-height:1.35}
+.journal-tabs{position:relative;display:flex;border-bottom:1rpx solid var(--color-line);margin-bottom:18rpx}
+.journal-tabs button{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:6rpx;padding:33rpx 0 25rpx;margin:0;border-radius:0;background:transparent;color:#68756e;font-size:25rpx;font-weight:600;line-height:1.35}
 .journal-number{font-size:50rpx;line-height:1.1;font-variant-numeric:tabular-nums}
-.journal-tabs .journal-tab--on{color:var(--color-primary);font-weight:650}
-.journal-tab--on:after{content:"";position:absolute;bottom:0;top:auto;left:50%;width:52rpx;height:6rpx;background:var(--accent);transform:translateX(-50%);border-radius:6rpx}
+.journal-tabs .journal-tab--on{color:var(--color-primary)}
+.journal-rail{position:absolute;left:0;bottom:0;width:33.333%;display:flex;justify-content:center;transition:transform 240ms cubic-bezier(.24,.7,.24,1);pointer-events:none}
+.journal-rail view{width:52rpx;height:6rpx;background:var(--accent);border-radius:6rpx}
+.journal-results{min-height:284rpx}
+@media(prefers-reduced-motion:reduce){.journal-rail{transition:none}}
 .journal-empty{padding:34rpx 10rpx 44rpx;text-align:center}
 .journal-empty>image{width:58rpx;height:58rpx;opacity:.72}
 .journal-empty .name{font-size:27rpx;font-weight:500;color:var(--color-muted);margin:8rpx 0}

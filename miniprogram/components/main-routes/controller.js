@@ -18,7 +18,7 @@ module.exports = (wx, getApp) => ({
     districts: [], businessDistricts: [], metros: [], themes: [], favoriteMessage: '',
     durations: [{ label: '全部耗时', value: 0 }, { label: '2小时内', value: 120 }, { label: '4小时内', value: 240 }, { label: '8小时内', value: 480 }],
     sorts: [{label:'默认顺序',value:''},{label:'路线长度',value:'distance'},{label:'总耗时',value:'duration'},{label:'难度',value:'difficulty'}],
-    results: []
+    results: [], filterChips: [], ready:false
   },
   onShow() {
     const app = getApp();
@@ -28,14 +28,17 @@ module.exports = (wx, getApp) => ({
       for (const key of Object.keys(defaults())) {
         if (typeof pending[key] === typeof defaults()[key]) next[key] = pending[key];
       }
-      this.setData(next);
+      cancel(this.timer);
       delete app.globalData.pendingFilter;
+      this.refresh({...next,filtersOpen:false});
+      return;
     }
     this.refresh();
   },
   onUnload() { cancel(this.timer); },
-  refresh() {
-    const includeDrafts = this.data.includeDrafts;
+  refresh(changes = {}) {
+    const state = {...this.data, ...changes};
+    const includeDrafts = state.includeDrafts;
     let saved = [], favoriteMessage = '';
     try { saved = favorites.list({ strict: true }); } catch (e) { favoriteMessage = e.message; }
     let options={};
@@ -44,30 +47,32 @@ module.exports = (wx, getApp) => ({
       options={districts:f.districts,businessDistricts:f.businessDistricts,metros:f.metros,themes:f.themes};
     }
     const facets=this.facets;
-    const keyword = String(this.data.keyword || '').trim();
+    const keyword = String(state.keyword || '').trim();
     // Tab 计数只看关键词，不看当前片区，否则选中一个片区后其他片区全变 0
     if(this.lastKeyword!==keyword){
       this.tabRows=discover.areaTabs(repo.list({includeDrafts,keyword}));this.lastKeyword=keyword;options.areas=this.tabRows;
     }
     const areas=this.tabRows;
-    const current = areas.find(tab => tab.key === this.data.area) || areas[0];
+    const current = areas.find(tab => tab.key === state.area) || areas[0];
     const activeFilters = ['area', 'district', 'businessDistrict', 'theme', 'metroStation', 'maxMinutes']
-      .filter(key => this.data[key] !== defaults()[key] && (key !== 'area' || current.key !== ALL))
-      .map(key => ({key, label: key === 'maxMinutes' ? this.data[key] / 60 + '小时内' : this.data[key]}));
+      .filter(key => state[key] !== defaults()[key] && (key !== 'area' || current.key !== ALL))
+      .map(key => ({key, label: key === 'maxMinutes' ? state[key] / 60 + '小时内' : state[key]}));
     const results = cards(repo.list({
       includeDrafts,
-      keyword: this.data.keyword,
+      keyword: state.keyword,
       area: current.key,
-      district: this.data.district,
-      businessDistrict: this.data.businessDistrict,
-      metroStation: this.data.metroStation,
-      theme: this.data.theme,
-      maxMinutes: this.data.maxMinutes,
-      sortBy: this.data.sortBy
+      district: state.district,
+      businessDistrict: state.businessDistrict,
+      metroStation: state.metroStation,
+      theme: state.theme,
+      maxMinutes: state.maxMinutes,
+      sortBy: state.sortBy
     }), saved);
     this.setData({
-      activeFilters, favoriteMessage,
-      filterIndices: {theme:Math.max(0,facets.themes.indexOf(this.data.theme)),metroStation:Math.max(0,facets.metros.indexOf(this.data.metroStation)),maxMinutes:Math.max(0,this.data.durations.findIndex(row=>row.value===Number(this.data.maxMinutes))),sortBy:Math.max(0,this.data.sorts.findIndex(row=>row.value===this.data.sortBy))},
+      ...changes, activeFilters, favoriteMessage, ready:true,
+      // Retain the last chips inside the clipped row until it has folded.
+      ...(activeFilters.length ? {filterChips:activeFilters} : {}),
+      filterIndices: {theme:Math.max(0,facets.themes.indexOf(state.theme)),metroStation:Math.max(0,facets.metros.indexOf(state.metroStation)),maxMinutes:Math.max(0,state.durations.findIndex(row=>row.value===Number(state.maxMinutes))),sortBy:Math.max(0,state.sorts.findIndex(row=>row.value===state.sortBy))},
       ...options,
       area: current.key,
       activeTabId: current.id,
@@ -77,28 +82,26 @@ module.exports = (wx, getApp) => ({
   search(e) {
     this.setData({ keyword: e.detail.value });
     cancel(this.timer);
-    this.timer = delay(() => this.refresh(), 200);
+    this.timer = delay(() => this.refresh(), 140);
   },
   submitSearch(e){
-    cancel(this.timer);this.setData({keyword:e.detail.value});this.refresh();
+    cancel(this.timer);this.refresh({keyword:e.detail.value});
   },
   clearKeyword() {
     cancel(this.timer);
-    this.setData({ keyword: '' });
-    this.refresh();
+    this.refresh({keyword:''});
   },
   areaSelect(e) {
     const value = e.currentTarget.dataset.value;
     if (!value || value === this.data.area) return;
-    this.setData({ area: value });
-    this.refresh();
+    cancel(this.timer);
+    this.refresh({area:value});
   },
   filter(e) {
     const { key, value } = e.currentTarget.dataset;
     if (!['area', 'district', 'businessDistrict', 'metroStation', 'theme', 'maxMinutes', 'sortBy'].includes(key)) return;
     if(this.data[key]===value)return;
-    cancel(this.timer);this.setData({ [key]: value });
-    this.refresh();
+    cancel(this.timer);this.refresh({[key]:value});
   },
   clearFilter(e) {
     const key = e.currentTarget.dataset.key;
@@ -106,11 +109,10 @@ module.exports = (wx, getApp) => ({
   },
   toggleFilters(){this.setData({filtersOpen:!this.data.filtersOpen});},
   selectFilter(e){const {key,options}=e.currentTarget.dataset;const allowed={theme:'themes',metroStation:'metros',maxMinutes:'durations',sortBy:'sorts'};if(allowed[key]!==options)return;const i=Number(e.detail.value),rows=this.data[options];if(!Number.isInteger(i)||i<0||i>=rows.length)return;const row=rows[i];this.filter({currentTarget:{dataset:{key,value:typeof row==='object'?row.value:row}}});},
-  resetFilters(){cancel(this.timer);this.setData({...defaults(),keyword:this.data.keyword,filtersOpen:false});this.refresh();},
+  resetFilters(){cancel(this.timer);this.refresh({...defaults(),keyword:this.data.keyword,filtersOpen:false});},
   reset() {
     cancel(this.timer);
-    this.setData({...defaults(), filtersOpen: false});
-    this.refresh();
+    this.refresh({...defaults(),filtersOpen:false});
   },
   favorite(e) {
     try {

@@ -19,6 +19,12 @@
 .route-card--list .meta{font-size:24rpx;flex-wrap:wrap;margin-top:16rpx}
 .route-card--list .card-footer{margin-top:16rpx}
 .route-card--grid{margin:0}.route-card--grid .cover{height:304rpx}
-.motion-card-press{transform:scale(.983)}.motion-press{opacity:.65}
+.motion-card-press{transform:scale(.983)}.motion-press{transform:scale(.965)}.favorite{transition:transform 125ms ease-out}
 @media(max-width:355px){.route-card--list .cover{width:162rpx}.route-card--list .meta{font-size:23rpx}.route-card--list .name{font-size:29rpx}.meta text+text:before{margin:0 10rpx 4rpx}}
-@media(prefers-reduced-motion:reduce){.route-card{transition:none}.motion-card-press{transform:none}}
+@media(prefers-reduced-motion:reduce){.route-card,.favorite{transition:none}.motion-card-press,.motion-press{transform:none}}
+.save-mark{position:relative;width:39rpx;height:39rpx}
+.save-mark image{position:absolute;inset:0;transition:opacity 150ms ease,transform 180ms ease}
+.save-mark .save-mark__active{opacity:0;transform:scale(.82)}
+.save-mark--on image{opacity:0}
+.save-mark--on .save-mark__active{opacity:1;transform:scale(1)}
+@media(prefers-reduced-motion:reduce){.save-mark image{transition:none}}

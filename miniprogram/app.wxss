@@ -13,8 +13,10 @@ view,text,input,button,image{box-sizing:border-box}button::after{border:0}button
 .areatabs{width:100%;white-space:nowrap;margin:18rpx 0}
 .areatabs__track{display:flex;align-items:center;gap:38rpx}
 .areatab{flex:none;position:relative;padding:13rpx 0 17rpx;color:#606f69;font-size:27rpx;line-height:1.45}
-.areatab--on{color:var(--color-text);font-weight:650}
-.areatab--on:after{position:absolute;content:"";width:32rpx;bottom:2rpx;left:50%;transform:translateX(-50%);height:6rpx;border-radius:6rpx;background:var(--accent)}
+.areatab--on{color:var(--color-text);font-weight:600}
+.areatab:after{position:absolute;content:"";width:32rpx;bottom:2rpx;left:50%;transform:translateX(-50%) scaleX(0);height:6rpx;border-radius:6rpx;background:var(--accent);transition:transform 165ms ease-out}
+.areatab--on:after{transform:translateX(-50%) scaleX(1)}
+@media(prefers-reduced-motion:reduce){.areatab:after{transition:none}}
 .section__head{display:flex;align-items:center;justify-content:space-between;gap:14rpx;margin:40rpx 0 22rpx}
 .section__title{font-size:39rpx;line-height:1.35;font-weight:700;letter-spacing:1rpx;font-family:var(--serif)}
 .section__sub{font-size:23rpx;color:var(--color-muted)}

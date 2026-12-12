@@ -35,8 +35,7 @@ function end(e, owner) {
     return;
   }
   s.drag = false;
-  var el = owner.selectComponent('.guide-drag');
-  if (el) el.setStyle({transition: '', transform: 'translateY(100%)'});
+  // Leave the drag at release position. The tray owns the remaining exit.
   owner.callMethod('dismissGesture', {});
 }
 module.exports = {start: start, move: move, end: end, cancel: cancel};
