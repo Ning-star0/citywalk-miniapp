@@ -4,13 +4,16 @@
     <swiper-item aria-hidden="{{current !== 1}}"><main-routes id="main-routes" active="{{current === 1}}"/></swiper-item>
     <swiper-item aria-hidden="{{current !== 2}}"><main-mine id="main-mine" active="{{current === 2}}" bind:tabselect="selectTab"/></swiper-item>
   </swiper>
-  <view class="main-tabs__bar" role="tablist" aria-label="主导航">
+  <view class="main-tabs__bar">
+   <view class="main-tabs__rail" role="tablist" aria-label="主导航">
     <view class="main-tabs__indicator" style="transform:translateX({{initialIndex * 100}}%)"><view/></view>
     <button class="main-tabs__tab {{index === current ? 'main-tabs__tab--active' : ''}}" wx:for="{{tabs}}" wx:key="id"
       data-id="{{item.id}}" bindtap="selectTab" role="tab" aria-selected="{{index === current}}" hover-class="motion-press">
       <view class="main-tabs__icon"><image src="/assets/icons/{{item.icon}}.png"/><image class="main-tabs__on" src="/assets/icons/{{item.icon}}-active.png"/></view>
       <text>{{item.label}}</text>
     </button>
+   </view>
+   <button class="main-tabs__assistant" hover-class="motion-press" bindtap="openGuide" aria-label="打开微旅精灵"><view><image src="/assets/icons/ink-spirit.svg"/></view></button>
   </view>
-  <city-guide id="city-guide" raised="{{true}}"/>
+  <city-guide id="city-guide" embedded="{{true}}"/>
 </view>

@@ -1,8 +1,7 @@
 <view class="welcome">
- <view class="brand"><image src="/assets/brand/avatar-jiaxiu-woodcut.png" mode="aspectFit"/><text>城市微旅</text></view>
- <view class="cover"><image src="/assets/photos/jiaxiu.jpg" mode="aspectFill" aria-label="甲秀楼与南明河"/><view class="shade"></view><view class="cover-copy"><text>贵阳</text><view>沿河入城</view></view></view>
+ <view class="cover"><image class="backdrop" src="/assets/photos/jiaxiu.jpg" mode="aspectFill" aria-label="甲秀楼与南明河"/><view class="shade"></view><image class="autograph" mode="aspectFit" src="/assets/brand/guiyang.svg" aria-label="贵阳漫游"/></view>
  <view class="panel">
-  <view class="heading">{{signed?'我的账号':'登录城市微旅'}}</view>
+  <view class="heading" wx:if="{{signed}}">我的账号</view>
   <view wx:if="{{checking}}" class="hint">正在验证登录状态…</view>
   <view wx:if="{{message}}" class="message" aria-live="polite">{{message}}</view>
   <block wx:if="{{signed}}">
@@ -14,7 +13,7 @@
    <button class="primary" hover-class="pressed" disabled="{{busy || checking}}" bindtap="signIn">{{busy?'正在登录…':'微信一键登录'}}</button>
    <button class="quiet" hover-class="pressed" disabled="{{busy}}" bindtap="browse">先逛逛</button>
   </block>
-  <button class="privacy" hover-class="pressed" bindtap="togglePrivacy">登录隐私说明</button>
+  <button class="privacy" hover-class="pressed" bindtap="togglePrivacy">登录与隐私</button>
   <text class="explain" wx:if="{{privacy}}">登录仅用于验证微信身份，无需提供手机号、头像或昵称。收藏、打卡和浏览记录仍保存在当前设备，退出登录后保留。</text>
  </view>
 </view>

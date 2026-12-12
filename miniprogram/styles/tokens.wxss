@@ -1,2 +1,8 @@
-/* 企业交付视觉：真实摄影、克制层级、可读对比；D/E共用运行时规范。 */
-page{--color-bg:#f5f5ef;--color-surface:#fff;--color-text:#183e35;--color-muted:#78837b;--color-primary:#15584b;--color-primary-deep:#103f36;--color-primary-soft:#e8eee7;--color-line:#e4e8df;--color-draft-bg:#f7ebd5;--color-draft-text:#87652e;--color-warn-bg:#f7efdd;--color-warn-text:#826530;--color-danger-bg:#fbe9e4;--color-danger-text:#a74332;--radius-card:28rpx;--space-page:36rpx}
+page{
+ --color-bg:#fcfaf5;--color-surface:#fff;--color-text:#172f2b;--color-muted:#65736f;
+ --color-primary:#126252;--color-primary-deep:#103f36;--color-primary-soft:#e3eee7;
+ --color-line:#e2e4da;--color-draft-bg:#f7ebd5;--color-draft-text:#805320;
+ --color-warn-bg:#f7efdd;--color-warn-text:#775325;--color-danger-bg:#fbe9e4;--color-danger-text:#a74332;
+ --accent:#c94d32;--radius-card:24rpx;--space-page:34rpx;
+ --serif:"Songti SC","STSong","Noto Serif CJK SC",serif
+}

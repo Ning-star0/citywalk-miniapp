@@ -18,4 +18,4 @@ const POINTS = {
 };
 const pointPhoto = id => byKey[POINTS[id]] || null;
 function duration(value){const n=Number(value);if(!Number.isFinite(n)||n<0)return '耗时待补';const h=Math.floor(n/60),m=n%60;return h?(h+'小时'+(m?m+'分':'')):m+'分钟';}
-module.exports={media,routePhoto,areaPhoto,pointPhoto,duration,themeIcon:value=>'/assets/icons/'+(THEMES[value]||'compass')+'-active.png'};
+module.exports={media,routePhoto,areaPhoto,pointPhoto,duration,themeIcon:value=>THEMES[value]?'/assets/icons/ink-'+THEMES[value]+'.svg':'/assets/icons/compass-active.png'};

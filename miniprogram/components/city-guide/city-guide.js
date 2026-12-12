@@ -2,7 +2,7 @@ const { openMainTab } = require('../../services/main-tabs');
 const guide = require('../../services/guide-agent');
 const CLOSE_DURATION_MS = 200; // Keep in sync with the exit animation in city-guide.wxss.
 Component({
- properties:{routeId:{type:String,value:''},raised:{type:Boolean,value:false}},
+ properties:{embedded:{type:Boolean,value:false},routeId:{type:String,value:''},raised:{type:Boolean,value:false}},
  data:{closing:false,visible:false,input:'',query:'',reply:'',routes:[],action:null,personal:false,busy:false,mode:'',history:[],anchor:'',suggestions:['推荐夜景路线','继续上次的路线','查看我的收藏']},
  lifetimes:{detached(){this.ticket=(this.ticket||0)+1;this.cancelClose();}},
  pageLifetimes:{hide(){this.resetChat();this.cancelClose();this.setData({visible:false,closing:false});this.triggerEvent('visibility',{open:false});}},

@@ -54,23 +54,24 @@ module.exports = (wx, getApp) => ({
     const activeFilters = ['area', 'district', 'businessDistrict', 'theme', 'metroStation', 'maxMinutes']
       .filter(key => this.data[key] !== defaults()[key] && (key !== 'area' || current.key !== ALL))
       .map(key => ({key, label: key === 'maxMinutes' ? this.data[key] / 60 + '小时内' : this.data[key]}));
+    const results = cards(repo.list({
+      includeDrafts,
+      keyword: this.data.keyword,
+      area: current.key,
+      district: this.data.district,
+      businessDistrict: this.data.businessDistrict,
+      metroStation: this.data.metroStation,
+      theme: this.data.theme,
+      maxMinutes: this.data.maxMinutes,
+      sortBy: this.data.sortBy
+    }), saved);
     this.setData({
       activeFilters, favoriteMessage,
       filterIndices: {theme:Math.max(0,facets.themes.indexOf(this.data.theme)),metroStation:Math.max(0,facets.metros.indexOf(this.data.metroStation)),maxMinutes:Math.max(0,this.data.durations.findIndex(row=>row.value===Number(this.data.maxMinutes))),sortBy:Math.max(0,this.data.sorts.findIndex(row=>row.value===this.data.sortBy))},
       ...options,
       area: current.key,
       activeTabId: current.id,
-      results: cards(repo.list({
-        includeDrafts,
-        keyword: this.data.keyword,
-        area: current.key,
-        district: this.data.district,
-        businessDistrict: this.data.businessDistrict,
-        metroStation: this.data.metroStation,
-        theme: this.data.theme,
-        maxMinutes: this.data.maxMinutes,
-        sortBy: this.data.sortBy
-      }), saved)
+      results, allDraft: results.length > 0 && results.every(row => row.status === 'draft')
     });
   },
   search(e) {

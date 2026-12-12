@@ -22,6 +22,7 @@ function mainPage(initialTab) {
       const active = this.selectComponent('#main-' + tabs[this.data.current].id);
       if (active && active.panelReady) active.activate(tabs[this.data.current].id !== 'mine');
     },
+    openGuide() { this.selectComponent('#city-guide')?.open(); },
     selectTab(e) {
       this.showMainTab(e.detail?.id || e.currentTarget.dataset.id);
     },

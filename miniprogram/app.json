@@ -10,9 +10,9 @@
   ],
   "window": {
     "navigationBarTitleText": "城市微旅",
-    "navigationBarBackgroundColor": "#f5f5ef",
+    "navigationBarBackgroundColor": "#fcfaf5",
     "navigationBarTextStyle": "black",
-    "backgroundColor": "#f5f5ef"
+    "backgroundColor": "#fcfaf5"
   },
   "permission": {
     "scope.userLocation": {

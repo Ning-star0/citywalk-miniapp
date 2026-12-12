@@ -9,6 +9,7 @@ function confirmRemoval(title, content) {
  }));
 }
 Page(withMotion({
+  openGuide(){this.selectComponent('#city-guide')?.open();},
  data:{route:null,tasks:[],progress:null,message:'',busy:false, operation:'', expandedId:'', feedbackId:'', posterVisible:false,posterPath:'',cover:'',progressPercent:0},
  onLoad(options){this.alive=true;this.justLoaded=true;this.id=options.id;this.refresh();
   const target=this.data.tasks.find(task=>task.pointId===options.point);
