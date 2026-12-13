@@ -1,0 +1,17 @@
+{
+  "health": 200,
+  "catalog": 200,
+  "revalidate": 304,
+  "packagedVersion": "2026-12-08.1-integration",
+  "liveVersion": "2026-12-07.1-integration",
+  "packagedSHA256": "56e60a2b96667cbfab9fed79d8637f2fdcbdb06de598779875e9167261d06c75",
+  "liveSHA256": "4c6e8c38009ff174c443189d194a268ce6a4955f47b27173872b13797d337066",
+  "routes": {
+    "draft": 8
+  },
+  "points": {
+    "draft": 38,
+    "verified": 21
+  },
+  "pointsWithCoordinates": 38
+}

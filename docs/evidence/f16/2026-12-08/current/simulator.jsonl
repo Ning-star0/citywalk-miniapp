@@ -1,0 +1,19 @@
+{"step":"运行时","result":{"platform":"devtools","SDKVersion":"3.18.2","model":"iPhone 12/13 (Pro)"}}
+{"step":"首页","result":["2026-12-08.1-integration",8,59]}
+{"step":"搜索","result":["老城烟火慢行线"]}
+{"step":"筛选","result":["全部",8,false]}
+{"step":"排序处理函数","result":"distance"}
+{"step":"详情","result":["老城烟火慢行线",7,2.1,272,"draft"]}
+{"step":"地图","result":[3,7,{"name":"喷水池商圈","mapped":false},{"name":"文昌阁城墙残垣","mapped":false},0,0]}
+{"step":"列表点击与标记回调","result":[null,"gyp_002"]}
+{"step":"路线 008","result":[0,5]}
+{"step":"打卡","result":[0,1]}
+{"step":"Canvas","result":["打卡卡片已生成",true]}
+{"step":"我的","result":[true,true,"2026-12-08.1-integration"]}
+{"step":"更新","result":"服务域名尚未开通，请联系小程序维护者"}
+{"step":"小程序网络请求","result":"request:fail url not in domain list"}
+{"step":"已撤销新增收藏打卡","result":[true,true]}
+{"step":"片区与更多筛选","result":["老城核心（喷水池）",2,true]}
+{"step":"列表点击聚焦","result":"gyp_002"}
+{"step":"夜景推荐","result":[true,["花果园夜景环线","南明河古建夜市线"]]}
+{"step":"关闭助手后底图节点","result":[true,true]}

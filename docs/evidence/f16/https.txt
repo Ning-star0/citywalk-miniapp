@@ -1,0 +1,12 @@
+2026-12-06T21:05:27+08:00
+https://me.aurorastar.cn/citywalk/api/v1
+健康状态: HTTP 200
+目录: HTTP 200
+与随包 JSON 逐字节一致，SHA-256 b04eea29554978dfaadc157be13ea8ff82daf92bf0b0a51895f1b34dc1ce7634
+携带 ETag 重查: HTTP 304
+为本次测试建立临时设备会话: HTTP 201
+上传自制色块图: HTTP 201
+同设备下载自己的测试图: HTTP 200
+解码得到 JPEG，40 × 30 像素
+清理本次上传的图片: HTTP 200
+原设备重读已删除的测试图片: HTTP 404

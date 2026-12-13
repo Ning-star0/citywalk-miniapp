@@ -1,0 +1,12 @@
+{
+  "session": 201,
+  "upload": 201,
+  "download": 200,
+  "format": "JPEG",
+  "size": [
+    40,
+    30
+  ],
+  "delete": 200,
+  "readAfterDelete": 404
+}

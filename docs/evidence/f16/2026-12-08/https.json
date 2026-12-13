@@ -1,0 +1,10 @@
+{
+  "health": 200,
+  "catalog": 200,
+  "etag": "\"4c6e8c38009ff174c443189d194a268ce6a4955f47b27173872b13797d337066\"",
+  "conditional": 304,
+  "localSHA256": "4c6e8c38009ff174c443189d194a268ce6a4955f47b27173872b13797d337066",
+  "remoteSHA256": "4c6e8c38009ff174c443189d194a268ce6a4955f47b27173872b13797d337066",
+  "remoteVersion": "2026-12-07.1-integration",
+  "localVersion": "2026-12-07.1-integration"
+}
