@@ -1,5 +1,7 @@
 # 贵阳城市微旅
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](./LICENSE)
+
 XML驱动的轻量级Citywalk微信小程序，v0.3团队填充框架。先读[START_HERE](START_HERE.md)。
 
 ## 本次提供
@@ -39,3 +41,7 @@ Node.js 20+、Python 3.9+、xmllint；无第三方npm依赖。
 
 仓库：[Ning-star0/citywalk-miniapp](https://github.com/Ning-star0/citywalk-miniapp)。
 A为组长，E（Ning-star0）为架构/核心开发负责人。GitHub仓库所有者与小组组长不等同。
+
+## 许可证
+
+本项目有权授权的原创内容采用 [MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE)。第三方代码、数据、素材保留各自原有条款，不在本次重新授权范围内。
